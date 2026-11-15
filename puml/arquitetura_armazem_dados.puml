@@ -1,0 +1,76 @@
+@startuml arquitetura_armazem_dados
+' =====================================================================
+' More Rhythm, SA - Arquitetura do armazém de dados (Figura 2 do relatório)
+' Fontes -> SSIS -> Staging Area -> Data Mart -> Power BI
+' =====================================================================
+left to right direction
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowColor #555555
+skinparam packageStyle rectangle
+skinparam nodesep 40
+skinparam ranksep 70
+
+title Arquitetura do armazém de dados - More Rhythm, SA
+
+package "Fontes" #F1EFE8 {
+  database "MoreRhythm\nSQL Server operacional" as SRC #E8E8E8
+  file "ExchangeRates.csv\ntaxas de câmbio para EUR" as CSV #E8E8E8
+}
+
+package "SSIS - Integration Services Project (Visual Studio)" #EEEDFE {
+  component "Extração\n(incremental, por watermark)" as EXT #CECBF6
+  component "Limpeza e transformação\n(TRIM, dedup de clientes,\nvalidações, rateio do frete,\nconversão para EUR)" as CLN #CECBF6
+  component "Carga\n(dimensões SCD + factos)" as LOAD #CECBF6
+}
+
+package "Staging Area - MoreRhythm_STG" #FAEEDA {
+  database "stg\ntabelas de extração" as STG #FAC775
+  database "rej\nregistos rejeitados" as REJ #FAC775
+  database "map\ncustomer_dedup, currency" as MAP #FAC775
+  database "etl\ncontrolo incremental" as CTL #FAC775
+}
+
+package "Data Mart - MoreRhythm_DW" #E1F5EE {
+  database "6 dimensões\ndate, customer, product,\nsupplier, employee, currency" as DIM #9FE1CB
+  database "fact_sales\n(grão: linha de fatura)" as FACT #F5C4B3
+  database "fact_exchange_rate" as FX #F5C4B3
+}
+
+node "Power BI\n20 análises multidimensionais" as PBI #F5C4B3
+
+note bottom of EXT
+  Parâmetros (sem caminhos absolutos):
+  SourceServer, SourceDB, DWServer,
+  StagingDB, DWDB, ExchangeRatesFilePath
+end note
+
+SRC --> EXT : tabelas de vendas
+CSV --> EXT : taxas diárias
+EXT --> STG : carrega
+CTL <--> EXT : lê e atualiza\nwatermark
+
+STG --> CLN
+MAP <--> CLN : dedup / moedas
+CLN --> REJ : rejeitados\ncom motivo
+CLN --> LOAD : dados válidos
+
+LOAD --> DIM
+LOAD --> FACT
+LOAD --> FX
+
+DIM --> PBI
+FACT --> PBI
+FX --> PBI
+
+legend right
+  |= Cor |= Camada |
+  | <#E8E8E8> | Fontes |
+  | <#CECBF6> | ETL (SSIS) |
+  | <#FAC775> | Staging Area |
+  | <#9FE1CB> | Dimensões |
+  | <#F5C4B3> | Factos e consumo |
+endlegend
+@enduml

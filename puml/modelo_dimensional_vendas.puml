@@ -1,0 +1,282 @@
+@startuml modelo_dimensional_vendas
+' =====================================================================
+' More Rhythm, SA - Data Mart de Vendas (MoreRhythm_DW)
+' Esquema em estrela. Grão do facto: 1 linha de fatura.
+' Corresponde 1:1 ao script 02_criar_data_mart.sql
+' Legenda: PK = chave primária | SK = chave substituta | BK = chave de negócio
+'          FK = chave estrangeira | UK = única | T1/T2 = tipo de SCD do atributo
+' =====================================================================
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam entity {
+  BorderColor #444444
+  FontStyle bold
+}
+skinparam ArrowColor #555555
+skinparam NoteBackgroundColor #FFFBE6
+skinparam NoteBorderColor #BBA400
+
+title Modelo dimensional - Vendas (More Rhythm, SA)\nEsquema em estrela | Grão: linha de fatura | Moeda de uniformização: EUR
+
+' ------------------------------ FACTOS ------------------------------
+entity "fact_sales" as fact_sales #FADBD0 {
+  * sales_key : bigint identity <<PK>>
+  --
+  <b>Chaves das dimensões</b>
+  * date_key : int <<FK>>  (data da fatura)
+  * payment_date_key : int <<FK>>  (data de pagamento; -1 se vazia)
+  * customer_key : int <<FK>>
+  * product_key : int <<FK>>
+  * supplier_key : int <<FK>>  (fornecedor do produto à data da venda)
+  * employee_key : int <<FK>>
+  * currency_key : int <<FK>>  (moeda do documento)
+  --
+  <b>Dimensões degeneradas</b>
+  * invoice_id : char(25)
+  * invoice_line_id : char(25) <<UK>>
+  --
+  <b>Medida aditiva</b>
+  * quantity : decimal(14,4)
+  --
+  <b>Moeda do documento</b>
+  * unit_price_orig : decimal(19,6)  (não aditiva)
+  * net_amount_orig : decimal(19,6)  (sem IVA, sem frete)
+  * vat_amount_orig : decimal(19,6)
+  * shipping_amount_orig : decimal(19,6)  (frete rateado)
+  * exchange_rate_to_eur : decimal(18,8)  (não aditiva)
+  --
+  <b>Moeda de uniformização (EUR)</b>
+  * net_amount_eur : decimal(19,6)
+  * vat_amount_eur : decimal(19,6)
+  * shipping_amount_eur : decimal(19,6)
+  * amount_inc_vat_eur : decimal(19,6)  (net + IVA, sem frete)
+  --
+  <b>Auditoria</b>
+  source_last_update_dt : datetime2(0)
+  * etl_insert_dt : datetime2(0)
+  etl_update_dt : datetime2(0)
+}
+
+entity "fact_exchange_rate" as fact_exchange_rate #FADBD0 {
+  * date_key : int <<PK, FK>>
+  * currency_key : int <<PK, FK>>
+  --
+  * rate_to_eur : decimal(18,8)
+}
+
+' ----------------------------- DIMENSÕES -----------------------------
+entity "dim_date" as dim_date #E8E8E8 {
+  * date_key : int <<PK>>  (AAAAMMDD; -1 = desconhecida)
+  --
+  * full_date : date
+  * day_of_month : tinyint
+  * day_of_year : smallint
+  * day_of_week_number : tinyint  (1 = segunda ... 7 = domingo)
+  * day_of_week_name : varchar(15)
+  * is_weekend : bit
+  * is_last_day_of_month : bit
+  * iso_week_number : tinyint
+  * iso_year : smallint
+  * month_number : tinyint
+  * month_name : varchar(15)
+  * year_month : char(7)  ('AAAA-MM')
+  * quarter_number : tinyint
+  * quarter_name : char(2)  ('T1'..'T4')
+  * four_month_number : tinyint  (quadrimestre)
+  * four_month_name : varchar(20)
+  * semester_number : tinyint
+  * semester_name : varchar(15)
+  * season_name : varchar(10)  (estação do ano)
+  * year_number : smallint
+}
+
+entity "dim_currency" as dim_currency #E8E8E8 {
+  * currency_key : int identity <<PK, SK>>
+  --
+  * currency_code : char(3) <<UK>>  (ISO 4217)
+  * currency_name : varchar(40)
+  currency_symbol : nvarchar(3)
+  * is_reporting_currency : bit  (EUR = 1)
+}
+
+entity "dim_customer" as dim_customer #D5F0E6 {
+  * customer_key : int identity <<PK, SK>>
+  --
+  * customer_number : int <<BK>>  (canónico, pós-deduplicação)
+  --
+  <b>Tipo 1 (sobrescrita)</b>
+  * customer_name : varchar(55)  T1
+  taxpayer_number : varchar(20)  T1
+  contact : varchar(30)  T1
+  email : varchar(45)  T1
+  phone : varchar(60)  T1
+  mobile : varchar(45)  T1
+  address : varchar(55)  T1
+  payment_days : smallint  T1
+  --
+  <b>Tipo 2 (histórico)</b>
+  zip_code : varchar(45)  T2
+  * city : varchar(43)  T2
+  * zone_code : smallint  T2
+  * zone_name : varchar(50)  T2
+  * country : varchar(30)  T2
+  * customer_type : varchar(20)  T2
+  * segment : varchar(25)  T2
+  --
+  <b>Controlo SCD2 / auditoria</b>
+  * valid_from : datetime2(0)
+  * valid_to : datetime2(0)  (9999-12-31 se corrente)
+  * is_current : bit
+  * etl_insert_dt : datetime2(0)
+  etl_update_dt : datetime2(0)
+}
+
+entity "dim_product" as dim_product #D5F0E6 {
+  * product_key : int identity <<PK, SK>>
+  --
+  * product_reference : varchar(18) <<BK>>
+  --
+  <b>Tipo 1 (sobrescrita)</b>
+  * designation : varchar(60)  T1
+  --
+  <b>Tipo 2 (histórico)</b>
+  * family_reference : varchar(18)  T2
+  * family_name : varchar(60)  T2
+  * category_code : int  T2
+  * category_name : varchar(35)  T2
+  classification : varchar(20)  T2
+  * vat_rate : decimal(5,2)  T2
+  --
+  <b>Controlo SCD2 / auditoria</b>
+  * valid_from : datetime2(0)
+  * valid_to : datetime2(0)
+  * is_current : bit
+  * etl_insert_dt : datetime2(0)
+  etl_update_dt : datetime2(0)
+}
+
+entity "dim_supplier" as dim_supplier #D5F0E6 {
+  * supplier_key : int identity <<PK, SK>>
+  --
+  * supplier_number : int <<BK>>
+  --
+  <b>Tipo 1 (sobrescrita)</b>
+  * supplier_name : varchar(55)  T1
+  taxpayer_number : varchar(20)  T1
+  contact : varchar(30)  T1
+  contact_position : varchar(15)  T1
+  email : varchar(45)  T1
+  phone : varchar(60)  T1
+  mobile : varchar(45)  T1
+  address : varchar(55)  T1
+  payment_days : smallint  T1
+  nationality : varchar(20)  T1
+  --
+  <b>Tipo 2 (histórico)</b>
+  zip_code : varchar(45)  T2
+  * city : varchar(43)  T2
+  * zone_code : smallint  T2
+  * zone_name : varchar(50)  T2
+  * supplier_type : varchar(20)  T2
+  --
+  <b>Controlo SCD2 / auditoria</b>
+  * valid_from : datetime2(0)
+  * valid_to : datetime2(0)
+  * is_current : bit
+  * etl_insert_dt : datetime2(0)
+  etl_update_dt : datetime2(0)
+}
+
+entity "dim_employee" as dim_employee #D5F0E6 {
+  * employee_key : int identity <<PK, SK>>
+  --
+  * employee_number : smallint <<BK>>
+  --
+  <b>Tipo 1 (sobrescrita)</b>
+  employee_code : varchar(20)  T1
+  * employee_name : varchar(30)  T1
+  email : varchar(100)  T1
+  --
+  <b>Tipo 2 (histórico)</b>
+  * role_group : varchar(20)  T2
+  * department : varchar(20)  T2
+  chief_number : smallint  T2
+  chief_name : varchar(30)  T2
+  --
+  <b>Controlo SCD2 / auditoria</b>
+  * valid_from : datetime2(0)
+  * valid_to : datetime2(0)
+  * is_current : bit
+  * etl_insert_dt : datetime2(0)
+  etl_update_dt : datetime2(0)
+}
+
+' --------------------------- RELACIONAMENTOS ---------------------------
+dim_date     ||--o{ fact_sales : "date_key (fatura)"
+dim_date     ||--o{ fact_sales : "payment_date_key (pagamento)"
+dim_customer ||--o{ fact_sales : customer_key
+dim_product  ||--o{ fact_sales : product_key
+dim_supplier ||--o{ fact_sales : supplier_key
+dim_employee ||--o{ fact_sales : employee_key
+dim_currency ||--o{ fact_sales : currency_key
+
+dim_date     ||--o{ fact_exchange_rate : date_key
+dim_currency ||--o{ fact_exchange_rate : currency_key
+
+' ------------------------------- NOTAS -------------------------------
+note top of dim_customer
+  Hierarquias:
+  País > Zona > Cidade > Cliente
+  Tipo de cliente > Cliente
+  Membro -1 = Desconhecido
+end note
+
+note top of dim_product
+  Hierarquias:
+  Categoria > Produto
+  Família > Produto
+  Membro -1 = Desconhecido
+end note
+
+note top of dim_supplier
+  Hierarquia: Zona > Fornecedor
+  Membro -1 = produtos sem fornecedor
+end note
+
+note top of dim_employee
+  Hierarquia: Departamento > Função > Empregado
+  chief_* = chefia achatada (auto-relação da origem)
+end note
+
+note bottom of dim_date
+  Hierarquias:
+  Ano > Semestre > Trimestre > Mês > Dia
+  Ano ISO > Semana ISO > Dia
+  Ano > Quadrimestre > Mês
+  Estação (20/03-20/06 primavera, 21/06-21/09 verão,
+  22/09-20/12 outono, 21/12-19/03 inverno)
+  Papéis: data da fatura e data de pagamento
+end note
+
+note bottom of fact_sales
+  Frete rateado: shipping_linha = shipping_cost x line_total / products_total
+  Carregamento incremental: upsert por invoice_line_id
+  Lookup de dimensões SCD2: versão válida na data da fatura
+end note
+
+note bottom of dim_currency
+  Linhas iniciais: EUR (reporting) e GBP
+  (preparada para a sucursal no Reino Unido)
+end note
+
+legend right
+  |= Cor |= Tipo |
+  | <#FADBD0> | Tabela de factos |
+  | <#D5F0E6> | Dimensão com histórico (SCD tipo 2) |
+  | <#E8E8E8> | Dimensão sem histórico |
+endlegend
+@enduml
