@@ -1,1 +1,0 @@
-## Esta é a segunda parte do projeto
