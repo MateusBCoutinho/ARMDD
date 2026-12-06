@@ -1,0 +1,182 @@
+﻿Tabela;Atributo;Tipo SQL;NULL;SCD;Origem e transformação
+DimCustomer;CustomerKey;int IDENTITY;N;Técn.;PK da versão, gerada no Data Mart.
+DimCustomer;CustomerId;bigint;N;T0;"match.PartyEntity.PartyId, com PartyType=C; identidade estável após deduplicação."
+DimCustomer;SourceSystem;smallint;N;T0;Parâmetro SourceSystemId.
+DimCustomer;CanonicalCustomerNumber;bigint;N;T1;"customers.number do representante canónico; os restantes números ficam em match.PartyMap."
+DimCustomer;CustomerName;nvarchar(55);N;T1;"customers.name: TRIM, espaços repetidos; preservar grafia de apresentação."
+DimCustomer;TaxNumber;nvarchar(20);S;T1;"customers.taxpayer_number: normalizar só para comparação; valores genéricos/ausentes tornam-se NULL em clientes especiais."
+DimCustomer;CustomerType;nvarchar(20);N;T2;customers.type: dicionário Cliente Final/Revendedor/Funcionário/Interno, extensível por alteração versionada do SQL.
+DimCustomer;Segment;nvarchar(25);N;T2;"customers.segment: Alto/Médio/Baixo; domínio versionado no SQL."
+DimCustomer;Address;nvarchar(55);S;T2;"customers.address: normalização de espaços; NULL apenas em clientes especiais previstos."
+DimCustomer;City;nvarchar(43);S;T2;"customers.clity, grafia real da coluna; obrigatória em clientes comuns, NULL em clientes especiais."
+DimCustomer;PostalCode;nvarchar(45);S;T2;"customers.zip_code; manter texto original normalizado, sem impor formato português a outros países."
+DimCustomer;ZoneCode;int;S;T2;"customers.zone; validar contra zones.code; NULL apenas nas exceções de cliente especial."
+DimCustomer;ZoneName;nvarchar(50);S;T2;"zones.zone, pelo código; alteração da zona propaga-se às entidades afetadas."
+DimCustomer;CountryCode;char(2);S;T2;"ref.PartyCountry; inicialmente mapa de zona para cliente: 1-4=PT, 5=ES, por regra explícita da amostra."
+DimCustomer;CountryName;nvarchar(60);S;T2;"ref.Country por CountryCode; ausência legítima no cliente genérico."
+DimCustomer;SellerCode;smallint;N;T2;"customers.seller, código descritivo; não é FK declarada para employees e não substitui invoices.employee."
+DimCustomer;PaymentTermDays;smallint;N;T2;customers.days_pay_invoices >= 0.
+DimCustomer;Phone;nvarchar(60);S;T1;"customers.phone: espaços exteriores removidos; ausência opcional."
+DimCustomer;Mobile;nvarchar(45);S;T1;customers.mobile: sem inventar indicativo internacional.
+DimCustomer;Contact;nvarchar(30);S;T1;"customers.contact: TRIM; vazio opcional para NULL."
+DimCustomer;Email;nvarchar(45);S;T1;"customers.email: TRIM; validação sintática se preenchido; vazio para NULL."
+DimCustomer;ValidFrom;datetime2(7);N;Técn.;"Início inclusivo da versão; na carga inicial, 1900-01-01 como limite convencional, sem afirmar existência histórica."
+DimCustomer;ValidTo;datetime2(7);N;Técn.;"Fim exclusivo; 9999-12-31 para a versão corrente."
+DimCustomer;IsCurrent;bit;N;Técn.;"1 só na versão corrente; índice único filtrado pela chave durável."
+DimCustomer;HistoryBasis;varchar(20);N;Técn.;"INITIAL_SNAPSHOT ou OBSERVED; identifica a origem do contexto histórico."
+DimCustomer;SourceUpdatedAt;datetime2(7);N;Técn.;"Data/hora de atualização da origem consolidada; deteta alterações, não prova validade de negócio."
+DimCustomer;Type1Hash;binary(32);N;Técn.;SHA2_256 da serialização canónica dos atributos T1.
+DimCustomer;Type2Hash;binary(32);N;Técn.;SHA2_256 dos atributos T2 serializados com nomes e NULL explícitos.
+DimCustomer;LoadBatchId;bigint;N;Técn.;"Identificador da carga que criou/alterou a versão; rastreável a etl.Batch."
+DimProduct;ProductKey;int IDENTITY;N;Técn.;PK da versão.
+DimProduct;SourceSystem;smallint;N;T0;Parâmetro SourceSystemId.
+DimProduct;ProductReference;nvarchar(18);N;T0;"products.reference: retirar padding CHAR; manter distinção da chave original."
+DimProduct;ProductName;nvarchar(60);N;T1;"products.designation: retirar padding; NULL/vazio não é automatizavelmente recuperável."
+DimProduct;FamilyReference;nvarchar(18);N;T2;"products.family -> families.reference; correspondência exata após TRIM."
+DimProduct;FamilyName;nvarchar(60);N;T2;"families.name; hierarquia independente da categoria."
+DimProduct;FamilyClassification;nvarchar(20);S;T2;"families.classification: branco permitido para NULL; não é um nível obrigatório."
+DimProduct;CategoryCode;int;N;T2;products.category -> categories.Code.
+DimProduct;CategoryName;nvarchar(35);N;T2;"categories.Category; obrigatório para análises por categoria."
+DimProduct;ProductClassification;nvarchar(20);N;T2;products.classification: Instrumentos/Peças/Acessórios/Aparelhos/Pilhas, domínio extensível.
+DimProduct;CurrentVatRate;decimal(5,2);N;T2;"products.vat_rate: taxa atual em percentagem; só diagnóstico, nunca recalcular automaticamente IVA histórico."
+DimProduct;ValidFrom;datetime2(7);N;Técn.;"Início inclusivo da versão; na carga inicial, 1900-01-01 como limite convencional, sem afirmar existência histórica."
+DimProduct;ValidTo;datetime2(7);N;Técn.;"Fim exclusivo; 9999-12-31 para a versão corrente."
+DimProduct;IsCurrent;bit;N;Técn.;"1 só na versão corrente; índice único filtrado pela chave durável."
+DimProduct;HistoryBasis;varchar(20);N;Técn.;"INITIAL_SNAPSHOT ou OBSERVED; identifica a origem do contexto histórico."
+DimProduct;SourceUpdatedAt;datetime2(7);N;Técn.;"Data/hora de atualização da origem consolidada; deteta alterações, não prova validade de negócio."
+DimProduct;Type1Hash;binary(32);N;Técn.;SHA2_256 da serialização canónica dos atributos T1.
+DimProduct;Type2Hash;binary(32);N;Técn.;SHA2_256 dos atributos T2 serializados com nomes e NULL explícitos.
+DimProduct;LoadBatchId;bigint;N;Técn.;"Identificador da carga que criou/alterou a versão; rastreável a etl.Batch."
+DimSupplier;SupplierKey;int IDENTITY;N;Técn.;PK da versão.
+DimSupplier;SupplierId;bigint;N;T0;match.PartyEntity.PartyId, com PartyType=S.
+DimSupplier;SourceSystem;smallint;N;T0;Parâmetro SourceSystemId.
+DimSupplier;CanonicalSupplierNumber;bigint;N;T1;"suplliers.number do representante; nome real da tabela contém esta grafia."
+DimSupplier;SupplierName;nvarchar(55);N;T1;suplliers.name: TRIM e espaços.
+DimSupplier;TaxNumber;nvarchar(20);S;T1;suplliers.taxpayer_number, normalização sem inventar correções fiscais.
+DimSupplier;SupplierType;nvarchar(20);S;T2;"suplliers.type: Material/Serviços; vazio só nas exceções genéricas configuradas."
+DimSupplier;Address;nvarchar(55);S;T2;"suplliers.address, TRIM; vazio só se facultativo ou entidade especial."
+DimSupplier;City;nvarchar(43);S;T2;"suplliers.city: TRIM; cidade facultativa na dimensão de fornecedor."
+DimSupplier;PostalCode;nvarchar(45);S;T2;suplliers.zip_code: texto internacional, sem geocodificação inventada.
+DimSupplier;ZoneCode;int;S;T2;"suplliers.zone -> zones.code; zona inválida fica NULL e gera aviso."
+DimSupplier;ZoneName;nvarchar(50);S;T2;"zones.zone; zona comercial, não prova país de residência."
+DimSupplier;CountryCode;char(2);S;T2;"ref.PartyCountry explicitamente preenchida; não inferir da nacionalidade nem da zona do fornecedor."
+DimSupplier;CountryName;nvarchar(60);S;T2;"ref.Country; NULL se o país de estabelecimento não for conhecido."
+DimSupplier;Nationality;nvarchar(20);S;T2;suplliers.nationality: descritivo independente do país de residência.
+DimSupplier;PaymentTermDays;smallint;N;T2;suplliers.days_pay_invoices >= 0.
+DimSupplier;Phone;nvarchar(60);S;T1;"suplliers.phone, TRIM; facultativo."
+DimSupplier;Mobile;nvarchar(45);S;T1;"suplliers.mobile, TRIM; facultativo."
+DimSupplier;Contact;nvarchar(30);S;T1;"suplliers.contact, TRIM; facultativo."
+DimSupplier;ContactPosition;nvarchar(15);S;T1;"suplliers.contact_position; facultativo."
+DimSupplier;Email;nvarchar(45);S;T1;"suplliers.email: validar se preenchido; vazio para NULL."
+DimSupplier;ValidFrom;datetime2(7);N;Técn.;"Início inclusivo da versão; na carga inicial, 1900-01-01 como limite convencional, sem afirmar existência histórica."
+DimSupplier;ValidTo;datetime2(7);N;Técn.;"Fim exclusivo; 9999-12-31 para a versão corrente."
+DimSupplier;IsCurrent;bit;N;Técn.;"1 só na versão corrente; índice único filtrado pela chave durável."
+DimSupplier;HistoryBasis;varchar(20);N;Técn.;"INITIAL_SNAPSHOT ou OBSERVED; identifica a origem do contexto histórico."
+DimSupplier;SourceUpdatedAt;datetime2(7);N;Técn.;"Data/hora de atualização da origem consolidada; deteta alterações, não prova validade de negócio."
+DimSupplier;Type1Hash;binary(32);N;Técn.;SHA2_256 da serialização canónica dos atributos T1.
+DimSupplier;Type2Hash;binary(32);N;Técn.;SHA2_256 dos atributos T2 serializados com nomes e NULL explícitos.
+DimSupplier;LoadBatchId;bigint;N;Técn.;"Identificador da carga que criou/alterou a versão; rastreável a etl.Batch."
+DimEmployee;EmployeeKey;int IDENTITY;N;Técn.;PK da versão.
+DimEmployee;SourceSystem;smallint;N;T0;Parâmetro SourceSystemId.
+DimEmployee;EmployeeNumber;int;N;T0;"employees.number; cabe em int, origem numeric(6,0)."
+DimEmployee;EmployeeCode;nvarchar(20);N;T1;employees.code: código descritivo.
+DimEmployee;EmployeeName;nvarchar(30);N;T1;employees.name: TRIM.
+DimEmployee;EmployeeGroup;nvarchar(20);N;T2;employees.[group]: grupo funcional.
+DimEmployee;Department;nvarchar(20);N;T2;employees.departament: grafia real da coluna.
+DimEmployee;Email;nvarchar(100);S;T1;employees.email: TRIM e validação sintática.
+DimEmployee;ChiefNumber;int;S;T2;"employees.chief: validar autorreferência e ciclos; NULL representa topo da hierarquia."
+DimEmployee;ValidFrom;datetime2(7);N;Técn.;"Início inclusivo da versão; na carga inicial, 1900-01-01 como limite convencional, sem afirmar existência histórica."
+DimEmployee;ValidTo;datetime2(7);N;Técn.;"Fim exclusivo; 9999-12-31 para a versão corrente."
+DimEmployee;IsCurrent;bit;N;Técn.;"1 só na versão corrente; índice único filtrado pela chave durável."
+DimEmployee;HistoryBasis;varchar(20);N;Técn.;"INITIAL_SNAPSHOT ou OBSERVED; identifica a origem do contexto histórico."
+DimEmployee;SourceUpdatedAt;datetime2(7);N;Técn.;"Data/hora de atualização da origem consolidada; deteta alterações, não prova validade de negócio."
+DimEmployee;Type1Hash;binary(32);N;Técn.;SHA2_256 da serialização canónica dos atributos T1.
+DimEmployee;Type2Hash;binary(32);N;Técn.;SHA2_256 dos atributos T2 serializados com nomes e NULL explícitos.
+DimEmployee;LoadBatchId;bigint;N;Técn.;"Identificador da carga que criou/alterou a versão; rastreável a etl.Batch."
+DimEmployee;ChiefEmployeeKey;int;S;Tec.;FK para DimEmployee.EmployeeKey na data de início da versão do subordinado.
+DimDate;DateKey;int;N;T0;"PK determinística AAAAMMDD; reservam-se -1 (desconhecida) e -2 (não aplicável)."
+DimDate;FullDate;date;S;T0;"Data de calendário gerada; NULL apenas nas duas linhas técnicas."
+DimDate;DayOfMonth;tinyint;S;T0;DAY(FullDate).
+DimDate;DayOfWeekISO;tinyint;S;T0;Segunda=1 ... domingo=7, independente de SET DATEFIRST.
+DimDate;DayName;nvarchar(15);S;T0;Designação portuguesa por dicionário de calendário.
+DimDate;ISOWeek;tinyint;S;T0;Semana ISO 8601, associada sempre a ISOYear.
+DimDate;ISOYear;smallint;S;T0;"Ano ISO; pode diferir de CalendarYear nas fronteiras anuais."
+DimDate;ISOYearWeek;int;S;T0;"ISOYear*100+ISOWeek; elimina ambiguidade entre anos."
+DimDate;MonthNumber;tinyint;S;T0;1 a 12.
+DimDate;MonthName;nvarchar(15);S;T0;Nome português do mês.
+DimDate;YearMonth;int;S;T0;CalendarYear*100+MonthNumber.
+DimDate;QuarterNumber;tinyint;S;T0;1 + FLOOR((MonthNumber-1)/3).
+DimDate;YearQuarter;int;S;T0;CalendarYear*10+QuarterNumber.
+DimDate;FourMonthPeriod;tinyint;S;T0;1 + FLOOR((MonthNumber-1)/4), janeiro-abril=1.
+DimDate;HalfYear;tinyint;S;T0;1 + FLOOR((MonthNumber-1)/6).
+DimDate;CalendarYear;smallint;S;T0;Ano civil.
+DimDate;Season;nvarchar(12);S;T0;Estação meteorológica do hemisfério norte: primavera=março-maio, verão=junho-agosto, outono=setembro-novembro.
+DimDate;SeasonYear;smallint;S;T0;"Ano de início da estação; janeiro/fevereiro pertencem ao inverno iniciado em dezembro anterior."
+DimDate;IsWeekend;bit;S;T0;DayOfWeekISO IN (6,7).
+DimDate;IsMonthEnd;bit;S;T0;FullDate=EOMONTH(FullDate).
+DimDate;LoadBatchId;bigint;N;Técn.;Carga de geração do calendário.
+DimCurrency;CurrencyKey;smallint IDENTITY;N;Técn.;PK da moeda.
+DimCurrency;CurrencyCode;char(3);N;T0;"Código ISO: EUR/GBP; unique."
+DimCurrency;CurrencyName;nvarchar(40);N;T1;"Nome a partir de ref.CurrencyAlias; EURO -> EUR."
+DimCurrency;MinorUnits;tinyint;N;T0;"Precisão de apresentação; EUR e GBP=2. O armazenamento continua a seis casas decimais."
+DimCurrency;LoadBatchId;bigint;N;Técn.;Carga de inserção/atualização.
+DimBranch;BranchKey;int IDENTITY;N;Técn.;PK da versão da unidade vendedora.
+DimBranch;BranchCode;nvarchar(20);N;T0;"ref.SourceBranchMap; valor inicial SEDE_PORTO para o sistema atual."
+DimBranch;BranchName;nvarchar(60);N;T1;Configuração: More Rhythm - Sede Porto.
+DimBranch;City;nvarchar(43);N;T2;Configuração explícita: Porto na origem atual.
+DimBranch;CountryCode;char(2);N;T2;"Configuração: PT; futura sucursal no Reino Unido terá GB."
+DimBranch;CountryName;nvarchar(60);N;T2;ref.Country: Portugal ou Reino Unido, conforme a unidade.
+DimBranch;ValidFrom;datetime2(7);N;Técn.;"Início inclusivo da versão; na carga inicial, 1900-01-01 como limite convencional, sem afirmar existência histórica."
+DimBranch;ValidTo;datetime2(7);N;Técn.;"Fim exclusivo; 9999-12-31 para a versão corrente."
+DimBranch;IsCurrent;bit;N;Técn.;"1 só na versão corrente; índice único filtrado pela chave durável."
+DimBranch;HistoryBasis;varchar(20);N;Técn.;"INITIAL_SNAPSHOT ou OBSERVED; identifica a origem do contexto histórico."
+DimBranch;SourceUpdatedAt;datetime2(7);N;Técn.;"Data/hora de atualização da origem consolidada; deteta alterações, não prova validade de negócio."
+DimBranch;Type1Hash;binary(32);N;Técn.;SHA2_256 da serialização canónica dos atributos T1.
+DimBranch;Type2Hash;binary(32);N;Técn.;SHA2_256 dos atributos T2 serializados com nomes e NULL explícitos.
+DimBranch;LoadBatchId;bigint;N;Técn.;"Identificador da carga que criou/alterou a versão; rastreável a etl.Batch."
+FactSales;SourceSystem;smallint;N;-;Primeira coluna da chave primária composta.
+FactSales;InvoiceLineId;varchar(25);N;-;Identificador original da linha. Segunda coluna da chave primária.
+FactSales;InvoiceId;varchar(25);N;-;"invoices.invoice_stamp_id com TRIM; dimensão degenerada, sem duplicar cabeçalhos."
+FactSales;InvoiceDateKey;int;N;-;FK DimDate por invoices.invoice_date.
+FactSales;PaymentDateKey;int;N;-;"FK DimDate, segundo papel, por invoices.payment_date; 1900-01-01 só vira -2 se confirmado como sentinela."
+FactSales;CustomerKey;int;N;-;invoices.customer -> match.PartyMap (C) -> CustomerId -> versão DimCustomer válida na data da fatura.
+FactSales;ProductKey;int;N;-;invoices_lines.product -> versão DimProduct válida na data da fatura.
+FactSales;SupplierKey;int;N;-;"clean.ProductSupplierHistory -> SupplierId -> versão DimSupplier válida; fornecedor principal conhecido, não fornecedor do lote vendido."
+FactSales;EmployeeKey;int;N;-;"invoices.employee -> versão DimEmployee válida; não customers.seller."
+FactSales;CurrencyKey;smallint;N;-;invoices.currency -> ref.CurrencyAlias -> DimCurrency.CurrencyCode.
+FactSales;BranchKey;int;N;-;"ref.SourceBranchMap; unidade que vende, independente do país do cliente."
+FactSales;FxRateDateKey;int;N;-;"FK DimDate; data efetiva da taxa selecionada."
+FactSales;FxRateId;bigint;N;-;"ref.ExchangeRate.RateId para auditoria; referência lógica entre bases, sem FK SQL entre bases."
+FactSales;EURPerUnit;decimal(19,10);N;-;"Número de euros por unidade da moeda original; EUR=1."
+FactSales;Quantity;decimal(18,4);N;-;"invoices_lines.quantity > 0; não transformar sinais negativos em positivos."
+FactSales;UnitPriceOriginal;decimal(28,6);N;-;"invoices_lines.unit_price >= 0; não aditiva."
+FactSales;UnitPriceEUR;decimal(28,6);N;-;"ROUND(UnitPriceOriginal * EURPerUnit,6); não aditiva."
+FactSales;NetAmountOriginal;decimal(28,6);N;-;"invoices_lines.line_total; valor sem IVA e sem frete, após validação."
+FactSales;VatAmountOriginal;decimal(28,6);N;-;"invoices_lines.line_vat; IVA observado, sem recomputação pela taxa atual."
+FactSales;ShippingAmountOriginal;decimal(28,6);N;-;"invoices.shipping_cost imputado proporcionalmente ao valor das linhas; resíduo determinístico."
+FactSales;NetAmountEUR;decimal(28,6);N;-;Conversão do valor líquido com reconciliação por fatura/componente.
+FactSales;VatAmountEUR;decimal(28,6);N;-;Conversão do IVA com reconciliação por fatura/componente.
+FactSales;ShippingAmountEUR;decimal(28,6);N;-;Conversão do frete imputado com reconciliação por fatura/componente.
+FactSales;SourceUpdatedAt;datetime2(7);N;-;"Maior data de atualização de cabeçalho/linha; detalhe horário preservado em raw."
+FactSales;LoadBatchId;bigint;N;-;Carga que publicou a versão atual do facto.
+FactSales;RecordHash;binary(32);N;-;Hash dos dados de negócio e das FKs.
+FactSales;GrossAmountOriginal;decimal(28,6);N;-;Líquido + IVA, sem frete. Calculado no ETL.
+FactSales;AmountBeforeVatOriginal;decimal(28,6);N;-;Líquido + frete, sem IVA. Calculado no ETL.
+FactSales;TotalAmountOriginal;decimal(28,6);N;-;Líquido + IVA + frete. Calculado no ETL.
+FactSales;GrossAmountEUR;decimal(28,6);N;-;Líquido + IVA, sem frete. Calculado no ETL.
+FactSales;AmountBeforeVatEUR;decimal(28,6);N;-;Líquido + frete, sem IVA. Calculado no ETL.
+FactSales;TotalAmountEUR;decimal(28,6);N;-;Líquido + IVA + frete. Calculado no ETL.
+FactInvoiceTotals;SourceSystem;smallint;N;-;Primeira coluna da chave primária composta.
+FactInvoiceTotals;InvoiceId;varchar(25);N;-;"invoices.invoice_stamp_id com TRIM; dimensão degenerada, sem duplicar cabeçalhos."
+FactInvoiceTotals;NetAmountOriginal;decimal(28,6);N;-;"invoices_lines.line_total; valor sem IVA e sem frete, após validação."
+FactInvoiceTotals;VatAmountOriginal;decimal(28,6);N;-;"invoices_lines.line_vat; IVA observado, sem recomputação pela taxa atual."
+FactInvoiceTotals;ShippingAmountOriginal;decimal(28,6);N;-;"invoices.shipping_cost imputado proporcionalmente ao valor das linhas; resíduo determinístico."
+FactInvoiceTotals;NetAmountEUR;decimal(28,6);N;-;Conversão do valor líquido com reconciliação por fatura/componente.
+FactInvoiceTotals;VatAmountEUR;decimal(28,6);N;-;Conversão do IVA com reconciliação por fatura/componente.
+FactInvoiceTotals;ShippingAmountEUR;decimal(28,6);N;-;Conversão do frete imputado com reconciliação por fatura/componente.
+FactInvoiceTotals;GrossAmountOriginal;decimal(28,6);N;-;Líquido + IVA, sem frete. Calculado no ETL.
+FactInvoiceTotals;AmountBeforeVatOriginal;decimal(28,6);N;-;Líquido + frete, sem IVA. Calculado no ETL.
+FactInvoiceTotals;TotalAmountOriginal;decimal(28,6);N;-;Líquido + IVA + frete. Calculado no ETL.
+FactInvoiceTotals;GrossAmountEUR;decimal(28,6);N;-;Líquido + IVA, sem frete. Calculado no ETL.
+FactInvoiceTotals;AmountBeforeVatEUR;decimal(28,6);N;-;Líquido + frete, sem IVA. Calculado no ETL.
+FactInvoiceTotals;TotalAmountEUR;decimal(28,6);N;-;Líquido + IVA + frete. Calculado no ETL.

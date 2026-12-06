@@ -1,0 +1,27 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam componentStyle uml2
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam nodesep 18
+skinparam ranksep 24
+skinparam backgroundColor white
+top to bottom direction
+database "MoreRhythm\n9 tabelas operacionais" as src
+artifact "CSV de taxas\nde câmbio" as fx
+component "SSIS\nExtração OLE DB" as extract
+component "Carregamento\nde taxas" as rates
+database "Staging Area\nraw · clean · work · dq · match · ref · etl" as stage
+component "SSIS e procedimentos SQL\nValidação e publicação" as load
+database "Data Mart\n7 dimensões e 2 tabelas de factos" as mart
+component "Power BI Desktop\nModelo importado e 20 análises" as bi
+src -down-> extract
+fx -down-> rates
+extract -down-> stage : registos de origem
+rates -down-> stage : taxas versionadas
+stage -down-> load : linhas e referências
+load -right-> mart
+mart -up-> bi : vistas bi
+@enduml
+

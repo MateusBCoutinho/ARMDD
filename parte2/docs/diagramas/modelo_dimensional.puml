@@ -1,0 +1,92 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam classBackgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam classAttributeIconSize 0
+skinparam nodesep 22
+skinparam ranksep 80
+skinparam ArrowFontSize 12
+hide circle
+hide empty methods
+left to right direction
+class DimDate {
+  {field} DateKey : int
+  {field} FullDate : date
+  {field} CalendarYear : smallint
+  {field} YearMonth : int
+  {field} ISOYearWeek : int
+}
+class DimCustomer {
+  {field} CustomerKey : int
+  {field} CustomerName : nvarchar(55)
+  {field} ZoneName : nvarchar(50)
+}
+class DimProduct {
+  {field} ProductKey : int
+  {field} ProductName : nvarchar(60)
+  {field} FamilyName : nvarchar(60)
+  {field} CategoryName : nvarchar(35)
+}
+class FactSales <<facto de linha>> {
+  {field} SourceSystem : smallint {PK}
+  {field} InvoiceLineId : varchar(25) {PK}
+  {field} InvoiceId : varchar(25)
+  {field} InvoiceDateKey : int
+  {field} PaymentDateKey : int
+  {field} FxRateDateKey : int
+  {field} CustomerKey : int
+  {field} ProductKey : int
+  {field} SupplierKey : int
+  {field} EmployeeKey : int
+  {field} CurrencyKey : smallint
+  {field} BranchKey : int
+  {field} Quantity : decimal(18,4)
+  {field} EURPerUnit : decimal(19,10)
+  {field} NetAmountEUR : decimal(28,6)
+  {field} VatAmountEUR : decimal(28,6)
+  {field} ShippingAmountEUR : decimal(28,6)
+  {field} TotalAmountEUR : decimal(28,6)
+}
+class FactInvoiceTotals <<facto de documento>> {
+  {field} SourceSystem : smallint {PK}
+  {field} InvoiceId : varchar(25) {PK}
+  {field} NetAmountEUR : decimal(28,6)
+  {field} VatAmountEUR : decimal(28,6)
+  {field} ShippingAmountEUR : decimal(28,6)
+  {field} TotalAmountEUR : decimal(28,6)
+}
+class DimSupplier {
+  {field} SupplierKey : int
+  {field} SupplierName : nvarchar(55)
+  {field} ZoneName : nvarchar(50)
+}
+class DimEmployee {
+  {field} EmployeeKey : int
+  {field} EmployeeName : nvarchar(30)
+  {field} Department : nvarchar(20)
+  {field} ChiefEmployeeKey : int
+}
+class DimCurrency {
+  {field} CurrencyKey : smallint
+  {field} CurrencyCode : char(3)
+}
+class DimBranch {
+  {field} BranchKey : int
+  {field} BranchCode : nvarchar(20)
+  {field} CountryCode : char(2)
+}
+DimDate "1" -- "0..*" FactSales::InvoiceDateKey : faturação
+DimDate "1" -- "0..*" FactSales::PaymentDateKey : pagamento
+DimDate "1" -- "0..*" FactSales::FxRateDateKey : câmbio
+DimCustomer "1" -- "0..*" FactSales::CustomerKey
+DimProduct "1" -- "0..*" FactSales::ProductKey
+FactSales "0..*" -- "1" DimSupplier
+FactSales "0..*" -- "1" DimEmployee
+FactSales "0..*" -- "1" DimCurrency
+FactSales "0..*" -- "1" DimBranch
+DimProduct -[hidden]- FactInvoiceTotals
+FactInvoiceTotals -[hidden]- DimBranch
+@enduml

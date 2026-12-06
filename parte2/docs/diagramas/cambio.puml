@@ -1,0 +1,22 @@
+@startuml
+hide footbox
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+participant "Carga de vendas\nSSIS e SQL" as etl
+participant "Referências\nem staging" as ref
+participant "Data Mart" as mart
+etl -> ref : Resolver unidade pela origem e moeda pelo alias
+etl -> ref : Obter a última taxa elegível para EUR\naté à data da fatura
+ref --> etl : Chaves, taxa, data e versão
+alt Moeda e taxa elegíveis
+  etl -> etl : Imputar o frete, converter por linha\ne reconciliar líquido, IVA e frete
+  opt Documento integralmente válido
+    etl -> mart : Publicar valores originais e em EUR\ncom unidade, moeda e referência cambial
+  end
+else Moeda desconhecida ou taxa em falta
+  etl -> etl : Registar a rejeição em staging\ne excluir a fatura da publicação
+end
+@enduml

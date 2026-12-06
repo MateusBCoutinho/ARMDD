@@ -1,0 +1,232 @@
+@startuml
+title More Rhythm | Modelo dimensional físico
+hide circle
+hide empty members
+skinparam linetype ortho
+entity FactSales {
+  * SourceSystem : smallint [PK, NOT NULL]
+  * InvoiceLineId : varchar(25) [PK, NOT NULL]
+  * InvoiceId : varchar(25) [NOT NULL]
+  * InvoiceDateKey : int [FK, NOT NULL]
+  * PaymentDateKey : int [FK, NOT NULL]
+  * CustomerKey : int [FK, NOT NULL]
+  * ProductKey : int [FK, NOT NULL]
+  * SupplierKey : int [FK, NOT NULL]
+  * EmployeeKey : int [FK, NOT NULL]
+  * CurrencyKey : smallint [FK, NOT NULL]
+  * BranchKey : int [FK, NOT NULL]
+  * FxRateDateKey : int [FK, NOT NULL]
+  * FxRateId : bigint [NOT NULL]
+  * EURPerUnit : decimal(19,10) [NOT NULL]
+  * Quantity : decimal(18,4) [NOT NULL]
+  * UnitPriceOriginal : decimal(28,6) [NOT NULL]
+  * UnitPriceEUR : decimal(28,6) [NOT NULL]
+  * NetAmountOriginal : decimal(28,6) [NOT NULL]
+  * VatAmountOriginal : decimal(28,6) [NOT NULL]
+  * ShippingAmountOriginal : decimal(28,6) [NOT NULL]
+  * NetAmountEUR : decimal(28,6) [NOT NULL]
+  * VatAmountEUR : decimal(28,6) [NOT NULL]
+  * ShippingAmountEUR : decimal(28,6) [NOT NULL]
+  * SourceUpdatedAt : datetime2(7) [NOT NULL]
+  * LoadBatchId : bigint [NOT NULL]
+  * RecordHash : binary(32) [NOT NULL]
+  * GrossAmountOriginal : decimal(28,6) [NOT NULL]
+  * AmountBeforeVatOriginal : decimal(28,6) [NOT NULL]
+  * TotalAmountOriginal : decimal(28,6) [NOT NULL]
+  * GrossAmountEUR : decimal(28,6) [NOT NULL]
+  * AmountBeforeVatEUR : decimal(28,6) [NOT NULL]
+  * TotalAmountEUR : decimal(28,6) [NOT NULL]
+}
+entity DimDate {
+  * DateKey : int [PK, NOT NULL]
+    FullDate : date [NULL]
+    DayOfMonth : tinyint [NULL]
+    DayOfWeekISO : tinyint [NULL]
+    DayName : nvarchar(15) [NULL]
+    ISOWeek : tinyint [NULL]
+    ISOYear : smallint [NULL]
+    ISOYearWeek : int [NULL]
+    MonthNumber : tinyint [NULL]
+    MonthName : nvarchar(15) [NULL]
+    YearMonth : int [NULL]
+    QuarterNumber : tinyint [NULL]
+    YearQuarter : int [NULL]
+    FourMonthPeriod : tinyint [NULL]
+    HalfYear : tinyint [NULL]
+    CalendarYear : smallint [NULL]
+    Season : nvarchar(12) [NULL]
+    SeasonYear : smallint [NULL]
+    IsWeekend : bit [NULL]
+    IsMonthEnd : bit [NULL]
+  * LoadBatchId : bigint [NOT NULL]
+}
+entity DimCustomer {
+  * CustomerKey : int [PK, IDENTITY, NOT NULL]
+  * CustomerId : bigint [NOT NULL]
+  * SourceSystem : smallint [NOT NULL]
+  * CanonicalCustomerNumber : bigint [NOT NULL]
+  * CustomerName : nvarchar(55) [NOT NULL]
+    TaxNumber : nvarchar(20) [NULL]
+  * CustomerType : nvarchar(20) [NOT NULL]
+  * Segment : nvarchar(25) [NOT NULL]
+    Address : nvarchar(55) [NULL]
+    City : nvarchar(43) [NULL]
+    PostalCode : nvarchar(45) [NULL]
+    ZoneCode : int [NULL]
+    ZoneName : nvarchar(50) [NULL]
+    CountryCode : char(2) [NULL]
+    CountryName : nvarchar(60) [NULL]
+  * SellerCode : smallint [NOT NULL]
+  * PaymentTermDays : smallint [NOT NULL]
+    Phone : nvarchar(60) [NULL]
+    Mobile : nvarchar(45) [NULL]
+    Contact : nvarchar(30) [NULL]
+    Email : nvarchar(45) [NULL]
+  * ValidFrom : datetime2(7) [NOT NULL]
+  * ValidTo : datetime2(7) [NOT NULL]
+  * IsCurrent : bit [NOT NULL]
+  * HistoryBasis : varchar(20) [NOT NULL]
+  * SourceUpdatedAt : datetime2(7) [NOT NULL]
+  * Type1Hash : binary(32) [NOT NULL]
+  * Type2Hash : binary(32) [NOT NULL]
+  * LoadBatchId : bigint [NOT NULL]
+}
+entity DimProduct {
+  * ProductKey : int [PK, IDENTITY, NOT NULL]
+  * SourceSystem : smallint [NOT NULL]
+  * ProductReference : nvarchar(18) [NOT NULL]
+  * ProductName : nvarchar(60) [NOT NULL]
+  * FamilyReference : nvarchar(18) [NOT NULL]
+  * FamilyName : nvarchar(60) [NOT NULL]
+    FamilyClassification : nvarchar(20) [NULL]
+  * CategoryCode : int [NOT NULL]
+  * CategoryName : nvarchar(35) [NOT NULL]
+  * ProductClassification : nvarchar(20) [NOT NULL]
+  * CurrentVatRate : decimal(5,2) [NOT NULL]
+  * ValidFrom : datetime2(7) [NOT NULL]
+  * ValidTo : datetime2(7) [NOT NULL]
+  * IsCurrent : bit [NOT NULL]
+  * HistoryBasis : varchar(20) [NOT NULL]
+  * SourceUpdatedAt : datetime2(7) [NOT NULL]
+  * Type1Hash : binary(32) [NOT NULL]
+  * Type2Hash : binary(32) [NOT NULL]
+  * LoadBatchId : bigint [NOT NULL]
+}
+entity DimSupplier {
+  * SupplierKey : int [PK, IDENTITY, NOT NULL]
+  * SupplierId : bigint [NOT NULL]
+  * SourceSystem : smallint [NOT NULL]
+  * CanonicalSupplierNumber : bigint [NOT NULL]
+  * SupplierName : nvarchar(55) [NOT NULL]
+    TaxNumber : nvarchar(20) [NULL]
+    SupplierType : nvarchar(20) [NULL]
+    Address : nvarchar(55) [NULL]
+    City : nvarchar(43) [NULL]
+    PostalCode : nvarchar(45) [NULL]
+    ZoneCode : int [NULL]
+    ZoneName : nvarchar(50) [NULL]
+    CountryCode : char(2) [NULL]
+    CountryName : nvarchar(60) [NULL]
+    Nationality : nvarchar(20) [NULL]
+  * PaymentTermDays : smallint [NOT NULL]
+    Phone : nvarchar(60) [NULL]
+    Mobile : nvarchar(45) [NULL]
+    Contact : nvarchar(30) [NULL]
+    ContactPosition : nvarchar(15) [NULL]
+    Email : nvarchar(45) [NULL]
+  * ValidFrom : datetime2(7) [NOT NULL]
+  * ValidTo : datetime2(7) [NOT NULL]
+  * IsCurrent : bit [NOT NULL]
+  * HistoryBasis : varchar(20) [NOT NULL]
+  * SourceUpdatedAt : datetime2(7) [NOT NULL]
+  * Type1Hash : binary(32) [NOT NULL]
+  * Type2Hash : binary(32) [NOT NULL]
+  * LoadBatchId : bigint [NOT NULL]
+}
+entity DimEmployee {
+  * EmployeeKey : int [PK, IDENTITY, NOT NULL]
+  * SourceSystem : smallint [NOT NULL]
+  * EmployeeNumber : int [NOT NULL]
+  * EmployeeCode : nvarchar(20) [NOT NULL]
+  * EmployeeName : nvarchar(30) [NOT NULL]
+  * EmployeeGroup : nvarchar(20) [NOT NULL]
+  * Department : nvarchar(20) [NOT NULL]
+    Email : nvarchar(100) [NULL]
+    ChiefNumber : int [NULL]
+  * ValidFrom : datetime2(7) [NOT NULL]
+  * ValidTo : datetime2(7) [NOT NULL]
+  * IsCurrent : bit [NOT NULL]
+  * HistoryBasis : varchar(20) [NOT NULL]
+  * SourceUpdatedAt : datetime2(7) [NOT NULL]
+  * Type1Hash : binary(32) [NOT NULL]
+  * Type2Hash : binary(32) [NOT NULL]
+  * LoadBatchId : bigint [NOT NULL]
+    ChiefEmployeeKey : int [FK, NULL]
+}
+entity DimCurrency {
+  * CurrencyKey : smallint [PK, IDENTITY, NOT NULL]
+  * CurrencyCode : char(3) [NOT NULL]
+  * CurrencyName : nvarchar(40) [NOT NULL]
+  * MinorUnits : tinyint [NOT NULL]
+  * LoadBatchId : bigint [NOT NULL]
+}
+entity DimBranch {
+  * BranchKey : int [PK, IDENTITY, NOT NULL]
+  * BranchCode : nvarchar(20) [NOT NULL]
+  * BranchName : nvarchar(60) [NOT NULL]
+  * City : nvarchar(43) [NOT NULL]
+  * CountryCode : char(2) [NOT NULL]
+  * CountryName : nvarchar(60) [NOT NULL]
+  * ValidFrom : datetime2(7) [NOT NULL]
+  * ValidTo : datetime2(7) [NOT NULL]
+  * IsCurrent : bit [NOT NULL]
+  * HistoryBasis : varchar(20) [NOT NULL]
+  * SourceUpdatedAt : datetime2(7) [NOT NULL]
+  * Type1Hash : binary(32) [NOT NULL]
+  * Type2Hash : binary(32) [NOT NULL]
+  * LoadBatchId : bigint [NOT NULL]
+}
+entity FactInvoiceTotals {
+  * SourceSystem : smallint [PK, NOT NULL]
+  * InvoiceId : varchar(25) [PK, NOT NULL]
+  * NetAmountOriginal : decimal(28,6) [NOT NULL]
+  * VatAmountOriginal : decimal(28,6) [NOT NULL]
+  * ShippingAmountOriginal : decimal(28,6) [NOT NULL]
+  * NetAmountEUR : decimal(28,6) [NOT NULL]
+  * VatAmountEUR : decimal(28,6) [NOT NULL]
+  * ShippingAmountEUR : decimal(28,6) [NOT NULL]
+  * GrossAmountOriginal : decimal(28,6) [NOT NULL]
+  * AmountBeforeVatOriginal : decimal(28,6) [NOT NULL]
+  * TotalAmountOriginal : decimal(28,6) [NOT NULL]
+  * GrossAmountEUR : decimal(28,6) [NOT NULL]
+  * AmountBeforeVatEUR : decimal(28,6) [NOT NULL]
+  * TotalAmountEUR : decimal(28,6) [NOT NULL]
+}
+DimEmployee |o--o{ DimEmployee : ChiefEmployeeKey
+DimDate ||--o{ FactSales : InvoiceDateKey (faturação, ativa)
+DimDate ||--o{ FactSales : PaymentDateKey (pagamento, inativa no Power BI)
+DimDate ||--o{ FactSales : FxRateDateKey (referência cambial, inativa no Power BI)
+DimCustomer ||--o{ FactSales : CustomerKey
+DimProduct ||--o{ FactSales : ProductKey
+DimSupplier ||--o{ FactSales : SupplierKey
+DimEmployee ||--o{ FactSales : EmployeeKey
+DimCurrency ||--o{ FactSales : CurrencyKey
+DimBranch ||--o{ FactSales : BranchKey
+note bottom of FactSales
+  Grão: uma linha original de fatura.
+  InvoiceId: dimensão degenerada.
+  Quantidade, preços, líquido, IVA, frete e totais.
+  Montantes em moeda original e EUR.
+end note
+note bottom of FactInvoiceTotals
+  Grão: uma fatura publicada.
+  Totais materializados pelo ETL.
+  Sem relação direta com FactSales no Power BI.
+end note
+legend bottom
+  PK: chave primária | FK: chave estrangeira
+  As três FKs de data existem no SQL.
+  Cliente, produto, fornecedor, funcionário e unidade usam versões SCD.
+  O dicionário da entrega indica a política SCD de cada atributo.
+endlegend
+@enduml
