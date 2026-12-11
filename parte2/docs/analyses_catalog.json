@@ -1,0 +1,701 @@
+[
+  {
+    "id": 1,
+    "title": "Vendas por zona e categoria",
+    "rows": [
+      [
+        "DimCustomer",
+        "ZoneName"
+      ]
+    ],
+    "cols": [
+      [
+        "DimProduct",
+        "CategoryName"
+      ]
+    ],
+    "measures": [
+      "Vendas produtos com IVA EUR"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "CalendarYear",
+        [
+          2025
+        ]
+      ],
+      [
+        "DimDate",
+        "HalfYear",
+        [
+          1
+        ]
+      ]
+    ],
+    "note": "",
+    "optional": false
+  },
+  {
+    "id": 2,
+    "title": "Frete por cidade e familia",
+    "rows": [
+      [
+        "DimCustomer",
+        "City"
+      ]
+    ],
+    "cols": [
+      [
+        "DimProduct",
+        "FamilyName"
+      ]
+    ],
+    "measures": [
+      "Frete EUR"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "YearMonth",
+        [
+          202502
+        ]
+      ]
+    ],
+    "note": "Frete imputado à linha; parcelas rejeitadas conservadas no ledger.",
+    "optional": false
+  },
+  {
+    "id": 3,
+    "title": "Quantidades por fornecedor e funcionario",
+    "rows": [
+      [
+        "DimSupplier",
+        "SupplierName"
+      ]
+    ],
+    "cols": [
+      [
+        "DimEmployee",
+        "EmployeeName"
+      ]
+    ],
+    "measures": [
+      "Quantidade"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "YearQuarter",
+        [
+          20251
+        ]
+      ]
+    ],
+    "note": "",
+    "optional": false
+  },
+  {
+    "id": 4,
+    "title": "Vendas e IVA por cliente e funcionário",
+    "rows": [
+      [
+        "DimCustomer",
+        "CustomerName"
+      ]
+    ],
+    "cols": [
+      [
+        "DimEmployee",
+        "EmployeeName"
+      ]
+    ],
+    "measures": [
+      "Vendas sem IVA EUR",
+      "IVA EUR"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "CalendarYear",
+        [
+          2025
+        ]
+      ]
+    ],
+    "note": "O IVA corresponde às vendas faturadas em 2025. A origem não identifica o montante de imposto efetivamente entregue.",
+    "optional": false
+  },
+  {
+    "id": 5,
+    "title": "Vendas no último dia de cada mês",
+    "rows": [
+      [
+        "DimProduct",
+        "CategoryName"
+      ],
+      [
+        "DimProduct",
+        "ProductName"
+      ]
+    ],
+    "cols": [
+      [
+        "DimDate",
+        "YearMonth"
+      ]
+    ],
+    "measures": [
+      "Vendas produtos com IVA EUR"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "CalendarYear",
+        [
+          2025
+        ]
+      ],
+      [
+        "DimDate",
+        "IsMonthEnd",
+        [
+          true
+        ]
+      ]
+    ],
+    "note": "Cada coluna representa um mês de 2025 com vendas publicadas no último dia. Expandir a categoria para ver os produtos.",
+    "optional": false
+  },
+  {
+    "id": 6,
+    "title": "Norte na semana ISO 14",
+    "rows": [
+      [
+        "DimProduct",
+        "FamilyName"
+      ],
+      [
+        "DimProduct",
+        "ProductName"
+      ]
+    ],
+    "cols": [],
+    "measures": [
+      "Vendas produtos com IVA EUR"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "ISOYearWeek",
+        [
+          202514
+        ]
+      ],
+      [
+        "DimCustomer",
+        "ZoneName",
+        [
+          "Norte"
+        ]
+      ]
+    ],
+    "note": "Semana ISO 14 de 2025; expandir Família → Produto.",
+    "optional": false
+  },
+  {
+    "id": 7,
+    "title": "Quantidades no primeiro quadrimestre",
+    "rows": [
+      [
+        "DimCustomer",
+        "CustomerType"
+      ],
+      [
+        "DimCustomer",
+        "CustomerName"
+      ]
+    ],
+    "cols": [
+      [
+        "DimProduct",
+        "ProductName"
+      ]
+    ],
+    "measures": [
+      "Quantidade"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "CalendarYear",
+        [
+          2025
+        ]
+      ],
+      [
+        "DimDate",
+        "FourMonthPeriod",
+        [
+          1
+        ]
+      ]
+    ],
+    "note": "Recolher Cliente → Tipo; a matriz não inclui níveis superiores a Tipo.",
+    "optional": false
+  },
+  {
+    "id": 8,
+    "title": "IVA na primavera",
+    "rows": [
+      [
+        "DimCustomer",
+        "City"
+      ]
+    ],
+    "cols": [
+      [
+        "DimProduct",
+        "FamilyName"
+      ]
+    ],
+    "measures": [
+      "IVA EUR"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "CalendarYear",
+        [
+          2025
+        ]
+      ],
+      [
+        "DimDate",
+        "Season",
+        [
+          "Primavera"
+        ]
+      ]
+    ],
+    "note": "Convenção meteorológica: 1 de março a 31 de maio.",
+    "optional": false
+  },
+  {
+    "id": 9,
+    "title": "Liquido por cliente e periodo",
+    "rows": [
+      [
+        "DimCustomer",
+        "ZoneName"
+      ],
+      [
+        "DimCustomer",
+        "CustomerName"
+      ]
+    ],
+    "cols": [
+      [
+        "DimDate",
+        "YearQuarter"
+      ],
+      [
+        "DimDate",
+        "YearMonth"
+      ]
+    ],
+    "measures": [
+      "Vendas sem IVA EUR"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "CalendarYear",
+        [
+          2025
+        ]
+      ],
+      [
+        "DimProduct",
+        "CategoryName",
+        [
+          "Ar",
+          "Cordas",
+          "Membranas"
+        ]
+      ]
+    ],
+    "note": "Roll-up limitado a Zona e Trimestre; sem frete nem IVA.",
+    "optional": false
+  },
+  {
+    "id": 10,
+    "title": "Vendas em dias úteis no segundo trimestre",
+    "rows": [
+      [
+        "DimSupplier",
+        "ZoneName"
+      ],
+      [
+        "DimSupplier",
+        "SupplierName"
+      ]
+    ],
+    "cols": [
+      [
+        "DimCustomer",
+        "ZoneName"
+      ],
+      [
+        "DimCustomer",
+        "CustomerName"
+      ]
+    ],
+    "measures": [
+      "Vendas produtos com IVA EUR",
+      "Quantidade"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "YearQuarter",
+        [
+          20252
+        ]
+      ],
+      [
+        "DimDate",
+        "IsWeekend",
+        [
+          false
+        ]
+      ],
+      [
+        "DimProduct",
+        "FamilyName",
+        [
+          "Acessórios",
+          "Artigos de Pilhas"
+        ]
+      ]
+    ],
+    "note": "Segunda a sexta-feira. Expandir as zonas até ao fornecedor ou cliente.",
+    "optional": false
+  },
+  {
+    "id": 11,
+    "title": "Evolucao mensal das vendas",
+    "rows": [
+      [
+        "DimDate",
+        "CalendarYear"
+      ],
+      [
+        "DimDate",
+        "YearQuarter"
+      ],
+      [
+        "DimDate",
+        "YearMonth"
+      ]
+    ],
+    "cols": [],
+    "measures": [
+      "Vendas produtos com IVA EUR",
+      "Frete EUR"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "CalendarYear",
+        [
+          2025
+        ]
+      ]
+    ],
+    "note": "",
+    "optional": true
+  },
+  {
+    "id": 12,
+    "title": "Produtos e volume de vendas",
+    "rows": [
+      [
+        "DimProduct",
+        "CategoryName"
+      ],
+      [
+        "DimProduct",
+        "ProductName"
+      ]
+    ],
+    "cols": [],
+    "measures": [
+      "Vendas sem IVA EUR",
+      "Quantidade"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "CalendarYear",
+        [
+          2025
+        ]
+      ]
+    ],
+    "note": "Comparação de valor e volume em níveis de categoria e produto.",
+    "optional": true
+  },
+  {
+    "id": 13,
+    "title": "Ticket medio por tipo de cliente",
+    "rows": [
+      [
+        "DimCustomer",
+        "CustomerType"
+      ],
+      [
+        "DimCustomer",
+        "CustomerName"
+      ]
+    ],
+    "cols": [],
+    "measures": [
+      "Ticket medio EUR",
+      "Faturas"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "CalendarYear",
+        [
+          2025
+        ]
+      ]
+    ],
+    "note": "Total faturado / faturas distintas; não usar a média dos valores das linhas.",
+    "optional": true
+  },
+  {
+    "id": 14,
+    "title": "Peso do frete por zona",
+    "rows": [
+      [
+        "DimCustomer",
+        "ZoneName"
+      ],
+      [
+        "DimCustomer",
+        "City"
+      ]
+    ],
+    "cols": [],
+    "measures": [
+      "Peso frete",
+      "Frete EUR"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "CalendarYear",
+        [
+          2025
+        ]
+      ]
+    ],
+    "note": "",
+    "optional": true
+  },
+  {
+    "id": 15,
+    "title": "Preco medio ponderado por familia",
+    "rows": [
+      [
+        "DimProduct",
+        "FamilyName"
+      ],
+      [
+        "DimProduct",
+        "ProductName"
+      ]
+    ],
+    "cols": [],
+    "measures": [
+      "Preco medio ponderado EUR",
+      "Quantidade"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "CalendarYear",
+        [
+          2025
+        ]
+      ]
+    ],
+    "note": "",
+    "optional": true
+  },
+  {
+    "id": 16,
+    "title": "Desempenho mensal por funcionario",
+    "rows": [
+      [
+        "DimEmployee",
+        "Department"
+      ],
+      [
+        "DimEmployee",
+        "EmployeeName"
+      ]
+    ],
+    "cols": [
+      [
+        "DimDate",
+        "YearMonth"
+      ]
+    ],
+    "measures": [
+      "Vendas sem IVA EUR",
+      "Faturas"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "CalendarYear",
+        [
+          2025
+        ]
+      ]
+    ],
+    "note": "",
+    "optional": true
+  },
+  {
+    "id": 17,
+    "title": "Fornecedores e familias vendidas",
+    "rows": [
+      [
+        "DimSupplier",
+        "ZoneName"
+      ],
+      [
+        "DimSupplier",
+        "SupplierName"
+      ]
+    ],
+    "cols": [
+      [
+        "DimProduct",
+        "FamilyName"
+      ]
+    ],
+    "measures": [
+      "Quantidade"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "CalendarYear",
+        [
+          2025
+        ]
+      ]
+    ],
+    "note": "Fornecedor principal conhecido do produto; não o fornecedor de um lote de compra.",
+    "optional": true
+  },
+  {
+    "id": 18,
+    "title": "IVA efetivo por categoria e trimestre",
+    "rows": [
+      [
+        "DimProduct",
+        "CategoryName"
+      ],
+      [
+        "DimProduct",
+        "ProductName"
+      ]
+    ],
+    "cols": [
+      [
+        "DimDate",
+        "YearQuarter"
+      ]
+    ],
+    "measures": [
+      "IVA efetivo",
+      "IVA EUR"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "CalendarYear",
+        [
+          2025
+        ]
+      ]
+    ],
+    "note": "A taxa efetiva divide o IVA total pelo valor líquido total de cada grupo. Expandir a categoria para ver a taxa por produto.",
+    "optional": true
+  },
+  {
+    "id": 19,
+    "title": "Contributo de cada categoria",
+    "rows": [
+      [
+        "DimProduct",
+        "CategoryName"
+      ]
+    ],
+    "cols": [],
+    "measures": [
+      "Quota categoria",
+      "Vendas sem IVA EUR"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "CalendarYear",
+        [
+          2025
+        ]
+      ]
+    ],
+    "note": "Percentagem do líquido publicado em 2025; respeita restantes filtros.",
+    "optional": true
+  },
+  {
+    "id": 20,
+    "title": "Faturação mensal por documento",
+    "rows": [
+      [
+        "DimDate",
+        "YearQuarter"
+      ],
+      [
+        "DimDate",
+        "YearMonth"
+      ]
+    ],
+    "cols": [],
+    "measures": [
+      "Faturas",
+      "Total faturado EUR",
+      "Ticket medio EUR"
+    ],
+    "filters": [
+      [
+        "DimDate",
+        "CalendarYear",
+        [
+          2025
+        ]
+      ]
+    ],
+    "note": "Apenas documentos completos publicados. Documentos rejeitados constam da auditoria ETL.",
+    "optional": true
+  }
+]
