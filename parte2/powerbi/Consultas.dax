@@ -1,0 +1,180 @@
+-- A01 Vendas por zona e categoria
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimCustomer'[ZoneName],
+    'DimProduct'[CategoryName],
+    "Vendas produtos com IVA EUR", [A01 Vendas produtos com IVA EUR]
+)
+
+-- A02 Frete por cidade e familia
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimCustomer'[City],
+    'DimProduct'[FamilyName],
+    "Frete EUR", [A02 Frete EUR]
+)
+
+-- A03 Quantidades por fornecedor e funcionario
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimSupplier'[SupplierName],
+    'DimEmployee'[EmployeeName],
+    "Quantidade", [A03 Quantidade]
+)
+
+-- A04 Vendas e IVA por cliente e funcionário
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimCustomer'[CustomerName],
+    'DimEmployee'[EmployeeName],
+    "Vendas sem IVA EUR", [A04 Vendas sem IVA EUR],
+    "IVA EUR", [A04 IVA EUR]
+)
+
+-- A05 Vendas no último dia de cada mês
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimProduct'[CategoryName],
+    'DimProduct'[ProductName],
+    'DimDate'[YearMonth],
+    "Vendas produtos com IVA EUR", [A05 Vendas produtos com IVA EUR]
+)
+
+-- A06 Norte na semana ISO 14
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimProduct'[FamilyName],
+    'DimProduct'[ProductName],
+    "Vendas produtos com IVA EUR", [A06 Vendas produtos com IVA EUR]
+)
+
+-- A07 Quantidades no primeiro quadrimestre
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimCustomer'[CustomerType],
+    'DimCustomer'[CustomerName],
+    'DimProduct'[ProductName],
+    "Quantidade", [A07 Quantidade]
+)
+
+-- A08 IVA na primavera
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimCustomer'[City],
+    'DimProduct'[FamilyName],
+    "IVA EUR", [A08 IVA EUR]
+)
+
+-- A09 Liquido por cliente e periodo
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimCustomer'[ZoneName],
+    'DimCustomer'[CustomerName],
+    'DimDate'[YearQuarter],
+    'DimDate'[YearMonth],
+    "Vendas sem IVA EUR", [A09 Vendas sem IVA EUR]
+)
+
+-- A10 Vendas em dias úteis no segundo trimestre
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimSupplier'[ZoneName],
+    'DimSupplier'[SupplierName],
+    'DimCustomer'[ZoneName],
+    'DimCustomer'[CustomerName],
+    "Vendas produtos com IVA EUR", [A10 Vendas produtos com IVA EUR],
+    "Quantidade", [A10 Quantidade]
+)
+
+-- A11 Evolucao mensal das vendas
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimDate'[CalendarYear],
+    'DimDate'[YearQuarter],
+    'DimDate'[YearMonth],
+    "Vendas produtos com IVA EUR", [A11 Vendas produtos com IVA EUR],
+    "Frete EUR", [A11 Frete EUR]
+)
+
+-- A12 Produtos e volume de vendas
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimProduct'[CategoryName],
+    'DimProduct'[ProductName],
+    "Vendas sem IVA EUR", [A12 Vendas sem IVA EUR],
+    "Quantidade", [A12 Quantidade]
+)
+
+-- A13 Ticket medio por tipo de cliente
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimCustomer'[CustomerType],
+    'DimCustomer'[CustomerName],
+    "Ticket medio EUR", [A13 Ticket medio EUR],
+    "Faturas", [A13 Faturas]
+)
+
+-- A14 Peso do frete por zona
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimCustomer'[ZoneName],
+    'DimCustomer'[City],
+    "Peso frete", [A14 Peso frete],
+    "Frete EUR", [A14 Frete EUR]
+)
+
+-- A15 Preco medio ponderado por familia
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimProduct'[FamilyName],
+    'DimProduct'[ProductName],
+    "Preco medio ponderado EUR", [A15 Preco medio ponderado EUR],
+    "Quantidade", [A15 Quantidade]
+)
+
+-- A16 Desempenho mensal por funcionario
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimEmployee'[Department],
+    'DimEmployee'[EmployeeName],
+    'DimDate'[YearMonth],
+    "Vendas sem IVA EUR", [A16 Vendas sem IVA EUR],
+    "Faturas", [A16 Faturas]
+)
+
+-- A17 Fornecedores e familias vendidas
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimSupplier'[ZoneName],
+    'DimSupplier'[SupplierName],
+    'DimProduct'[FamilyName],
+    "Quantidade", [A17 Quantidade]
+)
+
+-- A18 IVA efetivo por categoria e trimestre
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimProduct'[CategoryName],
+    'DimProduct'[ProductName],
+    'DimDate'[YearQuarter],
+    "IVA efetivo", [A18 IVA efetivo],
+    "IVA EUR", [A18 IVA EUR]
+)
+
+-- A19 Contributo de cada categoria
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimProduct'[CategoryName],
+    "Quota categoria", [A19 Quota categoria],
+    "Vendas sem IVA EUR", [A19 Vendas sem IVA EUR]
+)
+
+-- A20 Faturação mensal por documento
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimDate'[YearQuarter],
+    'DimDate'[YearMonth],
+    "Faturas", [A20 Faturas],
+    "Total faturado EUR", [A20 Total faturado EUR],
+    "Ticket medio EUR", [A20 Ticket medio EUR]
+)

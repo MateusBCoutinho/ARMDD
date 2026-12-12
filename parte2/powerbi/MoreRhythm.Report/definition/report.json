@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.1.0/schema.json",
+  "themeCollection": {},
+  "annotations": [
+    {
+      "name": "Author",
+      "value": "Pedro Sousa (1201428) / Mateus Coutinho (1230567)"
+    },
+    {
+      "name": "DataScope",
+      "value": "Apenas vendas publicadas após validação de qualidade; amostra fornecida."
+    }
+  ]
+}

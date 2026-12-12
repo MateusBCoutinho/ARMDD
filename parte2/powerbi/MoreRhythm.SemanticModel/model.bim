@@ -1,0 +1,2166 @@
+{
+  "name": "MoreRhythm",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "pt-PT",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "DimCustomer",
+        "columns": [
+          {
+            "name": "CustomerKey",
+            "dataType": "int64",
+            "sourceColumn": "CustomerKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "PK da versão, gerada no Data Mart."
+          },
+          {
+            "name": "CustomerId",
+            "dataType": "int64",
+            "sourceColumn": "CustomerId",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "match.PartyEntity.PartyId, com PartyType=C; identidade estável após deduplicação."
+          },
+          {
+            "name": "SourceSystem",
+            "dataType": "int64",
+            "sourceColumn": "SourceSystem",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Parâmetro SourceSystemId."
+          },
+          {
+            "name": "CanonicalCustomerNumber",
+            "dataType": "int64",
+            "sourceColumn": "CanonicalCustomerNumber",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "customers.number do representante canónico; os restantes números ficam em match.PartyMap."
+          },
+          {
+            "name": "CustomerName",
+            "dataType": "string",
+            "sourceColumn": "CustomerName",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "customers.name: TRIM, espaços repetidos; preservar grafia de apresentação."
+          },
+          {
+            "name": "TaxNumber",
+            "dataType": "string",
+            "sourceColumn": "TaxNumber",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "customers.taxpayer_number: normalizar só para comparação; valores genéricos/ausentes tornam-se NULL em clientes especiais."
+          },
+          {
+            "name": "CustomerType",
+            "dataType": "string",
+            "sourceColumn": "CustomerType",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "customers.type: dicionário Cliente Final/Revendedor/Funcionário/Interno, extensível por alteração versionada do SQL."
+          },
+          {
+            "name": "Segment",
+            "dataType": "string",
+            "sourceColumn": "Segment",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "customers.segment: Alto/Médio/Baixo; domínio versionado no SQL."
+          },
+          {
+            "name": "Address",
+            "dataType": "string",
+            "sourceColumn": "Address",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "customers.address: normalização de espaços; NULL apenas em clientes especiais previstos."
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "customers.clity, grafia real da coluna; obrigatória em clientes comuns, NULL em clientes especiais."
+          },
+          {
+            "name": "PostalCode",
+            "dataType": "string",
+            "sourceColumn": "PostalCode",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "customers.zip_code; manter texto original normalizado, sem impor formato português a outros países."
+          },
+          {
+            "name": "ZoneCode",
+            "dataType": "int64",
+            "sourceColumn": "ZoneCode",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "customers.zone; validar contra zones.code; NULL apenas nas exceções de cliente especial."
+          },
+          {
+            "name": "ZoneName",
+            "dataType": "string",
+            "sourceColumn": "ZoneName",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "zones.zone, pelo código; alteração da zona propaga-se às entidades afetadas."
+          },
+          {
+            "name": "CountryCode",
+            "dataType": "string",
+            "sourceColumn": "CountryCode",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "ref.PartyCountry; inicialmente mapa de zona para cliente: 1-4=PT, 5=ES, por regra explícita da amostra."
+          },
+          {
+            "name": "CountryName",
+            "dataType": "string",
+            "sourceColumn": "CountryName",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "ref.Country por CountryCode; ausência legítima no cliente genérico."
+          },
+          {
+            "name": "SellerCode",
+            "dataType": "int64",
+            "sourceColumn": "SellerCode",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "customers.seller, código descritivo; não é FK declarada para employees e não substitui invoices.employee."
+          },
+          {
+            "name": "PaymentTermDays",
+            "dataType": "int64",
+            "sourceColumn": "PaymentTermDays",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "customers.days_pay_invoices >= 0."
+          },
+          {
+            "name": "Phone",
+            "dataType": "string",
+            "sourceColumn": "Phone",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "customers.phone: espaços exteriores removidos; ausência opcional."
+          },
+          {
+            "name": "Mobile",
+            "dataType": "string",
+            "sourceColumn": "Mobile",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "customers.mobile: sem inventar indicativo internacional."
+          },
+          {
+            "name": "Contact",
+            "dataType": "string",
+            "sourceColumn": "Contact",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "customers.contact: TRIM; vazio opcional para NULL."
+          },
+          {
+            "name": "Email",
+            "dataType": "string",
+            "sourceColumn": "Email",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "customers.email: TRIM; validação sintática se preenchido; vazio para NULL."
+          },
+          {
+            "name": "ValidFrom",
+            "dataType": "dateTime",
+            "sourceColumn": "ValidFrom",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Início inclusivo da versão; na carga inicial, 1900-01-01 como limite convencional, sem afirmar existência histórica.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "ValidTo",
+            "dataType": "dateTime",
+            "sourceColumn": "ValidTo",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Fim exclusivo; 9999-12-31 para a versão corrente.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "IsCurrent",
+            "dataType": "boolean",
+            "sourceColumn": "IsCurrent",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "1 só na versão corrente; índice único filtrado pela chave durável."
+          },
+          {
+            "name": "HistoryBasis",
+            "dataType": "string",
+            "sourceColumn": "HistoryBasis",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "INITIAL_SNAPSHOT ou OBSERVED; identifica a origem do contexto histórico."
+          },
+          {
+            "name": "SourceUpdatedAt",
+            "dataType": "dateTime",
+            "sourceColumn": "SourceUpdatedAt",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Data/hora de atualização da origem consolidada; deteta alterações, não prova validade de negócio.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "LoadBatchId",
+            "dataType": "int64",
+            "sourceColumn": "LoadBatchId",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Identificador da carga que criou/alterou a versão; rastreável a etl.Batch."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCustomer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Snapshot = #table({\"CustomerKey\",\"CustomerId\",\"SourceSystem\",\"CanonicalCustomerNumber\",\"CustomerName\",\"TaxNumber\",\"CustomerType\",\"Segment\",\"Address\",\"City\",\"PostalCode\",\"ZoneCode\",\"ZoneName\",\"CountryCode\",\"CountryName\",\"SellerCode\",\"PaymentTermDays\",\"Phone\",\"Mobile\",\"Contact\",\"Email\",\"ValidFrom\",\"ValidTo\",\"IsCurrent\",\"HistoryBasis\",\"SourceUpdatedAt\",\"LoadBatchId\"}, Json.Document(Binary.Decompress(Binary.FromText(\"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\", BinaryEncoding.Base64), Compression.Deflate))),",
+                "    Typed = Table.TransformColumnTypes(Snapshot, {{\"CustomerKey\",Int64.Type},{\"CustomerId\",Int64.Type},{\"SourceSystem\",Int64.Type},{\"CanonicalCustomerNumber\",Int64.Type},{\"CustomerName\",type text},{\"TaxNumber\",type text},{\"CustomerType\",type text},{\"Segment\",type text},{\"Address\",type text},{\"City\",type text},{\"PostalCode\",type text},{\"ZoneCode\",Int64.Type},{\"ZoneName\",type text},{\"CountryCode\",type text},{\"CountryName\",type text},{\"SellerCode\",Int64.Type},{\"PaymentTermDays\",Int64.Type},{\"Phone\",type text},{\"Mobile\",type text},{\"Contact\",type text},{\"Email\",type text},{\"ValidFrom\",type datetime},{\"ValidTo\",type datetime},{\"IsCurrent\",type logical},{\"HistoryBasis\",type text},{\"SourceUpdatedAt\",type datetime},{\"LoadBatchId\",Int64.Type}}, \"en-US\"),",
+                "    Data = if UseSql then Sql.Database(ServerName, DatabaseName){[Schema=\"bi\", Item=\"DimCustomer\"]}[Data] else Typed",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Zona / Cliente",
+            "levels": [
+              {
+                "name": "ZoneName",
+                "ordinal": 0,
+                "column": "ZoneName"
+              },
+              {
+                "name": "CustomerName",
+                "ordinal": 1,
+                "column": "CustomerName"
+              }
+            ]
+          },
+          {
+            "name": "Tipo / Cliente",
+            "levels": [
+              {
+                "name": "CustomerType",
+                "ordinal": 0,
+                "column": "CustomerType"
+              },
+              {
+                "name": "CustomerName",
+                "ordinal": 1,
+                "column": "CustomerName"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimProduct",
+        "columns": [
+          {
+            "name": "ProductKey",
+            "dataType": "int64",
+            "sourceColumn": "ProductKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "PK da versão."
+          },
+          {
+            "name": "SourceSystem",
+            "dataType": "int64",
+            "sourceColumn": "SourceSystem",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Parâmetro SourceSystemId."
+          },
+          {
+            "name": "ProductReference",
+            "dataType": "string",
+            "sourceColumn": "ProductReference",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "products.reference: retirar padding CHAR; manter distinção da chave original."
+          },
+          {
+            "name": "ProductName",
+            "dataType": "string",
+            "sourceColumn": "ProductName",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "products.designation: retirar padding; NULL/vazio não é automatizavelmente recuperável."
+          },
+          {
+            "name": "FamilyReference",
+            "dataType": "string",
+            "sourceColumn": "FamilyReference",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "products.family -> families.reference; correspondência exata após TRIM."
+          },
+          {
+            "name": "FamilyName",
+            "dataType": "string",
+            "sourceColumn": "FamilyName",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "families.name; hierarquia independente da categoria."
+          },
+          {
+            "name": "FamilyClassification",
+            "dataType": "string",
+            "sourceColumn": "FamilyClassification",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "families.classification: branco permitido para NULL; não é um nível obrigatório."
+          },
+          {
+            "name": "CategoryCode",
+            "dataType": "int64",
+            "sourceColumn": "CategoryCode",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "products.category -> categories.Code."
+          },
+          {
+            "name": "CategoryName",
+            "dataType": "string",
+            "sourceColumn": "CategoryName",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "categories.Category; obrigatório para análises por categoria."
+          },
+          {
+            "name": "ProductClassification",
+            "dataType": "string",
+            "sourceColumn": "ProductClassification",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "products.classification: Instrumentos/Peças/Acessórios/Aparelhos/Pilhas, domínio extensível."
+          },
+          {
+            "name": "CurrentVatRate",
+            "dataType": "double",
+            "sourceColumn": "CurrentVatRate",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "products.vat_rate: taxa atual em percentagem; só diagnóstico, nunca recalcular automaticamente IVA histórico.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "ValidFrom",
+            "dataType": "dateTime",
+            "sourceColumn": "ValidFrom",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Início inclusivo da versão; na carga inicial, 1900-01-01 como limite convencional, sem afirmar existência histórica.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "ValidTo",
+            "dataType": "dateTime",
+            "sourceColumn": "ValidTo",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Fim exclusivo; 9999-12-31 para a versão corrente.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "IsCurrent",
+            "dataType": "boolean",
+            "sourceColumn": "IsCurrent",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "1 só na versão corrente; índice único filtrado pela chave durável."
+          },
+          {
+            "name": "HistoryBasis",
+            "dataType": "string",
+            "sourceColumn": "HistoryBasis",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "INITIAL_SNAPSHOT ou OBSERVED; identifica a origem do contexto histórico."
+          },
+          {
+            "name": "SourceUpdatedAt",
+            "dataType": "dateTime",
+            "sourceColumn": "SourceUpdatedAt",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Data/hora de atualização da origem consolidada; deteta alterações, não prova validade de negócio.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "LoadBatchId",
+            "dataType": "int64",
+            "sourceColumn": "LoadBatchId",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Identificador da carga que criou/alterou a versão; rastreável a etl.Batch."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimProduct",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Snapshot = #table({\"ProductKey\",\"SourceSystem\",\"ProductReference\",\"ProductName\",\"FamilyReference\",\"FamilyName\",\"FamilyClassification\",\"CategoryCode\",\"CategoryName\",\"ProductClassification\",\"CurrentVatRate\",\"ValidFrom\",\"ValidTo\",\"IsCurrent\",\"HistoryBasis\",\"SourceUpdatedAt\",\"LoadBatchId\"}, Json.Document(Binary.Decompress(Binary.FromText(\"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\", BinaryEncoding.Base64), Compression.Deflate))),",
+                "    Typed = Table.TransformColumnTypes(Snapshot, {{\"ProductKey\",Int64.Type},{\"SourceSystem\",Int64.Type},{\"ProductReference\",type text},{\"ProductName\",type text},{\"FamilyReference\",type text},{\"FamilyName\",type text},{\"FamilyClassification\",type text},{\"CategoryCode\",Int64.Type},{\"CategoryName\",type text},{\"ProductClassification\",type text},{\"CurrentVatRate\",type number},{\"ValidFrom\",type datetime},{\"ValidTo\",type datetime},{\"IsCurrent\",type logical},{\"HistoryBasis\",type text},{\"SourceUpdatedAt\",type datetime},{\"LoadBatchId\",Int64.Type}}, \"en-US\"),",
+                "    Data = if UseSql then Sql.Database(ServerName, DatabaseName){[Schema=\"bi\", Item=\"DimProduct\"]}[Data] else Typed",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Categoria / Produto",
+            "levels": [
+              {
+                "name": "CategoryName",
+                "ordinal": 0,
+                "column": "CategoryName"
+              },
+              {
+                "name": "ProductName",
+                "ordinal": 1,
+                "column": "ProductName"
+              }
+            ]
+          },
+          {
+            "name": "Familia / Produto",
+            "levels": [
+              {
+                "name": "FamilyName",
+                "ordinal": 0,
+                "column": "FamilyName"
+              },
+              {
+                "name": "ProductName",
+                "ordinal": 1,
+                "column": "ProductName"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimSupplier",
+        "columns": [
+          {
+            "name": "SupplierKey",
+            "dataType": "int64",
+            "sourceColumn": "SupplierKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "PK da versão."
+          },
+          {
+            "name": "SupplierId",
+            "dataType": "int64",
+            "sourceColumn": "SupplierId",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "match.PartyEntity.PartyId, com PartyType=S."
+          },
+          {
+            "name": "SourceSystem",
+            "dataType": "int64",
+            "sourceColumn": "SourceSystem",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Parâmetro SourceSystemId."
+          },
+          {
+            "name": "CanonicalSupplierNumber",
+            "dataType": "int64",
+            "sourceColumn": "CanonicalSupplierNumber",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "suplliers.number do representante; nome real da tabela contém esta grafia."
+          },
+          {
+            "name": "SupplierName",
+            "dataType": "string",
+            "sourceColumn": "SupplierName",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "suplliers.name: TRIM e espaços."
+          },
+          {
+            "name": "TaxNumber",
+            "dataType": "string",
+            "sourceColumn": "TaxNumber",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "suplliers.taxpayer_number, normalização sem inventar correções fiscais."
+          },
+          {
+            "name": "SupplierType",
+            "dataType": "string",
+            "sourceColumn": "SupplierType",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "suplliers.type: Material/Serviços; vazio só nas exceções genéricas configuradas."
+          },
+          {
+            "name": "Address",
+            "dataType": "string",
+            "sourceColumn": "Address",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "suplliers.address, TRIM; vazio só se facultativo ou entidade especial."
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "suplliers.city: TRIM; cidade facultativa na dimensão de fornecedor."
+          },
+          {
+            "name": "PostalCode",
+            "dataType": "string",
+            "sourceColumn": "PostalCode",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "suplliers.zip_code: texto internacional, sem geocodificação inventada."
+          },
+          {
+            "name": "ZoneCode",
+            "dataType": "int64",
+            "sourceColumn": "ZoneCode",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "suplliers.zone -> zones.code; zona inválida fica NULL e gera aviso."
+          },
+          {
+            "name": "ZoneName",
+            "dataType": "string",
+            "sourceColumn": "ZoneName",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "zones.zone; zona comercial, não prova país de residência."
+          },
+          {
+            "name": "CountryCode",
+            "dataType": "string",
+            "sourceColumn": "CountryCode",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "ref.PartyCountry explicitamente preenchida; não inferir da nacionalidade nem da zona do fornecedor."
+          },
+          {
+            "name": "CountryName",
+            "dataType": "string",
+            "sourceColumn": "CountryName",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "ref.Country; NULL se o país de estabelecimento não for conhecido."
+          },
+          {
+            "name": "Nationality",
+            "dataType": "string",
+            "sourceColumn": "Nationality",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "suplliers.nationality: descritivo independente do país de residência."
+          },
+          {
+            "name": "PaymentTermDays",
+            "dataType": "int64",
+            "sourceColumn": "PaymentTermDays",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "suplliers.days_pay_invoices >= 0."
+          },
+          {
+            "name": "Phone",
+            "dataType": "string",
+            "sourceColumn": "Phone",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "suplliers.phone, TRIM; facultativo."
+          },
+          {
+            "name": "Mobile",
+            "dataType": "string",
+            "sourceColumn": "Mobile",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "suplliers.mobile, TRIM; facultativo."
+          },
+          {
+            "name": "Contact",
+            "dataType": "string",
+            "sourceColumn": "Contact",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "suplliers.contact, TRIM; facultativo."
+          },
+          {
+            "name": "ContactPosition",
+            "dataType": "string",
+            "sourceColumn": "ContactPosition",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "suplliers.contact_position; facultativo."
+          },
+          {
+            "name": "Email",
+            "dataType": "string",
+            "sourceColumn": "Email",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "suplliers.email: validar se preenchido; vazio para NULL."
+          },
+          {
+            "name": "ValidFrom",
+            "dataType": "dateTime",
+            "sourceColumn": "ValidFrom",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Início inclusivo da versão; na carga inicial, 1900-01-01 como limite convencional, sem afirmar existência histórica.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "ValidTo",
+            "dataType": "dateTime",
+            "sourceColumn": "ValidTo",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Fim exclusivo; 9999-12-31 para a versão corrente.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "IsCurrent",
+            "dataType": "boolean",
+            "sourceColumn": "IsCurrent",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "1 só na versão corrente; índice único filtrado pela chave durável."
+          },
+          {
+            "name": "HistoryBasis",
+            "dataType": "string",
+            "sourceColumn": "HistoryBasis",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "INITIAL_SNAPSHOT ou OBSERVED; identifica a origem do contexto histórico."
+          },
+          {
+            "name": "SourceUpdatedAt",
+            "dataType": "dateTime",
+            "sourceColumn": "SourceUpdatedAt",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Data/hora de atualização da origem consolidada; deteta alterações, não prova validade de negócio.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "LoadBatchId",
+            "dataType": "int64",
+            "sourceColumn": "LoadBatchId",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Identificador da carga que criou/alterou a versão; rastreável a etl.Batch."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimSupplier",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Snapshot = #table({\"SupplierKey\",\"SupplierId\",\"SourceSystem\",\"CanonicalSupplierNumber\",\"SupplierName\",\"TaxNumber\",\"SupplierType\",\"Address\",\"City\",\"PostalCode\",\"ZoneCode\",\"ZoneName\",\"CountryCode\",\"CountryName\",\"Nationality\",\"PaymentTermDays\",\"Phone\",\"Mobile\",\"Contact\",\"ContactPosition\",\"Email\",\"ValidFrom\",\"ValidTo\",\"IsCurrent\",\"HistoryBasis\",\"SourceUpdatedAt\",\"LoadBatchId\"}, Json.Document(Binary.Decompress(Binary.FromText(\"zZdbbttGFIa3MuBTgo6CufKiJ9OyHRPQDZIQFAmCYiwx9gAUmfLiLRRdRp+yhzzWG+s/QzmVI9lpAdeoTUgih+Sc8/E//xx++MCpEJRTSYNRtf1cm4YYcmbLm9zWVUDLrij+3Qd7fCjgCWMDxrGtGBv6LaBBgr8BFwO5f7Stu5wG2TRbZen4l+U0nS8vZyucLRhPBkwMWLji8VCEQxYFlH+kHwSVLhGOTCbGNgvbbivyypZtXpfV6/9vKnzA1YrroZb+bJeKpFK6VBQNLkxdZWWDe2zzsq0akmW4UjPBk0RGceCSRYbWFPi56AwZmeLui9kYsqi2pjQ4mhbmunKPs8FOKBC3TGIymr3LxpcpJqTBtKrbfJ9QMMeR7rrLG9wgZDSQUsgwiqXanRUs6zckvcrdrGcWvyGevF73Ydi9eE/W1a0tbsybz23wXNREOOB8IEJ3tlRDrd/wWCUsiXt6ikru6Amw6Ro7MnVRNZSk3cZWpNg4JIJzpWUY60N+abE2dpMTbGBv3dmnxtZ1Rca5qcjPmX8AirtEpCTz2WI1Ow5xp6FAiFArDn4Hg8Hax3ayRZjPCehBhQDQrkI0FQqRaqgKNWHKTUUmpm7xuFxGWkolhHvC3yNZIu95vnF+ADFt8431upLMSSlikFI2OV08IiX/IR2GUEdxosPIJeTmksrptwexLx8f2cm2j+wFdRNSoZFC6PIvu7wgO0p5Q+awkcrfg6F2lA6P1B3kXvu9nVwukVBXmNJdpxwqEaun5PKg5jwwEBI6TuL9mruPZA/YcxrSDxBFVDhjgi+dmdIC0dJ4UxpVeXHjwuJCCx1KcaSw5rtFhYxuzLVp7o3Jl2MsEDvjZHSZLqbno5ScpWSUztNFNoKsUMie7uF65DFxTCn6KRPMHwqpRdDT6qPsPeqBRW38AMzJxf2CGoupYM6bkHxpYJ+GwKkvqrLJ1w4Ej2AVWqkjRbjT5LQroUcoswZLQ0n559eEe5afranh/D6KhCEKQdLxPEsXd789xvBQckpqVKjXdxJq/AstHT6YfR/vQ+kFWGFO3OEXRJhQ4QAiodO6KyuytMWtw9P69Y0n2tmtkEec/e5LVeeNZ+aGx7a58vLjrjqd/MbZ8nT2z2FhDeFCaX1fgkD0LY50s7WlxTpoWnvrJvFhwtUw/IKwOKMiBq2kb4rI5O5rY9fQTb8Ooo+Axxz42bw267xFyZpNnaNe7a+dbSsPjvs1My0+mfI67x2RDVSkyTKdrqC13ydP1WvYayyGRahv2CCuVV57rAe9xLM2W/GAuW3F1VCJIZM7RNBS4moSsb01V1emzIvCkv2mC5dHMGLna/w7Uuk4ff9+Rpaj80U2Sadwrek0XZy/zWaU8PCbdUvGBSdZe/dH4VqK4wLLWoNRt7YmiOXVTzJ5TVjEwlBB1ccb2GdE43qGFWdDpYZ81zCghZLeruBXF7Up17ZZV/dO9M5uLKoBLtQ3VD0hp/S8vrWotWZXdytox7VTk6qGBL16oC00H+NuC8/ytqfRScjk6QLcc3woNokj9Z8yQWWhieJi72zPRFIRgknkkrP3MEZV05pdg8DY0Qbh3JnBxifumvq9TmHvSKSxEvI4JMtser4M3GvZsit+4NlaqjiJwv02AaHd79adxTqH8F7SdhQVESDFhy8wj7+9wHWwfpGzakv+FttbeIG7xt0GX7GzG9QVuUgXsx/i8W8u6tibyyYvrO/Mnn55+YRZXwzbx78A\", BinaryEncoding.Base64), Compression.Deflate))),",
+                "    Typed = Table.TransformColumnTypes(Snapshot, {{\"SupplierKey\",Int64.Type},{\"SupplierId\",Int64.Type},{\"SourceSystem\",Int64.Type},{\"CanonicalSupplierNumber\",Int64.Type},{\"SupplierName\",type text},{\"TaxNumber\",type text},{\"SupplierType\",type text},{\"Address\",type text},{\"City\",type text},{\"PostalCode\",type text},{\"ZoneCode\",Int64.Type},{\"ZoneName\",type text},{\"CountryCode\",type text},{\"CountryName\",type text},{\"Nationality\",type text},{\"PaymentTermDays\",Int64.Type},{\"Phone\",type text},{\"Mobile\",type text},{\"Contact\",type text},{\"ContactPosition\",type text},{\"Email\",type text},{\"ValidFrom\",type datetime},{\"ValidTo\",type datetime},{\"IsCurrent\",type logical},{\"HistoryBasis\",type text},{\"SourceUpdatedAt\",type datetime},{\"LoadBatchId\",Int64.Type}}, \"en-US\"),",
+                "    Data = if UseSql then Sql.Database(ServerName, DatabaseName){[Schema=\"bi\", Item=\"DimSupplier\"]}[Data] else Typed",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Zona / Fornecedor",
+            "levels": [
+              {
+                "name": "ZoneName",
+                "ordinal": 0,
+                "column": "ZoneName"
+              },
+              {
+                "name": "SupplierName",
+                "ordinal": 1,
+                "column": "SupplierName"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimEmployee",
+        "columns": [
+          {
+            "name": "EmployeeKey",
+            "dataType": "int64",
+            "sourceColumn": "EmployeeKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "PK da versão."
+          },
+          {
+            "name": "SourceSystem",
+            "dataType": "int64",
+            "sourceColumn": "SourceSystem",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Parâmetro SourceSystemId."
+          },
+          {
+            "name": "EmployeeNumber",
+            "dataType": "int64",
+            "sourceColumn": "EmployeeNumber",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "employees.number; cabe em int, origem numeric(6,0)."
+          },
+          {
+            "name": "EmployeeCode",
+            "dataType": "string",
+            "sourceColumn": "EmployeeCode",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "employees.code: código descritivo."
+          },
+          {
+            "name": "EmployeeName",
+            "dataType": "string",
+            "sourceColumn": "EmployeeName",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "employees.name: TRIM."
+          },
+          {
+            "name": "EmployeeGroup",
+            "dataType": "string",
+            "sourceColumn": "EmployeeGroup",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "employees.[group]: grupo funcional."
+          },
+          {
+            "name": "Department",
+            "dataType": "string",
+            "sourceColumn": "Department",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "employees.departament: grafia real da coluna."
+          },
+          {
+            "name": "Email",
+            "dataType": "string",
+            "sourceColumn": "Email",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "employees.email: TRIM e validação sintática."
+          },
+          {
+            "name": "ChiefNumber",
+            "dataType": "int64",
+            "sourceColumn": "ChiefNumber",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "employees.chief: validar autorreferência e ciclos; NULL representa topo da hierarquia."
+          },
+          {
+            "name": "ValidFrom",
+            "dataType": "dateTime",
+            "sourceColumn": "ValidFrom",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Início inclusivo da versão; na carga inicial, 1900-01-01 como limite convencional, sem afirmar existência histórica.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "ValidTo",
+            "dataType": "dateTime",
+            "sourceColumn": "ValidTo",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Fim exclusivo; 9999-12-31 para a versão corrente.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "IsCurrent",
+            "dataType": "boolean",
+            "sourceColumn": "IsCurrent",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "1 só na versão corrente; índice único filtrado pela chave durável."
+          },
+          {
+            "name": "HistoryBasis",
+            "dataType": "string",
+            "sourceColumn": "HistoryBasis",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "INITIAL_SNAPSHOT ou OBSERVED; identifica a origem do contexto histórico."
+          },
+          {
+            "name": "SourceUpdatedAt",
+            "dataType": "dateTime",
+            "sourceColumn": "SourceUpdatedAt",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Data/hora de atualização da origem consolidada; deteta alterações, não prova validade de negócio.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "LoadBatchId",
+            "dataType": "int64",
+            "sourceColumn": "LoadBatchId",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Identificador da carga que criou/alterou a versão; rastreável a etl.Batch."
+          },
+          {
+            "name": "ChiefEmployeeKey",
+            "dataType": "int64",
+            "sourceColumn": "ChiefEmployeeKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "FK para DimEmployee.EmployeeKey na data de início da versão do subordinado."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimEmployee",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Snapshot = #table({\"EmployeeKey\",\"SourceSystem\",\"EmployeeNumber\",\"EmployeeCode\",\"EmployeeName\",\"EmployeeGroup\",\"Department\",\"Email\",\"ChiefNumber\",\"ValidFrom\",\"ValidTo\",\"IsCurrent\",\"HistoryBasis\",\"SourceUpdatedAt\",\"LoadBatchId\",\"ChiefEmployeeKey\"}, Json.Document(Binary.Decompress(Binary.FromText(\"xVPLbsIwEPwVy2cHJc4DkVMRpS2oTVGDekGoWhETGSU2dRIO/Z0e+iH8WNdAWlp6hSZW1p6dTSaj3dnMY/am43GjXhshDVA8aJMLcoz0s1IqWdUGarnRFjAlvAkFuSjxtFq13KsSZFXoHLlyAZ11TRln1Ou5ruN6uKauG+8WVvXwcjzu+MdobRrB6CgZTUf9+5c06U/Su8cpsrnr9Rw3ctze1PPiIIqDLkXlfM5m3EZGlzmUsrbqbgyohawWmjzIvBEFuW0z3z+SaYPna2nEYvuxfcekaopi/ziH4CDm3Aq2H0DNPm59RlMDpa6QnYIBkuqlBPJ0gJ6FysRe5on/1a7uD7fDM7nNfSs+ROUBxoDRZC3VztKkUdoaDGRyQI6F/+gTtau5oOowbFWHNjI6UGIjrLkDMGhp1no+0FUNJIOKJAfC/3VKGPPuUadEuI0YHYLKUItA/rDY4KiRgbEOKvS9Q/pfydNR/Q2Iw5suOKu+t5/V+Sc=\", BinaryEncoding.Base64), Compression.Deflate))),",
+                "    Typed = Table.TransformColumnTypes(Snapshot, {{\"EmployeeKey\",Int64.Type},{\"SourceSystem\",Int64.Type},{\"EmployeeNumber\",Int64.Type},{\"EmployeeCode\",type text},{\"EmployeeName\",type text},{\"EmployeeGroup\",type text},{\"Department\",type text},{\"Email\",type text},{\"ChiefNumber\",Int64.Type},{\"ValidFrom\",type datetime},{\"ValidTo\",type datetime},{\"IsCurrent\",type logical},{\"HistoryBasis\",type text},{\"SourceUpdatedAt\",type datetime},{\"LoadBatchId\",Int64.Type},{\"ChiefEmployeeKey\",Int64.Type}}, \"en-US\"),",
+                "    Data = if UseSql then Sql.Database(ServerName, DatabaseName){[Schema=\"bi\", Item=\"DimEmployee\"]}[Data] else Typed",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Departamento / Funcionario",
+            "levels": [
+              {
+                "name": "Department",
+                "ordinal": 0,
+                "column": "Department"
+              },
+              {
+                "name": "EmployeeName",
+                "ordinal": 1,
+                "column": "EmployeeName"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimDate",
+        "columns": [
+          {
+            "name": "DateKey",
+            "dataType": "int64",
+            "sourceColumn": "DateKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "PK determinística AAAAMMDD; reservam-se -1 (desconhecida) e -2 (não aplicável)."
+          },
+          {
+            "name": "FullDate",
+            "dataType": "dateTime",
+            "sourceColumn": "FullDate",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Data de calendário gerada; NULL apenas nas duas linhas técnicas.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "DayOfMonth",
+            "dataType": "int64",
+            "sourceColumn": "DayOfMonth",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "DAY(FullDate)."
+          },
+          {
+            "name": "DayOfWeekISO",
+            "dataType": "int64",
+            "sourceColumn": "DayOfWeekISO",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Segunda=1 ... domingo=7, independente de SET DATEFIRST."
+          },
+          {
+            "name": "DayName",
+            "dataType": "string",
+            "sourceColumn": "DayName",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Designação portuguesa por dicionário de calendário.",
+            "sortByColumn": "DayOfWeekISO"
+          },
+          {
+            "name": "ISOWeek",
+            "dataType": "int64",
+            "sourceColumn": "ISOWeek",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Semana ISO 8601, associada sempre a ISOYear."
+          },
+          {
+            "name": "ISOYear",
+            "dataType": "int64",
+            "sourceColumn": "ISOYear",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Ano ISO; pode diferir de CalendarYear nas fronteiras anuais."
+          },
+          {
+            "name": "ISOYearWeek",
+            "dataType": "int64",
+            "sourceColumn": "ISOYearWeek",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "ISOYear*100+ISOWeek; elimina ambiguidade entre anos."
+          },
+          {
+            "name": "MonthNumber",
+            "dataType": "int64",
+            "sourceColumn": "MonthNumber",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "1 a 12."
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Nome português do mês.",
+            "sortByColumn": "MonthNumber"
+          },
+          {
+            "name": "YearMonth",
+            "dataType": "int64",
+            "sourceColumn": "YearMonth",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "CalendarYear*100+MonthNumber."
+          },
+          {
+            "name": "QuarterNumber",
+            "dataType": "int64",
+            "sourceColumn": "QuarterNumber",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "1 + FLOOR((MonthNumber-1)/3)."
+          },
+          {
+            "name": "YearQuarter",
+            "dataType": "int64",
+            "sourceColumn": "YearQuarter",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "CalendarYear*10+QuarterNumber."
+          },
+          {
+            "name": "FourMonthPeriod",
+            "dataType": "int64",
+            "sourceColumn": "FourMonthPeriod",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "1 + FLOOR((MonthNumber-1)/4), janeiro-abril=1."
+          },
+          {
+            "name": "HalfYear",
+            "dataType": "int64",
+            "sourceColumn": "HalfYear",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "1 + FLOOR((MonthNumber-1)/6)."
+          },
+          {
+            "name": "CalendarYear",
+            "dataType": "int64",
+            "sourceColumn": "CalendarYear",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Ano civil."
+          },
+          {
+            "name": "Season",
+            "dataType": "string",
+            "sourceColumn": "Season",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Estação meteorológica do hemisfério norte: primavera=março-maio, verão=junho-agosto, outono=setembro-novembro."
+          },
+          {
+            "name": "SeasonYear",
+            "dataType": "int64",
+            "sourceColumn": "SeasonYear",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Ano de início da estação; janeiro/fevereiro pertencem ao inverno iniciado em dezembro anterior."
+          },
+          {
+            "name": "IsWeekend",
+            "dataType": "boolean",
+            "sourceColumn": "IsWeekend",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "DayOfWeekISO IN (6,7)."
+          },
+          {
+            "name": "IsMonthEnd",
+            "dataType": "boolean",
+            "sourceColumn": "IsMonthEnd",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "FullDate=EOMONTH(FullDate)."
+          },
+          {
+            "name": "LoadBatchId",
+            "dataType": "int64",
+            "sourceColumn": "LoadBatchId",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Carga de geração do calendário."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimDate",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Snapshot = #table({\"DateKey\",\"FullDate\",\"DayOfMonth\",\"DayOfWeekISO\",\"DayName\",\"ISOWeek\",\"ISOYear\",\"ISOYearWeek\",\"MonthNumber\",\"MonthName\",\"YearMonth\",\"QuarterNumber\",\"YearQuarter\",\"FourMonthPeriod\",\"HalfYear\",\"CalendarYear\",\"Season\",\"SeasonYear\",\"IsWeekend\",\"IsMonthEnd\",\"LoadBatchId\"}, Json.Document(Binary.Decompress(Binary.FromText(\"vL3djl7H0WZ5LzrWB3Dn/j8UYBiwAP8MeuCTxhzQaLZNQCYBmhQGvpuBD+ZC+sYm372jaq+siGCrauczQKP7lSlxqbIyVvNRRkX89//+X+XHT99++UX4fw3/14///b+G/z8o5d2wvhveDT/+8Pj0X++G+n9++HH4cf3xh999/ufHT3///MOPc/mx/uJy/F/1c/17f37/6cPHL/WXzn+8/k+PD4//9/z04w9/+PTrhy+fzr9j+fHrl28ffvyf73/51wdCC6Cl/p2P3/m/ffj7t0//4/1//c/6+7//4em3e8a8mnxCHXoEevzhx7HCf/g/P3z5X/+vnDyBPP3w41TZP/wf395/+SonzyDP9bta2ZX88ZOevIC8/PDjUtn1G/1/68ErwOsP9VLXf5P/9r/+n7+9/x+fO0DjW72Buf3w49aUkoi5g7n/8OMeVFIB+U01HB/x8O5CD+/qF/jOl5IKDWkND2kNvpZUaKhrqOqqf+2KSYWGuoaqrvrXL6tJRYa6hqqu+tcsp9vU8GoPsNZQrVX/mvUkgkJYQxVW/WtfUCPQY8dThrOG6qwH4mVBqdBQ11DVVf/aFZQKDYMN1WD1r11BidAFBivvHn+rKygVGQIrVWD1r1lQt6nh3S5QV3n8qas0BSWCQlqlSquMQUFNQE8dTxnaKlVb9a9dQanQkFep8qp/7QpKhYbCSlVY/WtXUCo0DFaqwepfvywoFRkCK1Vg9a9ZULep8d2GukpVV/1rFpQGOkJaY5VW/WtfUDPQc79THqGtsWqr/rUrqE7o42t/JpcrphaLqa6cWnD99/r9h/rbAl3e9lWXK60WS6uunnTsEewjrr4sKB16AvrIq6yoDtjoepcrqxbLqs1/j1BRF1CPnOpragF76XrQK+BHVnVFpWNvYB+Z1dWVjr2DfWRXV1cy9hVey1N4fVlYOjZcZumVldWBG97xARqz5MrSkmFhMEutvrZWwNeuZw2JWXJ1xaWDw2WWYF116eBQmiVZV146OJRmUfZleenYUJplWZZXB258z2Ezy7EsLxW2QGSWYX15bYBvPc+6QGWWY1156eAQmuVZV146OLRmudaVlw4Oq1mwfVleOjakZsmW5dWBG99z6MxSLctLhoXILNH68toB37ueNVRmqdaVVzd4m7jGK3GNWeJq0fWX//i+/ps9cceA+5cvH//5vqLfn39P/GWPV+Aas8AlQ49Ah3lLRp5AdnHrPjW63uOVtsYgbamgC6BJ2Ho8Jj2x6+eOx7wCHoctHXsDOw5bOvYOdhy2ZOwrbI1Z2NKxobEgbHXghnd8gMKCsCXDQl9p2BoGwIeeZw2FZWFLB4fKsrClg0NpWdjSwaG0JGzp2FBaELY6cON7DpsFYUuFLRBZGrYGvEwPpeNZF6gsC1s6OISWhS0dHFrLwpYODqslYUvHhtSCsNWBG99z6CwIWzIsRJaGrQHv1PVzx7OGyrKwpYNDaPaU6MtLBR+hNXtS9OUlg8Nq9qboyqsXu4240xVxJ4u4TXG11HoiP/3ty8dfDDpZA1J55SWfrnA7WbhtSksEHQE9Ym1QWHivrp/fgA6/wdMVbCcLtr6sVOgZ6CPe+qJSoRegj5DrS0qFXoE+Iq4rKBV5A/kIuE1B3abGd3sH9Ei2TUFpoFeknZ4ibVBReK4e5n7HPMBblml9SanY0JcFW19TKjYsZunWF5WKDYtZtnVVpULDYpZsm7K6jY1vOARmkbapKxEV7rIsG9QV3qrPpN3poKEvC7O+rlRsWMwSra8rEbtAZhZrfV2p2HCZhVpXVyo0VGaRtqmr29jwhhdIzLJsU1ciKvRlITaoKzxS1/+n30FDYJZifV2p2NCYRVlfVyo2ZGZ51teVig2XWZp1daVCQ2WWZZu6uo0Nb/gIiVmIbeqqD7VNkPOVIGdLkEFV4W16OL4Lf3z/8Sm7zs/g8rpTnq8cOVuO9DUlIo8gH2HSV5SIPIF8RElfTyLyDPKRJF01icALwEeObGrpLjQqpfkKkLMFyKaSNMwNzCM6BpWEB+n6udsR70AfAdJXkoZ8pcj5KUX6UhKhYS7LkL6WRGiYyyKkKyYRGeayANlU011qeLMHSMuSY1NOGih8ZZkx+MFgvEKfP/vW55ShLEuO/geDRWiYy+Kj/8FgERoCs/DofzBYhIbALDu6HwzWkAsEZsmx+cHgu9TwbheoyyIjC0oEhbQsLAYFhXfnM8j2OWVoyyKjLygRGvKy3OgLSoSGwiw1+oISoWEwC42uoERkCMwiY1NQd6nx3Ya6LCs2BaWBQlqWEoOCwktzKd1OeYS2LCv6ghKhIS977vQF1QfdZtXlyqqLZVVfTi243ryfv336xxN5Cch/rWf2n8/f+4qXK6guFlRdLUmwI7BHSm0K6R4yutHLlU4XS6dNFSmIM4hHKg1KCC/KZex1uAvARyr19SPhruAeydQXj4S7gXukU187Eu4O7hFNXe0osFcuXZ5yaVM895jhVR5gJ8ujTfUokBCT5dCgfPB+XKZe5ws3WQ719SMBQ1GWRX0BScAwleVRX0ESMExlYdSVkIQLU1kSbUroHjO+z5CUJdCmhBRI+MmSZ1BCeCo+Gxg7nG+Boix5+hKSgCEqS5++hCRg6MoSqC8hCRi2svjpSkjChawsezYldI8Z3ucCTVnmbEpIgYSgLGsGJYRX4bL0Ol8oyrKmLyEJGKKyvOlLSAKGrixz+hJSgEfYygKnK6Ee3DbyrVfkW4MG1xfE9UH85Zm42kCwxx9Nym+9zesV9tagu1VCHEFMWlsLHn/L+mpu+D1dr7i3Zn2tGu4MbtzUquEu4MYdrRruCm7YzqrBbsC6XtabyPgm7yC6RlYF8cp5a97FWvDee/6XwQ6nO8BMWQurBgxBZf2rGjA8lTWvasDwVNK5quHCU0Hb6k1mfJ+hqKBnVYKEndKG1YI33nNIYI/zhaCyblUNGJ7KWlUl4AJdZX2qGjBslTSpariQVdChepMZ3ucCTQXtqRIkBJX2po541T1b+3qcLxSVNaZqwBBV1pWqAUNXWUuqBgxbJf2oGi5kFTSj3mSG93mEpoJOVAkSgrJXxaCE8I47Dm883zZhblfC3Cxh+gJqsfUe/PT3z//6+sTd3vR93a6guVnQ9AWkAY8AH3nTF5AGPAF85E1XQBruDO6RN5sCusmMrvN2Rc3NomZTQBLkCuSRMoMCKgCXbue7gXwETV9CGvAO8JE3fQlJwFfs3J5ip68hDRm6stjpikgDhq4sdjZVdBMaXukBprLE2ZSRhAlJWdgM6giPufVzryOGpyxv+kLSkKEri52+kjRkWMvSp68kDRnWsvTpKkkDhrUsfTaVdBMa3uoCYVnwbCpJwoSqLHMGlYQ33fq50xEXyMpip68kDRnKsvTpK0lDhrgshPpK0pDhLQuhrpI0YGjLQmhTSTeh8a2GsCx/NpUkYUJVFj2DSsLTbv3c64ghK0ufvpIk5BHKshDqK0lDhrgsi/pK6kJus+h+ZdHdsqiroxa7P37564d//u15Vu7+DB6fwX/+9vXzp+9+yfsVRncLo00h3aZG13q/guhuQbSpJBF0AvQIoUEp4ZW3fu53yjPYRxD1taRCL0AfgdQXkwq9An0EU19NKvQG9JFMXUGpyDvIRzRtCuo2NbzbVyzdn2JpU1EiKqxlkTQoKTz+1s/dznmAuCyW+ppSseEvi6e+qFRsaMxiqq8qFRsas5zqykqFhsYsqDZ1dRsb33AYzEJqU1ciKuRlATWoK7wI18/9Dhr+spDq60rELtCYhVVfVyo2ZGah1deVig2XWWp1daVCQ2UWW5u6uo0Nb3iBxCyyNnUlokJfFleDusIzcf3c76AhMIusvq5UbGjMoquvKxUbMrMI6+tKxYbLLMO6uhKhR6jMQmxTV7exfqbP8O45Rg7vLEY2VdUyH39mrL/jt2fm8Zbx+DC9oqoqtAB6JMhgSy4ejuvnN6CjU67sEewjSPotuSr0BPQRJ/2WXBV6BvpIk35Lrgq9AH2kSbclV0VeQT7CZLMl9zY1vtsboEeMZEGpoDugR4IMCgoPyfVzt1N+DpKVbUHSV5SKDXtZnPQlpWJDYpYmfU2p2JCYpUlXVCo0JGZhsqmq29jwgg/wl8XIpqxEVKjLEmRQV3hZrp/7HTTsZUHS15WKDYlZnPR1pWLDZZYmfV2J2AUuszTp6kqFhsosTDZ1dRsb3vACiVmMbOpKRIW+LEEGdYV35vq530FDYBYkfV2p2NCYxUlfVyo2ZGZp0teVig2XWZp0daVCQ2UWJpu6uo2NbzgkZjGyqSsNdYS+LEEGdYVX5/q520GPEJi9hPq66sRuQ+xwhdgh2975klz/iT99/hXx+RgJ+fove7iy7JCt79SxR7DD/Z069AS0W+DZARtd8OGKsUOwwVNGXUBNVnhOeIGunzse9Ap4vMJTx97Ajld46tg72PEKTxn7irRDtsJTx4bLghWeHbjhHR+gsWCFpwwLg6UrPCe8RdfPHc8aEstWeOrgcFm2wlMHh9KyFZ46OJSWrPDUsaG0YIVnB258z2GzYIWnClsgsnSF54Qn6fq531kXqCxb4amDQ2jZCk8dHFrLVnjq4LBassJTx4bUghWeHbjxPYfOghWeMixElq7wnPAyXT93PGuoLFvhqYNDaNkKTxl8hNayFZ7d4G3WLFfWLEnf7Uty/ab87sO/SS4B+Q+ffv3w5ftfd7myZgk6b3two2terphZgt5bHXYCNum+nfBAXT/3POsZ9Lj/VghfAI87cIXwFfC4B1cI3wAPu3CF7B1s14fbgxve8yttlqgTV8eFydJe3BkP1vVzx9MeILOsG1dIh9OyflwhHWrLOnKFdKgt6ckVwqG2oCu3Bzi+7bBa0Jer40JoaWfujPfr+rnnccNpWW+ujl6gtqw7V0iH4LL+XCEdfks6dIVw6C3o0e0BDm97gdiCLl0dF0pL+3RnvGbXzz2PG1LLOnWFdKgt69UV0iG4rFtXSIffkn5dHXyE3oKO3R7g8LaPEJs9tTZV1ovL6Lu9e3pmfcw+yvd/Pv7xIxE+piXVX//5/af6K+dve/5Pjw/D0+rR7Tec9ANdgE72f4rII8jJ/k8ReQI52f8pIs8gx/s/ReAFYL//8y7UF9ODuYLp939qmBuYyf7PAnLpeMQ70PH+TxHZcu5BzvZ/qtAwV7b/U4WGuZL9nyoyzBXs/7xNDW/2AGkF+z9FUPgq3f85Aj12PGUoK9v/qULDXNn+TxUaAsv2f6rQEFiy/1NELhBYsP/zNjW82wXqCvZ/iqCQVrr/cwJ66njK0Fa2/1OFhryy/Z8qNBSW7f9UoWGwZP+nigyBBfs/b1Pjuw11Bfs/RVBIK93/OQM99zvlEdrK9n+q0JBXtv+zE7rNquXKqk/PtP4/SjTgeiS//1B/W6DL277qcoXVkuwA1aFHoN0e0A7Y6HaXK6mWYBeojDqDmuwDXcBeuh70Ani8E1THXsGO94Lq2BvY8W5QHXsHO9wPKkNf2fX5jZaF1YEbXvEBFgv2hMqwEFi6K3QFfO161nBYti9UB4fKsp2hOjiMlu0N1cFhtGR3qI4NowX7Qztw43sOmQU7RGVYeCzdI7oBvvU86wKVZbtEdXAILdsnqoNDa9lOUR0cVkv2iurYkFqwW7QDN7znBToL9ovKsBBZumN0B3zvetZQWbZnVAeH0LJdo93gbeIar8Q1ZomrRdd/sz++r8fyxB0D7l++fPzn+4p+f/498Zc9XoFrTAKXjDyC7PLWfWp0wccrbo1B3FJBZ0CTtDW8u9jn606vY14Aj9OWjr2CHactHXsDO05bOvYOdpi2ZOgrbY1R2urADa/4AIMFaUuGhb3StDUMgA89zxoGy9KWDg6TZWlLB4fRsrSlg8NoSdrSsWG0IG114Mb3HDIL0pYMC4+laWvAw/S5JLfTWReoLEtbOjiElqUtHRxay9KWDg6rJWlLx4bUgrTVgRve8wKdBWlLhoXI0rQ14Jn6/EmLXmcNlWVpSweH0LK0pYNDa/ai6MtLBR9hNXtSdOUlY0Nq9qbYlNd9btD7Ol3pdgrm5L6A1m/ET3/78vEXY07W9lReWVvTlWundE7ugAfr88eIXosOj3m6ku2UzcmVoSeg4zm5MvQMdDwnV4ZegA7n5MrIK8huTu59any3N0DdnFwVdAc0mZM74L36jAR9TvkKtVM6J1fGhr2yObkyNiSWzcmVsSGxZE6uDA2JBXNy72PDCz7AX8GcXBUV6krn5A54rT7HDXU6aNgrm5MrY0Ni2ZxcGRsuy+bkqtgFLkvm5MrQUFkwJ/c+NrzhBRIL5uSqqNBXOid3wDP1sHY8aAgsm5MrY0Nj2ZxcGRsyy+bkythwWTInV4aGyoI5ufex8Q2HxII5uSLqCH2lc3IHvE8P29sPug2S8xUkZwuSvqpa8vyIsB+fAuz8DC6v+w7PV5qcLU36mhKRR5CPLOkrSkSeQD6ipKsnEXgG+AiSTTXdhUbXer4S5GwJsqklDXMF88iOQSXhSfr8aZ0+R7wBfSRIX0ki8g7yESN9JWnIV4icn0KkLyURGuKyDOlqSUSGuCxBNsV0lxpe7AHOsujYVJMGCl1ZaAx+MBjv0OcfvPucMoxl0dH/ZLAIDXFZfvQ/GSxCw1+WHv1PBovQ8JeFR/eTwSIy/GXRsfnJ4LvU8G4XqMsyY/OTwRoopGVpMSgovDyXodspF2jLMqMvKBEa8rLg6AtKhIbCLDb6ghKhYTBLja6gRGQIzDJjU1B3qfHdhrosLDYFpYFCWhYTg4LCW/M59qrPKUNbFhZ9QWnQI+RlidEXlAgNhdl7py+oPug2qi5XVF2SUbcvuPXO//zt0z+ewEsA/mv9bv3n8/e+4OXKqUsw5fYmMrrUy5VPl2DArYQ4gZjMti14VD7nt/U43BngeKythruAG0+01XBXcONhthruBm44x1aD3YF1I2xvIsObfCXSJZpeK0HCS+ng2oIX5LMDq8PxDlBTNrNWA4ahsnG1GjBElU2q1YAhqmRIrYYLUQXzaW8y4/sMRwWjaSVI6CmdSlvwWnwucuhxvjBUNpBWAi4QVTaLVgOGrrIxtBowbJVMoNVwIatg+OxNZnifCzQVzJ2VICGodORswcPwGQp7nC8UlU2b1YAhqmzQrAYMXWUzZjVg2CoZLyvhjpBVMFn2JjNocF2vsLcGDa4vgOsD+MszcLUxZMcw2d9aQOuV89a0u7XgAfj87xuv4oaHu15xb81aWzXcCdy4r1XDncGNm1o13AXcsKNVg12Bde2sN5HxTd5AdL2sEuIOYtLIWvDgew4563C4V9xb0y5WDRh+ylpYNWBoKutf1YChqaR5VcOFpoLO1ZvM8DoPMFTQtipBQk5pz2rBK+/ZmtTjfOGnrGFVA4amsm5VDRi2ylpVJeACWyV9qhouZBU0qd5khve5QFNBh6oECUGl7akj3nXHd73OF4rKelM1YIgqa0zVgKGrrCtVA4atkpZUDReyCvpRbzLj+wxNBc2oCuQIQaWdqCNecs9VHx3Od4Si7FnRl1APcJsztytnbpYzfQG12Prb/vT3z//6+sTd3vQFb1fc3Cxu+gLSgEeAj7jpCkjDncA94mZTQDeZ0XXerqS5WdJsCkiCXIA8QmZQQAXg0u18V5CPnOkLSAPeAD7ipi8hDXgH+EidvoQk4Ct1bk+p09WQBgxbWepsiugmNLzRA0RlgbOpIgkTjrKsGZQR3nLr515HDE1Z3PR1pCHDVpY6fSFpyJCWhU9fSRoypGXh01WSBgxpWfhsKukmNL7V8JXlzqaSFMwCVVnkDCoJT7r1c6cjLpCVpU5fSRoylGXh01eShgxxWQb1laQhw1uWQV0lacDQlmXQppJuQuNbDWFZ/GwqScKEqix5BpWEl936udcRQ1YWPn0lachQlmVQX0kS8ghxWRT1laQhw1sWRV0ldQG3UXS/ouhuUbSpoxa5P/6Nvl5LNM/hqid0fIb++dvXz5++d6v3K4buFkObQhJBR0CPCBpUEp546+c3oMPv7n7F0N1iqC8lFXoG+oijvpZU6AXoI5b6YlKhV6CPXOqqSUXeQD6CaVNQt6nx3d4BPUJpU1Aa6BVI96dAGlQUHn7r527HPMBbFkp9SanY0JeFU19TKjYsZiHVF5WKDYtZSnVVpULDYhZTm7K6jY1vOARmEbWpKxEV7rJ4GtQVnoPr534HDX1ZRPV1pWLDYhZVfV2J2AUys8jq60rFhssss7q6UqGhMgutTV3dxoY3vEBiFlibuhJRoS8Lq0Fd4Y24fu530BCYBVZfVyo2NGbB1deVig2ZWYD1daViw2WWYF1dqdBQmUXYpq5uY8MbPkJiFl+buupDbRLk8O45QQ7vLEEGa3LxbFw/P/7kWH/fb8/kY4TH8YuvOebKLmAfQdKvyVWhR6CPOOnX5KrQE9BHmvRrclXoGegjTbo1uSryAvIRJps1ubepQUFV6AroESObNbki6AbokSCDgsIzcv3c75R3sI8g6QtKhH6OkxVtcdJXlIoNh1ma9CWlYsNhliZdTanQcJiFyaaobmPD+z1AXxYjm6oSUWEuS5BBWeFduX7ud9CQlwVJX1cqNhxmcdLXlYoNlVma9HWlYkNlliZdXYnQBSqzMNnU1W1seMMLJGYxsqkrERX6sgQZ1BVemevnfgcNgVmQ9HWlYkNjFid9XanYkJmlSV9XKjZcZmnS1ZUKDZVZmGzq6jY2vuGQmMXIpq5EVOjLEmRQV3hzrp+7HfQIgVmQ9HWlYkNj9hLq66oTu42ywxVlh2x950ty/Sf+9PlXhOjjj46v/7KHK8oOyf5OHXoE2i3w7ICNLvhwpdgh2OApo86gJis8JzxA188dD3oBPF7hqWOvYMcrPHXsDex4haeOvYMdrvCUoa9EO0QrPDtwwys+wGLBCk8ZFgJLV3hOeIqunzueNRyWrfDUwaGybIWnDg6jZSs8dXAYLVnhqWPDaMEKzw7c+J5DZsEKTxkWHktXeE54ka6f+511gcqyFZ46OISWrfDUwaG1bIWnDg6rJSs8dWxILVjh2YEb3vMCnQUrPGVYiCxd4TnhYbp+7njWUFm2wlMHh9CyFZ46OLSWrfCUwUdYLVnh2Y3dRs1yRc0S9N2+pNbL8LsP/ya1BNQ/fPr1w5fvXvNypcwSdN7qsCOwSe/thNfp+vlN8PDbXK6kWbLuWyF8BjzuvxXCF8DjDlwhfAU87MEVsjewXRduD258z3dgXR+uDHsFzZJ34s54ra6fOx72AJdlvbhCOpSWdeMK6TBb1o8rpMNsSUeuEA6zBT25PcDxbYfUgq5cHRc+S/tyZ7xe1889jxtKyzpzhXSYLevN1dELBJd15wrp8FvSnyuEQ29Bh24PcHjbC8QW9OjquFBa2qU74y27fu553JBa1qcrpENtWaeukA7BZb26Qjr8lnTrCuHQW9Cv2wMc3vYRYgs6dnVcKM0eWYOdhY/f4Pgz6+PHRG+cNrNv/a0s+z5+4DRd/9mif/zh5/ef6q+cv+35Pz0+DE+bR/ff8G1+kAvIyfpPEXkEOVn/KSJPIMfrP0XgGWC//vMu1N/rB3MB06//1DBXMJP1nwXk0vGIN6Dj9Z8q8g5yvP5TRLawe5Cz9Z8qNMSVrP9UkSGuYP3nbWp4sQc4K1j/KYJCV+n6zxHoseMpw1jZ+k8VGuLK1n+q0PBXtv5ThYa/kvWfKjL8Faz/vE0N73aBuoL1nyIopJWu/5yAnvqdcoG2svWfKjTkla3/VKGhsGz9pwoNgyXrP1VkCCxY/3mbGt9tqCtY/ymCQlrp+s8Z6LnjKUNb2fpPEXqEvLL1nyo0FJat/+yEbqNquaLq0zOt+28SDbd+M37/of6uIJe3fdHlyqolWAHaARtd7nLl1BKsAZVRJ1CTVaAL2EvXg54Bj9eB6tgL2PFKUB17BTteC6pjb2CHq0F16B1otx60Aza84VdqfX6iZWHJsPBXuiZ0BXztedQDFJatCtXBYbJsXagODqFlK0N1cAgtWRuqY0NowerQDtz4nsNlwfpQGRYaS1eIboBvXc8aJsvWiMrgBULLVonq4NBatk5UB4fVkpWiOjakFqwV7cAN73mBzoLVojIsRJauF90B37ueNVSWrRjVwSG0bM2oDg6tZatGu8HbxDVeiWtMEldLrqfyx/f1W/KEHQPsX758/Of7Sn5//j3xVz1egWsMAtd9anTFxytvjUHeUkEnQJO4Nby72Ocoll7HPAMexy0dewE7jls69gp2HLd07A3sMG7p0DvQLm51wIY3/IpbYxS3ZFjIK41bwwD40PGoBwgsi1s6OESWxS0dHELL4pYODqElcUvHhtCCuNWBG99zuCyIWzIsNJbGrQHv0mcveK+zhsmyuCWDFwgti1s6OLSWxS0dHFZL4paODakFcasDN7znBToL4pYMC5GlcWvAK/Xp+F5nDZVlcUsHh9CyuKWDQ2tZ3NLBYTV7UXTlpWKPkJo9KTbldZ8b3vMROrPnxKa8OmHbYDtdwXZK5+QOeLE+/wzz09++fPzFyJO1XJXXHvR0Rdspm5MrQ49Ax3NyZegJ6HhOrgw9Ax3OyZWRF5DdnNz71KiipivbTsGcXBV0AzSZkzvgxfocjNLplHew4zm5KvQVbad0Tq6MDYdlc3JlbDgsmZMrQ8NhwZzc+9jwfg/QVzAnV0WFudI5uQPeq8+9nZ0OGvLK5uTK2HBYNidXxobKsjm5MjZUlszJVaELVBbMyb2PDW94gcSCObkqKvSVzskd8FB9tmF3OmgILJuTK2NDY9mcXBkbMsvm5MrYcFkyJ1eGhsqCObn3sfENh8SCObkqKvSVzskd8EJ9urXPQY8QWDYntxe7jZPzFSdni5O+qlry/AiyH59i7PwMLq/7oucrTM4WJn1NicgjyEeWdBUlAk8AH0myqae70Ohiz1eEnC1CNtWkYS5gHuExqCU8Sp9/VuhzxCvQR4T0lSQibyAfOdJXkoi8g3ykSF9JGvIVIuenEOlKSUSGtyxCNrV0lxre6wHKsuzYFJMGCltZagx+MBgv0eVdv1OGsCw7+p8MFqHhLQuQ/keDRWjoy+Kj/9FgERr6svTofjRYRIa+LDs2Pxp8lxrfbZjLQmPzo8ESaIG0LC4GBYW353NQT5dTLtCWhUZfUCI05GXJ0ReUCA2FWW70BSVCw2AWG11BicgQmIXGpqDuUuO7DXVZWmwKSgOFtCwnBgWF1+bz7b3PKUNblhZ9QYnQkJdFRl9QGvQIhVlg9AUlQsNg9urpCqoPuU2qy5VUl2DU7Qtm/aWfv336xxN0CaB/rXfkP5+/c6+XK6EuwZRbCXEEMRlwW/CufDaSvIobfleXK5ku2WxbDXcGNx5rq+Eu4MYTbTXcFdxwmK0GuwHr5tjeRMY3eQfRjbBVEK8suuTTawvekM9J9B1Od4CZssG1GjAElc2s1YDhqWxcrQYMTyWTajVceCoYUnuTGd9nKCqYTytBwk7paNqCB+Pzz7Q9zheCyqbSasDwVDaQVgIu0FU2i1YDhq2SMbQaLmQVTKC9yQzvc4GmguGzEiQElc6dLXgbPgfc9DhfKCobOasBQ1TZtFkNGLrKBs1qwLBVMmNWw4WsgvGyN5nhfR6hqWCybA9km/PWK+etaYNrwSPwOazp52+/PGNXG4F2TJP9zae7XnFvzbpbNdwR3Li1VcOdwI37WjXcGdywqVWDXYB1Ha03kVHtrFfYW4N2VglxAzHpZS148j17K3oc7g5w3Mgq4V6hb027WDVgWCprYdWAYamkf1XDhaWC5tWbzPA2DxBU0LkqQcJNadtqwTtv2XudL/SU9axqwLBU1rCqAUNWWbeqBgxZJa2qEm6BrII+1ZvM8D4XaCpoUpUgIai0Q3XEy+75R8oe5wtFZe2pGjBElfWmasDQVdaYqgHDVklXqoYLWQUtqTeZ8X2GpoJ+VAkSgkqbUUe85Z4/etjhfEcoKutE1YAhKntW9CXUA9ymze1Km5ulTV9ALbZeh5/+/vlfX5+425u+4O1Km5ulTVdAGu4I7pE2mwK6yYyu83YFzc2CZlNAEuQM5JExgwIqAJdu57uAfMRMX0Aa8ArwkTZ9AWnAG8BH6PQlpAHvAB+h05WQhHuFzu0pdDY1dBMaXugBnrK82RSRhAlFWdQMqghPufVzryOGpSxt+jLSkCErC52+jjRkOMuypy8kDRnOsuzpKkkDhrMsezaVdBMa32roymJnU0kSJkxliTOoJLzo1s+djrhAVhY6fSVpyFCWZU9fSRoyxGUR1FeShgxvWQR1laQBQ1sWQZtKugkNb3WBsCx9NpUkYUJVFjyDSsLDbv3c64ghK8uevpI0ZCjLIqivJA0Z4rIk6itJQh7hLUuirpI0YGjLkmhTSTehwZPnfoXQ3UJoU0ctcX+cwtdrf+Y50vVkjs/MP3/7+vnT9yppvwLobgE0KCQ879bPb0CHZ7xfIXS3EOorSYWegD7CqC8lFXoG+gilvpZU6AXoI5W6YlKRV5CPWNpU021qfLc3QI9I2hSUCLoDesTRoKDw6Fs/dzvlK5LuT5HUV5SKDXtZNPUlpWJDYhZRfU2p2JCYZVRXVCo0JGYhtamq29jwgg/wlwXUpqxEVKjLwmlQV3gLrp/7HTTsZQHV15WKDYlZUPV1pWLDZRZYfV2J2AUus8Tq6kqFhsossjZ1dRsb3vACiVlcbepKRIW+LKoGdYUH4vq530FDYBZXfV2p2NCYxVZfVyo2ZGbx1deVig2XWX51daVCQ2UWYJu6uo2NbzgkZuG1qSsNdYS+LLgGi3Lxalw/v/mgmyA5vHsOksM7C5J+T25LfvzBsf6+357Jxx704xdf8y2u6AL0ESf9nlwVegT6SJN+T64KPQF9pEm3J1dFnkE+wmSzJ/c2NbjbFboAesTIZk+uCLoCeiTIoJ7wiFw/9zvlDewjSPqCUqF3oI846QtKhH5OkxVtadJXlIoNhVmadCWlQkNhFiabmrqNDa/3AHtZjGyKSkSFuCxBBlWFV+X6ud9Bw10WJH1ZqdhQmMVJX1cqNkxmadLXlYoNk1madHWlQsNkFiaburqNDW94gcQsRjZ1JaJCX5Ygg7rCG3P93O2gCwRmQdLXlYoNjVmc9HWlYkNmliZ9XanYcJmlSVdXKjRUZmGyqavb2PiGQ2IWI5u6ElGhL0uQQV3hxbl+7nfQEJgFSV9XIvYIjVmc9HWlYkNm9hTq66oTu02yw5Vkh2R/50tw/Qf+9PlXZOjjR7Je/1UPV5IdggWeHbDRBR+uEDsEGzxl1AnUZIXnhPfn+rnjQc+Axys8dewF7HiFp469gh2v8NSxN7DDFZ469A60W+HZARve8CvLDtEKTxkW/kpXeE54iK6f+x31AIVlKzx1cJgsW+Gpg0No2QpPHRxCS1Z46tgQWrDCswM3vudwWbDCU4aFxtIVnhMepOvnjmcNk2UrPGXwAqFlKzx1cGgtW+Gpg8NqyQpPHRtSC1Z4duCG97xAZ8EKTxkWIktXeE54l66fO541VJat8NTBIbRshacODq1lKzx1cFgtWeEpY4+QWrDCswPX991Wkz7brAR9ty+h9Q7+7sO/CS0B9A+ffv3w5bvVVa6AWdLO2wmP0/Xzm+DhUZcraJas91YInwCPu2+F8BnwuP9WCF8ADztwhewVbNeD24Mb3/MNWNeFq8PuwCZ9uDOequvnjmd95c2SduIK6TBa1osrpENsWTeukA6xJf24QjjEFnTk9gCHl32A04KeXB0XOku7cme8XdfPPY8bRsv6coV0iC3rzBXS4besN1dHL/Bb0p0rhENvQX9uD3B42wvEFnTo6rhQWtqjO+Mlu37uedyQWtalK6RDbVmfrpAOwWWdukI6/Jb06grh0FvQrdsDHN92iC3o15VxRygt7dh9lPixj6o8umw7nvYIp9kjq19Z2AuOAPz4rc4AXB7Nwun2zxb94w8/v/9Uf+X4be1/enwYfnz69L//qg9yATnZ/ikijyDH2z9F4Algv/3zLtRd7YM5g+m3f2qYC5jJ9s8Ccul4xCvQ8fZPFXkDOd7+qSLvIMfbP0XkM+qe5GT7p4oMbwXbP29Tw3s9QFnB9k8RFLZKt3+OQI8dTxnCyrZ/qtDwVrb9U4WGvrLtnyo09JVs/1SRoa9g++dtany3Ya5g+6cGWiCtdPvnBPTU75QLtJVt/1ShIa9s+6cKDYVl2z9VaBgs2f6pIkNgwfbP29T4bkNdwfZPERTSSrd/zkDPHU8Z2sq2f6rQkFe2/VOEHqGwbPunCg2DJds/O5HbpFqupPr0VNv8J4mGWa/A7z/U3xHU8qa7Xa6UWoINoDLqCGqyBXQBe3kbO/wOlyullmwTqI49gx1vA9WxF7DjjaA69gp2uBVUh96AdptBO2DjG76D6raDqqhXXn1+mvWFtQK+9jzpAQbLtoTq4BBZtilUB4fPsm2hOjh8lmwM1bHhs2BraAdufM+hsmBzqAwLi6XbQzfAt65nDZFlG0R1cPgs2yIqgxdoLdskqoPDask2UR0bUgs2inbghve8QGfBVlEZFiJLN4vugO9dzxoqy7aL6uAQWrZhVAeH1rItozo4rJZsGtWxIbVg22gH7sue3Md/6LuC3hj05LbQegn++L7ewCfiGBD/8uXjP99X6Pvz7wlra7xy3ph25A7vLva5ZvDV7PCcxyvujVlDro49gR334+rYM9hxO66OvYAdduPq0CvQrhm3Aza+4RuorhdXRt1BTVpxhwHsoeNBX3FvTDtxdXBoLGvE1cGhs6wPVweHzpI2XB0bOgu6cDtww2s+wGRBE64MC4mlPbgD3qXP1N/rrOGxrAVXB4fOsg5cHRxWyxpwZfACqyX9tzo2pBa033bghve8QGdB960MC5GlzbcDXqnPH3TvddZQWdZ7q4NDaFnrrQ4OrWWdtzo4rJY03urYkFrQd9uBG99z6Cxou1VhR4gs77rFm/W5ia3TWY9QWdp12wveRtzpirhT2nXbouv9/+lvXz7+YuTJms3Ka7/s6Qq6U9p2q0KPQMd9tyryBLJvvL1Nja73dKXbKeq8FUEXQJPW2wHP1ueKwU6nvIId997K0BvQcfOtDL0DHXffqtBXvp2y9lsZGgYL+m/vY8PbPUBeQQOuigpvpR24A96sz4bRTgcNdWUtuDI2DJb14MrYEFnWhCtjQ2RJF64MDZEFbbj3sfENh8OCPlwRtUBfaSPugMfqc1pyn4MuEFjWiStjQ2NZK66MDZllvbgyNlyWNOPK0FBZ0I17HxvfcEgsaMdVUaGvtB93wCv1sHU8aAgsa8iVsaGxrCNXxR4hs6wltxe7TZPzlSbnZFLuC/D8yLEfn1Ls/Mwtr/ua5ytLzsGc3NvQ6HLPV4icgym5IuYEZjIjd8DD9LD3O+IZ6HhCroq8gBzPx1WRV5Dj6bgq8gZyOBtXBd4BdpNxb0PDW32lxzmaiyuCwlXpVNyCx+jyrtshD9BVNhNXhYa1som4KjTklc3DVaEhr2QarooMeQWzcG9T47sNbwWTcEVQKCudg1vw/nz2Z/Y5ZVgrm4IrQhfIK5uBq0JDYdkEXBUaBkvm36rIEFgw/fY2NbzbBeoKZt+KoJBWOvm24MX5/Cb0OWVoK5t7q0JDXtnUWxUaCstm3qrQMFgy8VZEHiGwYN7tbWp4t0eoy948m4LqAm3T6XKl08XSaVBOeGE+zfLzt0//eCIvAfmvtSb+8/l7J7xc6XSxdOprScIdwT0Sqi8kCXcC90ipvook3BncI6K6EpJgF2CPfNrUzz1kVD3LlUsXy6VN8SiIG4hHHg1qBw/JZep1uDvARx71taPgXpl0ecqkvngkYFjKcqmvHgkYlrJQ6spHwoWlLJE29XOPGd7mAYKyJNoUkAIJN1kCDSoIz8bnu0CP84WeLIH6EpKAYSlLob6EJGDIypKoLyEJGLKyGOpKSMEtkJVl0KaE7jHD+1ygKcueTQkpkBCUZc6ghPBCfC6h7HG+UJRlTl9CEjBEZbnTl5AEDF1Z9vQlJAHDVhY8XQlJuJCVpc6mhO4x4/sMTVnabEpIgYSgLGUGJYTH4PMYOpzvCEVZyvQl1APchr71Cn1r1uD6Ars+sL88Y1cb/nYMs/3NX+96Zb41627VcEdww9ZWDXYC1vW13kRGV3m9wt4aNLVKiAuI2TBZPPue9dzjcFeAk1GyEu4GbjJIVsLdwU3GyCq4V+Zb0yGyEi4cFY2QvccM7/IAPUUDZBVImCltXi146z1/+KPH+UJOWeeqBgxHZW2rGjBUlfWsasBQVdKwquFCVUG36k1mfJ9hqaBVVYEsEFTapzridXd81+l8CxSVNalqwBBV1qGqAUNXWXuqBgxbJb2pGi5kFTSm3mTG9xmaCrpSJUgIKm1JHfGee75M9ThfKCrrR9WAIaqsGVUCHqGrrBNVA4atktGwXbht1tyurLkFg2FfEOtt+Onvn//19Qm5veU6b1fM3IKpsBrkCGQyEnYsAJfXg8Nv63aFzC2bBysCzwDHw2BF4AXgeBKsCLwCHI6BFXE3cN0M2LvM+D7vQLoBsBLkFTS3fPrriGfc+rnTAQ9wVDb6VUSGqrK5ryIyjJUNfRWRYaxk4qsIDGMF417vQuNbDVkFs141THgqHfQ64j23fu51xFBVNuVVRIaxshGvGnKBuLL5riIyvJUMdxWBoa1gsutdaHirC4QVjHXVMKGqdKbriGfd+rnXEUNW2UBXERnKyqa5isgQVzbKVUSGt5I5riIwtBUMcb0LDW/1CGFZBG0qScKEqix9BpWE1936+Y1H3AbQ/QqguwVQX0ctd3/8i319Xt9ZzlG2J3l8Jv/529fPn777zd2vILpbEPWFpEKPQB+B1FeSCj0BfSRSV0oq8gzyEUmbWrpNjW72fsXR3eJoU0wi6AroEUWDasJzb/3c75Q3sI846gtKhd6BPmKpLygR+oqn+1M89RWlYkNhlk9dSanQUJgF1KambmPD6z3AXhZOm6ISUSEuC6ZBVeEVuH7ud9Bwl4VTX1YqNhRmIdXXlYoNk1lY9XWlYsNkllZdXanQMJnF1aaubmPDG14gMYuqTV2JqNCXxdSgrvA0XD93O+gCgVlU9XWlYkNjFll9XanYkJlFV19XKjZcZtnV1ZUKDZVZeG3q6jY2vuGQmAXXpq5EVOjLQmuwKhfvxfVzv4OGwCy4+l25IvYIjVmA9ctyO7GbNDm8e06TwztLk35Xbksezt/32zP5+JPj8Yuv+aqHd89p8oE+0qTblasijyAfYbLZlXubGtzu4d1zjHxAjxjZ7MoVQWdAjwQZVBQekOvnfqe8gH0ESV9QKvQK9BEnfT2p0BvQR5r0BaVC70AfadIVlIj8HCaHd09hsqmo29jwcg9wl8XIpqREVGjLEmRQU3hRrp/7HTTMZUHSF5WKDYFZnPRVpWLDY5YmfVmp2PCYpUlXVyo0PGZhsqmr29j4hkNhFiObuhJRYS9LkEFd4X25fu520AUCsyDp60rFhsYsTvq6UrEhM0uTvq5UbLjM0qSrKxUaKrMw2dTVbWx4wwskZjGyqSsRFfqyBBnUFV6b6+d+Bw2BWZD0daViQ2MWJ31dqdiQmaVJX1ci9giXWZp0daVCQ2X2KtrU1W2sH/kzDFeEHYINni+Z9W/+0+dfEZyP2RuvLqvhSq9DusJzwstz/fwWdnjOwxVgh2yFp449gR2v8NSxZ7DjFZ469gJ2uMJTh16Bdis8O2DjG76B6lZ4yqg7qMkKzwmP0PVzv4O+cuyQrvDUweGxbIWnDg6dZSs8dXDoLFnhqWNDZ8EKzw7c8JoPMFmwwlOGhcTSFZ4TnqPr545nDY9lKzx1cOgsW+Gpg8Nq2QpPGbzAaskKTx0bUgtWeHbghve8QGfBCk8ZFiJLV3hOeJWunzueNVSWrfDUwSG0bIWnDg6tZSs8dXBYLVnhqWNDasEKzw7c+J5DZ8EKTxV2hMjSFZ4THqfr57efdRszyxUzS9Z3+xJd/4bfffg30SVA/+HTrx++fP/7XK60WbLOWyF8BDzuvRXCJ8DD7lshewbb9d/24EbXvFxJswQduDrsCmzSgzvjmbp+7nnWG+hxF64QvgMe9+Hq4FfoLGknrpAOrSW9uEI4tBZ04/YAh1d9gNGCflwdFzJLO3JnvFvXzz2PGz7LenKFdGgt68oV0mG3rC9XSIfdks5cIRx2C3pze4DD214gtqA7V8eF0tL+3Bmv2PVzx+MukFrWoSukQ21Zj66QDsFlXbpCOvyW9OkK4dBb0KnbAxzfdogt6NXVcaG0tFt3xpt2/dzzuCG1rF9XRx+htqxjV0iH4OyZ1VdZNzpz8KPV74Q/3lqT/Z8v0T/+8PP7T/WXzt/28Rsc5j+W8Z2ffsOX/SAXkN0C0PtUf80f0BFQtwFUBZ0AzVaAnr/dM6bXIc9AJytAReQF5GQFqIi8gpysABWRN5DjFaAi8A6wXwF6Fxreagu6BzNaAaqBQlf5ClCgS79DHiCsdAWoCA1tpStARWjIK10BKkJDXtkKUBEZ8opWgN6lxncb3opWgGqgUFa6AnQEuuOfAAZYK1sBKkIXyCtbAapCQ2HZClAVGgZLVoCqyBBYsAL0NjW82wXqClaAiqCQVroCdAJ66njK0Fa2AlSFhryyFaAqNBSWrQBVoWGwZAWoiDxCYMEK0NvU8G6PUFewArQPtA2oTw+1j4yYrgCdAT4Szu8/1N8W6PK2Uy5XRi3ZGlAdewQ7XgWqY09gx+tAdewZ7HAlqA69AO3WgnbARlVVrrz69FLb/DcJFXUDNVkPuoC9dD3oHfB4RaiMfeXW5wdaV1g6OGyWrQrVwWGzZF2ojg2bBStDO3DDWz5AZMHaUBkWDktXh66Ar13PGhrL1ofq4LBZtkJUB4fUsjWiOjiklqwSlbELpBasE+3ADe95gc6ClaIyLESWrhXdAN+6njVUlq0W1cEhtGy9qA4OrWUrRnVwWC1ZM6pjQ2rBqtEO3PieQ2fButFe2DZxjVfiGtPEtQN9tNf98X29/k/cMeD+5cvHf76v6Pfn3xMf9HgFrjELXDL0CHSct2ToCeg4bsnQM9Bh2pKRF5Bd2LpPjSpqvLLWGGQtFXQDNIlaw7uLfSaSXse8Ax5HLRn7ilpjGrV0cGgsi1o6ODyWRC0dGyILolYHbnjLB0gsiFoyLASWRq1hAHzoedaQWBa1dHDILItaOjiklkUtHRxSS6KWjF0gtSBqdeCG97xAZ0HUkmEhsjRqDXibPndE9TprqCyLWjo4hJZFLR0cWsuilg4OqyVRS8eG1IKo1YEb33PoLIhaMixEZg+IQXnhpfrs/Ol01iNUZo+IvrxkcAjNHhN9efWCtxF3uiLulM3JfYGuv/7T3758/MXIk7XjlNd+2dOVcKdkTq6MPILs5uTep0YXfLqi7RTMyVVBZ0CTObkDXqvPnrZOp7yAHc/JlaFXoOM5uTL0BnQ8J1eG3oEO5+SqyFe8naI5ufex4eUe4K5gTq6KCm2lc3IHPFafM107HTTMlc3JlbEhsGxOrowNj2VzcmVseCyZkytDw2PBnNz72PiGQ2HBnFwVFfZK5+QOeKceln4HXSCwbE6ujA2NZXNyZWzILJuTK2PDZcmcXBkaKgvm5N7Hhje8QGLBnFwVFfpK5+QOeKA+f4K800FDYNmcXBkbGsvm5MrYkFk2J1fFHuGyZE5uL3QbJucrTM4WJpuqaqHzI8J+fAqw8zOzvOp6z1eKnC1FNjWlYY5gHvkxqCi8SZ9TEV5JDr+585UiZ0uRvp5E5BnkI0r6ahKRF5CPIOlrSUReQT5ypKskEXgD+EiRTSXdhca3egfziI9NJUmYV3Ccn4JjUEp4jT7fN7qc8QBbWXz0tSRCQ1qWIX0xidBwlyVIX00iNNxlAdKVk4gMd1l8bOrpLjW+29CW5camoDRQGMsSoy+oghfo8q7fKUNalhv9jwWL0HCXhUf/Y8EadIHCLDr6HwsWoWEwS47ux4JFZAjMcmPzY8F3qeHdLlCXBcbmx4I1UEjLomJQUAPQQ79ThrYsMPqCEqEhL0uNvqBEaCjMMqMvKBEaBrPI6ApKRIbALDA2BXWXGt7tEeqypNgUlAYKadlrZ1BQeGU+fzb7Tafc5tPlyqdLNur2Bbh+D37+9ukfT+QlIP+1/vP/+fy9b+5yZdQlm3Kr4Y7gxgNuNdwJ3HC2rQY7A+vG2t5ERnd5uZLpEky0lRBXEJNhtgVvyed4gR6HuwEcz7HVcHdw4xG2Eu6VTJd0eq0GDEklg2s1XEgqmFl7kxle5gF+CsbVSpBQUzqptuDl+Hwa6HG+sFM2pFYDhqSy+bQaMFyVjabVgOGqZCqthgtXBQNpbzLD+1ygqWAWrQQJQaVjaAseicvc6XwLFJVNoNWAIaps+KwGDF1lc2c1YNgqGTmr4UJWwbTZm8z4PkNTwaBZCRKCSmfMFrwHn8fQ43yhqGy8rAQ8QlTZZNku4DbzrVfmW7MG1xfY9YH95Rm72nisY5jsb/561yvzrUl3qwY7AutaW28io7u8XmFvDfpaJcQZxKSpteDh9yzoHoe7ABx3tGq4K7hxO6uGu4Eb97JquDu4YSOrBHtFvjXqYr3JDK/yADsFLawSJMSU9q8WvPaePwDS43zhpqx5VQOGorLOVQ0YpsraVjVgmCrpWdVwYaqgYfUmM77PkFTQrSpBwk9pq2rB++65R67D+RYoKutT1YAhqqxJVQOGrrIOVQ0YtkraUzVcyCroTb3JDO9zgaaCxlQJEoJKu1JHvOieb1M9zheKylpSNWCIKutH1YChq6wZVQIeYaukE1XDhazsibGZsXyPGUwK2q6UuVnKbOYrt8B6D376++d/fX0ibm+poO0KmJsFzKCA8IJbP78aHB7vdmXMzTKmLyANeAL4iJq+gDTgGeAjcfoC0oAXgI/E6QpIw13BPRJnU0A3mfF93oA8wmZTQhLkDuSRM4MSKgCXXud7Rc3tKWr6GtKQYSpLnL6INGQIy4KnryINGcKy4OnKSAOGsCx4NnV0Expe6gGusszZFJKECU1Z3AwqCc+59XOvI4apLHH6StKQISwLnr6SNGR4y/KnryQJucBblj9dJWnA0Jblz6aSbkLDW10gLIueTSVJmFCVpc6gkvCqWz/3OmLIyoKnryQNGcqy/OkrSUOGuCyG+krSkOEti6GukjRgaMtiaFNJN6HxrYawLIE2laRgjlCVhc+gkvC4Wz93OuIRsrL86SupC7mNofsVQ3eLob6OWu7+OJKv1/rMc9znSR6fyX/+9vXzp+9+zfsVR3eLo76QVOgR6COPukpSkSeQj0DalNJtanSx9yuM7hZGm1oSQRdAjyAaFBPeeuvnfqe8gn2EUV9NKvQG9BFKfUGp0DvQRzj1BSVCX+l0f0qnrqJUaBjM4mlTUrex4e0eIC+Lpk1NiajwlsXSoKjwBFw/9ztoqMuiqa8qFRsGs4jqy0rFhsgsqvq6UrEhMsuqrq5UaIjMwmpTV7ex8Q2HwyyoNnWloRboy0JqUFd4F66fux10gcAsqPq6UrGhMQusvq5UbMjMgquvKxUbLrPk6upKhYbKLLo2dXUbG99wSMxia1NXIir0ZZE1qCs8FtfP/Q4aArPY6utKxYbGLL76uhKxR8jMYqyvq07sJk0O757T5PDO0qSrqhb8+HNj/W2/PYOPH5p6fJhe80VXcgH5CJNNUd2mBte7QkdAjxjZ1JQIOgF6JEhfUhOej+vnfqc8g30ESb8jV4VegD7ipN+Rq0KvQB9p0u/IVaE3oI806Xbkqsg7yEeYbHbk3qaGd/s5RlaoxchmSa6ICmtZggxKCs/J9XO3cx4gLguSvqZUbPjL4qQvKhUbGrM06atKxYbGLE26slKhoTELk01d3cbGNxwGsxjZ1JWICnlZggzqCq/L9XO/g4a/LEj6uhKxCzRmcdLXlYoNmVma9HWlYsNlliZdXanQUJmFyaaubmPDG14gMYuRTV2JqNCXJcigrvDWXD/3O2gIzIKkrysVGxqzOOnrSsWGzCxN+rpSseEyS5OurkToESqzMNnU1W1seMNHSMyeQ5u66kNtw+twhdch3d054d25fn78yfFPn39FcD425b3+nIcrvw7Z8k4dewQ73t6pY09gx+s7dewZ7HB/pw69AO0WeHbARmU1XEF2CDZ4yqgbqMkKzwlv0PVzx4PeAY9XeMrYV5od0hWeOjhslq3w1MFhs2SFp44NmwUrPDtww1s+QGTBCk8ZFg5LV3hOeI2unzueNTSWrfDUwWGzbIWnDg6pZSs8dXBILVnhKWMXSC1Y4dmBG97zAp0FKzxlWIgsXeE54VG6fu541lBZtsJTB4fQshWeOji0lq3w1MFhtWSFp44NqQUrPDtw43sOnQUrPGVYiCxd4Tnhbbp+7nfWI1SWrfDsBm/DZrnCZsn6bl+i67/b7z78m+gSoP/w6dcPX77/hZcrbJas81YIHwEPe2+F7Als133bgxtd83IFzRL03+qwC7BJB+6ER+r6uedZr6DHPbhC+AZ43IUrhO+Ax324OvgVOkvWiSuEw2pBL24PcHjTBwgt6MbVceGytB93xqt1/dzzuKGzrCNXSIfVsp5cIR1yy7pyhXTILenLFcIht6Aztwc4vu3wWtCbK+MWKC3tzp3xhl0/dzzuAqll/blCOtSWdegK6RBc1qMrpMNvSZeuEA69BX26PcDxbYfYgk5dHRdKS3t1Z7xo1889jxtSy7p1hXSoLevX1dFHCC7r2BXS4Td7bHVV1g3OGFxDsMXgRwYO9n++xP74w8/vP9V/o/O3fGTo49fK8LR2tPzvb/oDWgB1C0BV0BHQbAPo+ds9Y15NDr7BD/QEdLIBVESeQU42gIrIC8jJBlAReQU53gAqAm8A+w2gd6Hxrd7B9BtAJUxLuAcz3QBagH5TEcdnPMBX2QZQFRrWyjaAqtBwV7YBVIWGu5INoCoy3BVsAL1Nje82tBVsABVBYax0A+gI9NjxlCGtbAOoCg13ZRtARegChWUbQFVoGCzZAKoiQ2DBBtDb1PBuF6gr2AAqgkJa6QbQCeip4ylDW9kGUBUa8so2gKrQUFi2AVSFhsGSDaAqMgQWbAC9TQ3v9gh1BRtARVBIK90AOgM9v/2U24T69FD7eCjNNoC24PrLv/9Qf1ugy9u+weUKqiXbAqpjj2DHm0B17AnscBuoDj0D7TaCdsBG97tcabUEW0Fl1BXUZDPoAvbS9aA3wOPtoDr2Dna8IVTGvtLr8/usKywdHDJLNoXq2JBZsC20Aze85AM8FmwMlWGhsHRr6Ar42vWsYbFsc6gODpll20N1cDgt2yCqg8NpyRZRHRtOCzaJduCG97xAZ8E2URkWIks3im6Abz3PukBl2VZRHRxCyzaL6uDQWrZdVAeH1ZINozo2pBZsGe3Aje85dBZsGpVhIbJ02+gO+H7nrNvENV6Ja8wSV4uu1/+P7+svP3HHgPuXLx//+b6i359/T/xdHq/ANWaBS4YegY7zlgw9AR3GLRl5BtmlrfvU6HKPV9gag7Clgq6AJllreHexz58V7HXMG+Bx1tKxd7DjrCVjX1lrTLOWDg6NJVlLx4bHgqzVgRte8gEOC7KWDAt/pVlrGAAfep41HJZlLR0cLsuylg4Op2VZSweH05KspWPDaUHW6sAN73mBzoKsJcNCZGnWGvA0fXYmdDrrApVlWUsHh9CyrKWDQ2tZ1tLBYbUka+nYkFqQtTpw43sOnQVZS4aFyNKsNeCh+pzS1+usoTJ7Q/TlpYKPEJq9JfryksGhNXtT9OXVC95G3OmKuFMyJ/cFuf6b/fS3Lx9/MfBknUDltV/1dCXcKZiTe58aXfHpyrZTMCdXBZ0ATebkDniuPgdQdjrlGex4Tq4MvQAdz8mVoVeg4zm5MvQGdDgnV0beQXZzcu9Tw7t9BdspmpOrosJa6ZzcAa/Vw9zvnAeIK5uTK2PDX9mcXBkbGsvm5MrY0FgyJ1eGhsaCObn3sfENh8GCObkqKuSVzskd8FJ9/qxrp4OGv7I5uSp2gcayObkyNmSWzcmVseGyZE6uDA2VBXNy72PDG14gsWBOrooKfaVzcgc8UZ//AavTQUNg2ZxcGRsay+bkytiQWTYnV8aGy5I5uSr0CJUFc3LvY93E2vJuvmLkbDGyqaqWOT/C68en6Do/I8urimq+AuRsATKoKbxLn/9d9pXk8IznK0bOFiN9RYnIE8hHlvT1JCLPIB9J0leTiLyAfARJV0si8ArwESObSroLjW/1BuaRH5tK0jB3MI/kGFQSnqPPKY9djvjKj/NTfvSlJELDWRYifS2J0FCXRUhfTCI01GUJ0lWTiAx1WX5syukuNbzaA6xlwbGpJw0UwrLIGPxcMN6gy7t+pwxnWXB0BaVCQ12WHv3PBYvQMJhlR/9zwRp0gcEsOrqfCxaRITALjs3PBd+lhne7QF2WGJufC9ZAIS3LikFB4dX5/FnSPqcMbVli9AUlQkNeFht9QYnQUJiFRl9QIjQMZpnRFZSIDIFZYmwK6i41vttQl0XFpqAk0BHSspAYFFQBunQ75RHasudOX1B90G1KXa6UumSjbl+A67f/52+f/vFEXgLyX+u/+H8+f+8rXq6kumRTbjXcEdxwwK0GOwHrZtveREbXebmy6RKMtZUQFxCTibYFz8nnf93scbgrwPEwWw13AzeeY6vh7uDGI2wl3CuYLtn0Wg0XjgoG195khnd5gJ6CmbUSJMyUjqsteDwuU6/zhZyySbUaMByVDanVgKGqbD6tBgxVJaNpNVyoKphKe5MZ32dYKhhIq0AWCCqdRVvwTnyODe1wvgWKysbQasAQVTaBVgOGrrLhsxowbJXMndVwIatg5OxNZnyfoalg2qwECUGlg2YLnoTP/t8e5wtFZTNmNWCIKhsvKwGP0FU2WbYLuM1865X51qTB9QV1fVB/eaauNpnrGCb7m7/c9Yp8a9DdehMZXeb1Cntr0NoqIU4gJn2tBU+/Zxt7j8OdAY6bWjXcBdy4o1XDXcGN21k13A3csJdVg92BdY2sN5HhTb7C3hp1sUqQ8FLawlrw3HsuwupwvAPUlPWvasAwVNa8qgFDVFnnqgYMUSVtqxouRBX0rN5kxvcZjgoaViVI6CntVi144T3/03qP84WhslZVCbhAVFmfqgYMXWVNqhowbJV0qGq4kFXQnnqTGd7nAk0FvakSJASVNqaOeNM9h2z2OF8oKutK1YAhqqwlVQOGrrJ+VA0YtkqaUSXcEbIKOlFvMsP7PEJT9rbYDFnugGzz5Xbly83yZVBAeMOtn+s9+Onvn//19Ym7vel4tytibhYxfQFpwCPAR9L0BaQBTwAfgdMXkAY8A3wETldAGu4C7hE4mwK6yYwqaLuy5mZZsykgCXID8oiZQQkVgEu3891BPpKmLyEJ+Aqc21Pg9DWkIcNXljt9EWnI8JXlTldFGjB8ZbmzKaOb0PBOD1CVRc6mjiRMWMrSZlBIeM2tn3sdMURlgdNXkoYMX1nu9JWkIUNbFj99JWnI0JbFT1dJEnCBtix+NpV0Exre6gJhWfJsKknChKosdAaVhEfd+rnXEUNWljt9JWnIUJbFT19JGjLEZSnUV5KGDG9ZCnWVpAFDW5ZCm0q6CY1vNYRlAbSpJAkTqrLsGVQS3nbr505HPEJWFj99JWnIUJalUF9JXchtGN2vMLpbGPV11HL3xzfj67U/8xw1epLHZ/Kfv339/Om7X/N+pdHd0qgrJBV5BPmIo00l3aZG93q/ouhuUbQpJRF0BvSIoUEt4aG3fu53ygvYRxT1xaRCr0AfkdRXkwq9AX1EU19QKvQO9JFNXUGJyFc43Z/CaVNRt7Hh5R7gLgumTUmJqNCWhdKgpvD+Wz/3O2iYy4KpLyoVGwKzgOqrSsWGxyyo+rJSseExS6qurlRoeMyialNXt7HxDYfCLKY2dSWiwl4WUYO6wqNw/dztoAsEZjHV15WKDY1ZXPV1pWJDZhZbfV2p2HCZ5VZXVyo0VGbBtamr29jwhhdIzEJrU1ciKvRlgTWoK7wU18/9DhoCs9Dq60rFhsYsvPq6UrEhMwuxvq5E7BEusxTr6qoTugmTw7vnMDm8szDZVFULffyZsf6W356hx4aDx4fpFfe7QgugR4xsikoEHQE9EmSwJBdPx/XzG9DR97eyJ7CPIOlKSoaegT7ipF+Sq0IvQB9p0i/JVaFXoI806ZbkqsgbyEeYbJbk3qbGd3sH9IiRzZJcDfQ5QVaoJcigovCWXD93O+YB3rIg6UtKxYa+LE76mlKxYTFLk76oVGxYzNKkqyoVGhazMNmU1W1sfMMhMIuRTV2JqHCXJcigrgrYpeNBQ18WJH1dqdiwmMVJX1cidoHMLE36ulKx4TJLk66uVGiozMJkU1e3seENL5CYxcimrkRU6MsSZFBXeGmun/sdNARmQdLXlYoNjVmc9HWlYkNmliZ9XanYcJmlSVdXKjRUZmGyqavb2PCGj5CYxcimrkRU6MseQoO6wrtz/fzmg27j63DF1yFb3vmSXP+JP33+Fcn5aI57/fd4uFLskG3v1LFHsOP1nTr2BHa4v1OHnoF2Czw7YKMLPlw5dgg2eMqoK6jJCs8JT9D1c8eD3gCPV3jq2DvY8QpPGfvKtEO6wlMHh8ySFZ46NmQWrPDswA0v+QCPBSs8ZVgoLF3hOeExun7ueNawWLbCUweHzLIVnjo4nJat8NTB4bRkhaeODacFKzw7cMN7XqCzYIWnDAuRpSs8J7xJ18/9zrpAZdkKTx0cQstWeOrg0Fq2wlMHh9WSFZ46NqQWrPDswI3vOXQWrPCUYSGydIXnhKfp+rnjWUNl2QpPGXyE0LIVnt3gbdYsV9YsWd/tS3T9fX/34d9ElwD9h0+/fvjy/S+8XGGzJJ23QvYItuu97cGNrnm5cmYJum912BnYpP92whN1/dzzrBfQ4w5cIXwFPO7BFcI3wOMuXCF8Bzzsw9Wxr8xZok7cHuDwog/wWdCLq+NCZWk37ow36/q553HDZlk/rpAOqWUduUI63Jb15ArpcFvSlSuEw21BX24PcHzbobWgM1fHhdHS3twZL9j1c8fjLpBa1p0rpENtWX+ukA7BZR26Qjr8lvToCuHQW9Cl2wMc3vYCsQV9ujoulJZ26s4F9NL1uCG1rFdXSIfasm5dIR2Cy/p1dfQRfks6doVw6M1eXJsq6wB2U5DGd0+PrWNNv8H+z5fUH3/4+f2nehLn71j/8XOe7/E6fH7631fYA1oAzRaAnr/dM+bV5OCYH+gR6GQBqIg8gZwsABWRZ5CTBaAi8gJyvABUBF4B9gtA70LjW72B6ReAapg7mMkC0ALym2o4PmKLuAc6WwCqQkNa2QJQFRrqyhaAqtBQV7IAVEWGuoIFoLep4dUeYK1gAagICmGlC0BHoMeOpwxnZQtAVWioK1sAqkLDYNkCUBG6wGDJAlAVGQILFoDepoZ3u0BdwQJQERTSSheATkBPHU8Z2soWgKrQkFe2AFSFhsKyBaAqNAyWLABVkSGwYAHobWp8t6GuYAGoBjpCWukC0Bnoud8pj9BWtgC0E7qNqU/vtJX89E7r/6tEA67/Xr//UH9boMvbvupypdWSLQHVsUeww0WgOvQEtFsG2gEbXe9yZdUSLASVURdQk6WgC9hL14NeAY8Xg+rYG9jxclAdewc7XhAqY1/h9fl99mVh6dhwWbAotAM3vOMDNBYsC5VhYbB0YegK+Nr1rCGxbGmoDg6XZYtDdXAoLVseqoNDackCUR0bSguWiHbgxvccNgsWiaqwBSJLl4lugG89z7pAZdlCUR0cQsuWiurg0Fq2WFQHh9WS5aI6NqQWLBjtwI3vOXQWLBmVYSGydNHoDvje9ayhsmzZaDd4m7jGK3GNWeJq0fWX//i+/ps9cceA+5cvH//5vqLfn39P/GWPV+Aas8AlQ49Ah3lLRp5AdnHrPjW63uOVtsYgbamgC6BJ2BreXexzxUavY14Bj8OWjr2BHYctHXsHOw5bMvYVtsYsbOnY0FgQtjpwwzs+QGFB2JJhoa80bA0D4EPPs4bCsrClg0NlWdjSwaG0LGzp4FBaErZ0bCgtCFsduPE9h82CsKXCFogsDVsDXqbPKWKdzrpAZVnY0sEhtCxs6eDQWha2dHBYLQlbOjakFoStDtz4nkNnQdiSYSGyNGwNeKc+91D3OmuoLAtbOjiEZk+JvrxU8BFasydFX14yOKxmb4quvHqx24g7XRF3CubkvqDWE/npb18+/mLQyRqQyisv+XSF2ymYk6uCjoAmc3IHvFefe9Zfiw6/wdMVbKdsTq4MPQMdz8mVoReg4zm5MvQKdDgnV0beQHZzcu9T47u9A+rm5IqgV6Sd8jm5A56rz5/K63PMA7yVzcmVsaGvbE6ujA2LZXNyZWxYLJmTK0PDYsGc3PvY+IZDYMGcXBUV7krn5A54qz6TdqeDhr6yObkyNiyWzclVsQtkls3JlbHhsmROrgwNlQVzcu9jwxteILFgTq6KCn2lc3IHPFKfU7w6HTQEls3JlbGhsWxOrowNmWVzcmVsuCyZkytDQ2XBnNz72PCGj5BYMCe3E7VNkPOVIGdLkEFV4W36HE/3x/cfn7Lr/Awurzvl+cqRs+VIX1Mi8gjyESZ9RYnIE8hHlPT1JCLPIB9J0lWTCLwAfOTIppbuQqNSmq8AOVuAbCpJw9zAPKJjUEl4kD43p/c54h3oI0D6StKQrxQ5P6VIX0oiNMxlGdLXkggNc1mEdMUkIsNcFiCbarpLDW/2AGlZcmzKSQOFrywzBj8YjFfo82ff+pwylGXJ0f9gsAgNc1l8dAWlQkNgFh79DwaL0BCYZUf3g8EacoHALDk2Pxh8lxre7QJ1WWRsfjBYA4W0LCwGBYV35zPI9jllaMsioy8oERrystzoC0qEhsIsNfqCEqFhMAuNrqBEZAjMImNTUHep8d2GuiwrNgWlgUJalhKDgsJLcyndTnmEtiwr+oISoSEve+70BdUH3WbV5cqqSzbq9gW43ryfv336xxN5Cch/rWf2n8/f+4qXK6guyZRbDXYE1g24vYmMbvRypdMlmG0rIc4gJmNtC16Uy9jrcBeA44m2Gu4KbjzMVsPdwI3n2Gq4O7jhCFsJ9sqlSzS99iYzvMoD7BQMrpUgIaZ0Zm3B+/E5+LDH+cJN2bhaDRiKyibVasAwVTakVgOGqZL5tBouTBWMpr3JjO8zJBVMpZUg4ad0IG3BU/HZwNjhfAsUlc2i1YAhqmwMrQYMXWUTaDVg2CoZPqvhQlbB3NmbzPA+F2gqGDkrQUJQ6bTZglfhcw9Kj/OForJBsxowRJXNmNWAoatsvKwEPMJWyWTZLtw28q1X5FuDBtcXxPVB/OWZuNpAsMcfTcpvvc3rFfbWoLtVQhxBTFpbCx5/z30+r+KG39P1intr1teq4c7gxk2tGu4CbtzRquGu4IbtrBrsBqzrZb2JjG/yDqJrZFUQr5y35l2sBe+9538Z7HC6A8yUtbBqwBBU1r+qAcNTWfOqBgxPJZ2rGi48FbSt3mTG9xmKCnpWJUjYKW1YLXjjPYcE9jhfCCrrVtWA4amsVVUCLtBV1qeqAcNWSZOqhgtZBR2qN5nhfS7QVNCeKkFCUGlv6ohX3bO1r8f5QlFZY6oGDFFlXakaMHSVtaRqwLBV0o+q4UJWQTPqTWZ4n0doKuhElSAhKHtVDEoI77jj8MbzbRPmdiXMzRKmL6AWW+/BT3///K+vT9ztTd/X7QqamwVNX0Aa8AjwkTd9AWnAE8BH3nQFpOHO4B55symgm8zoOm9X1NwsajYFJEGuQB4pMyigAnDpdr4byEfQ9CWkAe8AH3nTl5AEfMXO7Sl2+hrSkKEri52uiDRg6MpiZ1NFN6HhlR5gKkucTRlJmJCUhc2gjkaQx25HDE9Z3vSFpCFDVxY7fSVpyLCWpU9fSRoyrGXp01WSBgxrWfpsKukmNLzVBcKy4NlUkoQJVVnmDCoJb7r1c6cjLpCVxU5fSRoylGXp01eShgxxWQj1laQhw1sWQl0lacDQloXQppJuQuNbDWFZ/mwqScKEqix6BpWEp936udcRQ1aWPn0lScgjlGUh1FeShgxxWRb1ldSF3GbR/cqiu2VRV0ctdn/88tdrh+Y55fQEj8/gP3/7+vnTd7/k/Qqju4XRppBuU6NrvV9BdLcg2lSSCDoBeoTQoJTwyls/9zvlGewjiPpaUqEXoI9A6otJhV6BPoKpryYVegP6SKauoFTkHeQjmjYFdZsa3u0rlu5PsbSpKBEV1rJIGpQUHn/r527nPEBcFkt9TanY8JfFU19UKjY0ZjHVV5WKDY1ZTnVlpUJDYxZUm7q6jY1vOAxmIbWpKxEV8rKAGtQVXoTr534HDX9ZSPV1JWIXaMzCqq8rFRsys9Dq60rFhssstbq6UqGhMoutTV3dxoY3vEBiFlmbuhJRoS+Lq0Fd4Zm4fu530BCYRVZfVyo2NGbR1deVig2ZWYT1daViw2WWYV1didAjVGYhtqmr21g/02d49xwjh3cWI5uqapmPPzPW3/HbM/N4y3h8mF5RVRVaAD0SZLAlFw/H9fMb0NEpV/YI9hEk/ZZcFXoC+oiTrqRk6BnoI036Lbkq9AL0kSbdllwVeQX5CJPNltzb1Phub4AeMbLZkiuC7oAeCTIoKDwk18/dTvk5SFa2BUlfUSo27GVx0peUig2JWZr0NaViQ2KWJl1RqdCQmIXJpqpuY8MLPsBfFiObshJRoS5LkEFd4WW5fu530LCXBUlfVyo2JGZx0teVig2XWZr0dSViF7jM0qSrKxUaKrMw2dTVbWx4wwskZjGyqSsRFfqyBBnU1Qj22PGgITALkr6uVGxozOKkrysVGzKzNOnrSsWGyyxNurpSoaEyC5NNXd3GxjccErMY2dSVhjpCX5Ygg7rCq3P93O2gRwjMXkJ9XXVityF2uELskG3vfEmu/8SfPv+K+HyMhHz9lz1cWXbI1nfq2CPY4f5OHXoC2i3w7ICNLvhwxdgh2OApoy6gJis8J7xA188dD3oFPF7hqWNvYMcrPHXsHex4haeMfUXaIVvhqWPDZcEKzw7c8I4P0FiwwlOGhcHSFZ4T3qLr545nDYllKzx1cLgsW+Gpg0Np2QpPHRxKS1Z46thQWrDCswM3vuewWbDCU4UtEFm6wnPCk3T93O+sC1SWrfDUwSG0bIWnDg6tZSs8dXBYLVnhqWNDasEKzw7c+J5DZ8EKTxkWIktXeE54ma6fO541VJat8NTBIbRshacMPkJr2QrPbvA2a5Yra5ak7/YluX5Tfvfh3ySXgPyHT79++PL9r7tcWbMEnbc9uNE1L1fMLEHvrQ47AZt03054oK6fe571DHrcfyuEL4DHHbhC+Ap43IMrhG+Ah124QvYOtuvD7cEN7/mVNkvUiavjwmRpL+6MB+v6ueNpD5BZ1o0rpMNpWT+ukA61ZR25QjrUlvTkCuFQW9CV2wMc33ZYLejL1XEhtLQzd8b7df3c87jhtKw3V0cvUFvWnSukQ3BZf66QDr8lHbpCOPQW9Oj2AIe3vUBsQZeujgulpX26M16z6+eexw2pZZ26QjrUlvXqCukQXNatK6TDb0m/rg4+Qm9Bx24PcHjbR4jNnlqbKuvFZfSd3j09s0419+b7Px//+PGb13/g8es/v/9Uf+X8bc//6fFheFo9Ov2Gk36gC9DJ/k8ReQQ52f8pIk8gJ/s/ReQZ5Hj/pwi8AOz3f96F+mJ6MFcw/f5PDXMDM9n/WUAuHY94Bzre/ykiW849yNn+TxUa5sr2f6rQMFey/1NFhrmC/Z+3qeHNHiCtYP+nCApfpfs/R6DHjqcMZWX7P1VomCvb/6lCQ2DZ/k8VGgJL9n+KyAUCC/Z/3qaGd7tAXcH+TxEU0kr3f05ATx1PGdrK9n+q0JBXtv9ThYbCsv2fKjQMluz/VJEhsGD/521qfLehrmD/pwgKaaX7P2eg536nPEJb2f5PFRryyvZ/dkK3WfXpmbaSn55p/X+UaMD1SH7/of62QJe3fdXlCqsl2QGqQ49Auz2gHbDR7S5XUi3BLlAZdQY12Qe6gL10PegF8HgnqI69gh3vBdWxN7Dj3aA69g52uB9Uhr6y6/MbLQurAze84gMsFuwJlWEhsHRX6Ar42vWs4bBsX6gODpVlO0N1cBgt2xuqg8Noye5QHRtGC/aHduDG9xwyC3aIyrDwWLpHdAN863nWBSrLdonq4BBatk9UB4fWsp2iOjisluwV1bEhtWC3aAdueM8LdBbsF5VhIbJ0x+gO+N71rKGybM+oDg6hZbtGdXBoLds32g3exr3xintj0pXbkuup/PF9/ZY8YccA+5cvH//5vpLfn39P/FWPV9gbg57c+9Toio9XzBuDjlwVdAI06ccd3l3s832n1zHPgMftuDr2Anbcjatjr2DHzbg69gZ22IurQ+9Au1bcDtjwhl8pb4w6cWVYyCttxB0GwIeORz1AYFkfrg4OkWVtuDo4hJZ14ergEFrShKtjQ2hBD24HbnzP4bKgBVeGhcbSDtwBL9PnltxeZw2TZQ24MniB0LL+Wx0cWsvab3VwWC3pvtWxIbWg+bYDN7znBToLem9lWIgsbb0d8E59Or7XWUNlWeetDg6hZY23Oji0lvXd6uCwWtJ2K2OPkFrQdduBG97zEToLmm57YdtgO13Bdsp7bvFmff4Z5qe/ffn4i5Ena7oqrz3o6Yq2U9p0q0KPQCddtyr0BHTSdqtCz0DHfbcq8gKyb7y9TY0qarqy7RR13oqgG6BJ6+2AJ+vzDabTKe9gx723KvQVbae0+VbGhsOy7lsZGw5L2m9laDgs6L+9jw3v9wB9BQ24KirMlXbgDnivPgcOdTpoyCtrwZWx4bCsB1fGhsqyJlwZGypLunBV6AKVBW2497HhDS+QWNCHq6JCX2kj7oCH6nMnbqeDhsCyTlwZGxrLWnFlbMgs68WVseGypBlXhobKgm7c+9j4hkNiQTuuigp9pf24A16oT7f2OegRAssacnux2zg5X3FyziblviDPjyD78SnGzs/g8rover7C5JzNyVWRR5DDKbkq8ASwm5F7Gxpd7PmKkHMwIVfEXMBM5uMOeJQ+/6zQ54hXoOPpuCryBnI8G1dF3kGOJ+OKyFeInLO5uCoyvBVMxb1NDe/1AGUFM3FFUNgqnYhb8BJ97qjoc8oQVjYPV4WGt7JpuCo09JXNwlWhoa9kEq6KDH0Fc3BvU+O7DXMFU3A10AJppTNwC96ey9DtlAu0lU3AVaEhr2z+rQoNhWXTb1VoGCyZfasiQ2DB5Nvb1PhuQ13B3FsRFNJKp94WvDafb+99ThnaymbeqtCQVzbxVoQeobBs3q0KDYPZq6crqD7kNqkuV1JdLKk25dQy6y/9/O3TP56gSwD9a70j//n8nXu9XAl1sYTa1JKCOIJ4JNOgkPCufDaSvIobfleXK5kulkx9FUm4M7hHOvUlJOEu4B4J1dePhLuCe8RTVzwS7AbskU2b2rmHjG/yDuKRSZvaERCvLLo8ZdGgePCGXKZOpzvATJZFffVIwBCU5VFfPhIwPGWZ1NePBAxPWSB1BSThwlOWRpsKuseM7zMUZSm0KSEFEnay9BmUEB6Mzz/T9jhfCMrSpy8hCRiesgTqS0gBLtCVpVBfQhIwbGUR1JWQhAtZWf5sSugeM7zPBZqy3NmUkAIJQVneDEoIb8Nl6XW+UJTlTV9CEjBEZZnTl5AEDF1Z7vQlJAHDVhY6XQlJuJCVJc6mhO4xw/s8QlOWNJsS6oBsc9565bw1bXAteAQuR5fgz99+ecauNgTtGGX7m093veLemnW3argjuHFrq4Y7gRv3tWq4M7hhU6sGuwDrOlpvIqPaWa+wtwbtrBLiBmI2RhZPvmdvRY/D3QFOhsgquFfoW/MRshIwLJUOkJWAYalsfKyEC0tFw2PvMcPbPEBQ0ehYBRJuSttWC955zz3ePc4Xesp6VjVgWCprWNWAIausW1UDhqySVlUJt0BWQZ/qTWZ4nws0FTSpSpAQVNqhOuJl9/wjZY/zhaKy9lQNGKLKelM1YOgqa0zVgGGrpCtVw4WsgpbUm8z4PkNTQT+qBAlBpc2oI95yzx897HC+IxSVdaJqwBBVNhi2C7hNm9uVNrdsLOwLbL0OP/3987++PnG3N33B25U2t2QmrIg7gusGwt5lRtd5u4LmFkyD1SBnIJNRsGMBuHQ73wXkeA6sCLwCHA+BFYE3gOMJsCLwDnA4/lXDvULnFs1+vQsNL/QATwWDXzVMKCqd+jriKbd+7nXEsFQ28lVEhqyyea8iMpyVDXsVkeGsZNKrCAxnBWNe70LjWw1dBTNeNUyYKh3wOuJFt37udMQFssqmu4rIUFY22lVEhriyua4iMryVDHUVgaGtYKLrXWh4qwuEFYxz1TChqnSW64iH3fq51xFDVtkgVxEZysqmuIrIEFc2wlVDHuEtS6KukjRgaMuSaFNJN6HBk+d+hdDdQmhTRy1xf5zC12t55znS9WSOz8w/f/v6+dP3Kmm/AuhuATQoJDzv1s9vQIdnvF8hdLcQ6itJhZ6APsKoLyUVegb6CKW+llToBegjlbpiUpFXkI9Y2lTTbWp8tzdAj0jaFJQIugN6xNGgoPDoWz93O+Urku5PkdRXlIoNe1k09SWlYkNiFlF9TanYkJhlVFdUKjQkZiG1qarb2PCCD/CXBdSmrERUqMvCaVBXeAuun/sdNOxlAdXXlYoNiVlQ9XWlYsNlFlh9XYnYBS6zxOrqSoWGyiyyNnV1Gxve8AKJWVxt6kpEhb4sqgZ1hQfi+rnfQUNgFld9XanY0JjFVl9XKjZkZvHV15WKDZdZfnV1pUJDZRZgm7q6jY1vOCRm4bWpKw11hL4suAarcvFqXD+/+aCbIDm8ew6SwzsLkn5Tbkt+/MGx/r7fnsnDO9t4Or3mW1zRBegjTvpNuSr0CPSRJl1NydAT0EeadJtyVeQZ5CNMNptyb1ODu12hC6BHjGw25YqgK6BHggzqCY/Ij5HK3U55A/sIkr6gVOgd6CNO+oISoZ/TZEVbmvQVpWJDYZYmXUmp0FCYhcmmpm5jw+s9wF4WI5uiElEhLkuQQVXhVfkxWq7bQcNdFiR9WanYUJjFSV9XKjZMZmnS15WKDZNZmnR1pULDZBYmm7q6jQ1veIHELEY2dSWiQl+WIIO6whtz/dztoAsEZkHS15WKDY1ZnPR1pWJDZpYmfV2p2HCZpUlXVyo0VGZhsqmr29j4hkNiFiObuhJRoS9LkEFd4cW5fu530BCYBUlfVyL2CI1ZnPR1pWJDZvYU6uuqE7tNssOVZIdkf+dLcP0H/vT5V2To40eyXv9VD1eSHYIFnh2w0QUfrhA7BBs8ZdQJ1GSF54T35/q540HPgMcrPHXsBex4haeOvYIdr/DUsTewwxWeOvQOtFvh2QEb3vAryw7RCk8ZFv5KV3hOeIiun/sd9QCFZSs8dXCYLFvhqYNDaNkKTx0cQktWeOrYEFqwwrMDN77ncFmwwlOGhcbSFZ4THqTr545nDZNlKzxl8AKhZSs8dXBoLVvhqYPDaskKTx0bUgtWeHbghve8QGfBCk8ZFiJLV3hOeJeunzueNVSWrfDUwSG0bIWnDg6tZSs8dXBYLVnhKWOPkFqwwrMD1/fdVpM+26wEfbcvofUO/u7DvwktAfQPn3798OW71VWugFnSztsJj9P185vg4VGXK2iWrPdWCJ8Aj7tvhfAZ8Lj/VghfAA87cIXsFWzXg9uDG9/zDVjXhavD7sAmfbgznqrr545nfeXNknbiCukwWtaLK6RDbFk3rpAOsSX9uEI4xBZ05PYAh5d9gNOCnlwdFzpLu3JnvF3Xzz2PG0bL+nKFdIgt68wV0uG3rDdXRy/wW9KdK4RDb0F/bg9weNsLxBZ06Oq4UFraozvjJbt+7nnckFrWpSukQ21Zn66QDsFlnbpCOvyW9OoK4dBb0K3bAxzfdogt6NeVcUcoLe3YPUr8eCx47MzseNojnGaPrH5lYS84A3D9rSwAP1Z/pts/W/SPP/z8/lP9lfO3Pf+nx4fhafHo/Bu+6ge5gJxs/xSRR5Dj7Z8i8ASw3/55F+qv9oM5g+m3f2qYC5jJ9s8Ccul4xCvQ8fZPFXkDOd7+qSLvIMfbP0Vki7oHOdn+qSLDW8H2z9vU8F4PUFaw/VMEha3S7Z8j0GPHU4awsu2fKjS8lW3/VKGhr2z7pwoNfSXbP1Vk6CvY/nmbGt9tmCvY/qmBFkgr3f45AT31O+UCbWXbP1VoyCvb/qlCQ2HZ9k8VGgZLtn+qyBBYsP3zNjW+21BXsP1TBIW00u2fM9Bzx1OGtrLtnyo05JVt/xShRygs2/6pQsNgyfbPTuQ2qT491Vbw01Nt858kGma9Ar//UH9HUMub7na5UmoJNoDKqCOoyRbQBezlbezwO1yulFqyTaA69gx2vA1Ux17AjjeC6tgr2OFWUB16A9ptBu2AjW/4DqrbDqqiXnn1+WnWF9YK+NrzpAcYLNsSqoNDZNmmUB0cPsu2herg8FmyMVTHhs+CraEduPE9h8qCzaEyLCyWbg/dAN+6njVElm0Q1cHhs2yLqAxeoLVsk6gODqsl20R1bEgt2CjagRve8wKdBVtFZViILN0sugO+dz1rqCzbLqqDQ2jZhlEdHFrLtozq4LBasmm0G7tNXOOVuMYgcbXU+t344/t6FZ6QY4D8y5eP/3xfqe/Pvye85OMVuMYgcKmgI6BJ3hreXexzyeCr2eF3eLzy1pjlLR17BjvOWzr2Anact3TsFewwb+nQG9Aub3XAxjd8B9XlLRX1yltjnreGAfCh40kP8FeWt3RweCzLWzo4fJblLR0cPkvylo4NnwV5qwM3vudQWZC3ZFhYLM1bA56lz0vY66whsixv6eDwWZa3ZPACrWV5SweH1ZK8pWNDakHe6sAN73mBzoK8JcNCZGneGvBIff6ce6+zhsqyvKWDQ2hZ3tLBobUsb+ngsFqSt3RsSM1eFJvyus8N7/kIndlrYlNeKixEZi+JQXnhyfpcxPbGs26z7XRl2ymbk/sCXa/gT3/78vEXI0/W7lVe+12eroQ7ZXNyZegR6HhOrgw9AR3OyZWRZ5DdnNz71OhyT1e4nYI5uSroCmgyJ3fAm/W5X7DTKW9gx3NyZegd6HhOrgp9BdwpnZMrY0NhyZxcGRoKC+bk3seG13uAvYI5uSoqxJXOyR3wYn22i3Y6aLgrm5MrY0Nh2ZxcGRsmy+bkytgwWTInV4aGyYI5ufex4Q0vkFgwJ1dFhb7SObkDnqrPO9DnoAsEls3JlbGhsWxOrowNmWVzcmVsuCyZkytDQ2XBnNz72PiGQ2LBnFwVFfpK5+QOeKMeto4HDYFlc3JV7BEay+bk9mK3aXK+0uRsadJXVUueH0H241OMnZ/B5XVf9HyFydnCpKspEXgE+IiSTUXdhUZXe74y5GwZsqknDXMG80iPQTXhWXrY+x3xAvSRIX0ticgryEeQ9JUkIm8gHzHSV5KIvIN8pEhXSRrwlSHnpwzZlNJdanitBxjLwmNTSxooZGWxMfjBYLxFn6NF+pwyfGXh0f9ksAgNbVmC9D8aLELDXpYf/c8Gi9Cwl8XHlwWlIsNeFh6bnw2+S43vNsRlqbH52WANFM6yvBgUFF6fz8fCLqdcoC1Ljb6gRGjIy6KjLygRGgqz4OgLSoSGwSw3uoISkSEwS41NQd2lhne7QF0WF5uC0kAhLQuKQUHhvfmcQNznlKEti4u+oERoyMsyoy8oERoKs8ToC0qDHmEwC4yuoERkCMyePpuCukt1o25rlrgy6hKMun2BrP82P3/79I8n5hIw/1ov5n8+f6eYliubLumU24LH5XOi9qu44fEuVzZdsgG3Gu4EbjzbVsOdwY3H2mq4C7jhRFsNdgXWDbO9iYxv8gaim2MrIe4gJiNsC16Rz/8vucPhXml0SafXasDwUza4VgOGprKZtRowNJWMq9VwoalgUu1NZnidBxgqGFIrQUJO6XzagjfjMvc6X/gpG02rAUNT2VRaDRi2ygbSSsAFtkpm0Wq4kFUwhvYmM7zPBZoKJtBKkBBUOny24Hn4fFfrcb5QVDZ3VgOGqLKRsxowdJVNm9WAYatk0KyGC1kFM2ZvMuP7DE0F42UVyBGCSifLFrwEl/WN59vGvfWKe2vW4PoCuz6wvzxjVxu/doyT/c3f1vUKfWvW3arhjuDGra0a7gRu2Neqwc7AuqbWm8joJq9X2FuDjlYJcQUxaWctePQtW6/D3QCOe1k13B3cuJFVwr0y35p2sWrAkFTSwqrhQlJB/+pNZniZB/gpaF6VIKGmtHO14KX3/P8Pe5wv7JS1rWrAkFTWs6oBw1VZw6oGDFcl3aoaLlwVtKreZIb3uUBTQZ+qBAlBpU2qI952z5+d6nC+BYrKOlQ1YIgqa0/VgKGrrDdVA4atksZUDReyCrpSbzLj+wxNBS2pEiQElfajjnjNHYde5wtFZc2oEvAIUWWdqBowdGXvir6EeoDbsLldYXOzsOkKqKXWO/HT3z//6+sTdnvT17tdYXOzsNkU0E1mdJ23K2duljObApIgJyCPiBkUUAG4dDvfGeQjZfoC0oAXgI+w6QtIA14BPjKnLyANeAP4yJyuhDTcHdwjczYldJMZ3ucrbm5PcbOpIQkThrKkGRQRHnLr504nPEBSFjZ9FWnIcJVlTl9GGjKUZdHT15GGDGVZ9HSFpAFDWRY9m0q6CY1vNWxlqbOpJAkTorLAGVQSHnTr515HDFdZ5vSVJCEXKMuip68kDRnisgTqK0lDhrcsgbpK0oChLUugTSXdhIa3ukBYFj6bSpIwoSrLnUEl4V23fu51xJCVRU9fSRoylGUJ1FeShgxxWRD1laQhw1sWRF0lScAjtGVBtKmkm9DwVo8QlmXQppJ6MNv4uV/xc7f4GdQRHnfr5/3xN3y9Fmie42RP8vhM/vO3r58/ffeI9yuC7hZBfSGp0CPQRxT1laRCT0AfkdSXkgo9A31kUldLKvIC8hFKm2K6TY3Kab8C6W6BtKkmEXQD9AijQUHhxbd+7nfKO9hHIPUFJUJfwXR/Cqa+olRsOMwCqi8pFRsOs4TqakqFhsMsojZFdRsb3u8B+rJ42lSViApzWTQNygoPwfVzv4OGvCye+rpSseEwi6m+rlRsqMziqq8rFRsqs7zq6kqELlCZBdamrm5jwxteIDELq01diajQlwXVoK7wOlw/9ztoCMzCqq8rFRsas9Dq60rFhswsvPq6UrHhMkuvrq5UaKjM4mtTV7ex8Q2HxCy6NnUlokJfFluDRbl4Mq6fux30CIFZdPWbcjuxmzg5vHuOk8M7i5N+UW5LfvzBsf6+357JRwfd8Yuv+aorugB9pEm/KFeFHoE+0uTLmpKRJ5CPMNksyr1NDS53hc6AHjGyWZQrgi6AHgkyKCg8IdfP/U55BfsIkr6eVOgN6CNO+oJSoXegjzTpC0qEfk6TFW1p0lWUCg2DWZhsSuo2NrzdA+RlMbKpKREV3rIEGRQV3pTr534HDXVZkPRVpWLDYBYnfVmp2BCZpUlfVyo2RGZp0tWVCg2RWZhs6uo2Nr7hcJjFyKauNNQCfVmCDOoKL8z1c7eDLhCYBUlfVyo2NGZx0teVig2ZWZr0daViw2WWJl1dqdBQmYXJpq5uY+MbDolZjGzqSkSFvixBBnWF9+b6ud9BQ2AWJH1dqdjQmMVJX1ci9giZWZr0daViw2X2IOrqqhO6DbLDFWSHYIHnS2j9m//0+VfE5+MJ4tUXfLgy7BBs8JRRR1CTFZ4T3p7r57eww2/xcCXYIVvhqWPPYMcrPHXsBex4haeOvYIdrvDUoTeg3QrPDtj4hu+guhWeKuqVYod8heeEZ+j6ud9JDzBYtsJTB4fIshWeOjh8lq3w1MHhs2SFp44NnwUrPDtw43sOlQUrPGVYWCxd4TnhPbp+7njWEFm2wlMHh8+yFZ4yeIHWshWeOjislqzw1LEhtWCFZwdueM8LdBas8JRhIbJ0heeEZ+n6ueNZQ2XZCk8dHELLVnjq4NBatsJTB4fVkhWeOjakFqzw7MAN7/kInQUrPHth23xZrnxZ0r7bCW/T9fPjz1S/+/BvokuA/sOnXz98+f5RlytnlqzzVggfAY97b4XwCfC4+1YInwEP+2+F7AVs14HbgxtVV7miZgl6cHXYDdikC3fGQ3X93POsd9DjPlwd/EqdJe3EFdLhtawXV0iH15JuXCEcXgv6cXuAw7s+QGlBR66OC5ulPbkzXq4fq6Y7HjeElnXlCunwWtaXK6RDb1lnrpAOvSW9uTp4gd6C7twe4PC2F4gt6M/VcaG0tEN3xjv2YwVfx+OG1LIeXSEdasu6dIV0CC7r0xXS4bekU1cIh96CXt0e4Pi2Q2xBt66OC6Wl/bpHiR//MfOxEaTjaY9wWtawq4NDbPbG6jcW9oIzBdffylLwY6tKuvyzRf/4w8/vP9VfOX/b8396fBie9o4uv+GrfpALyPHyTxF4BNgv/7wL9bf7wZzA9Ms/NcwZzGT5ZwG5dDziBeh4+aeKvIIcL/9UkTeQ4+WfKvIOcrj8UwS2oHuAg+Wft6nhtR5grGD5pwgKWaXLP0egx46nDF9lyz9VaGgrW/6pQsNe2fJPFRr2SpZ/qsiwV7D88zY1vtsQV7D8UwSFs9LlnxPQU79TLtBWtvxThYa8suWfKjQUli3/VKFhsGT5p4oMgQXLP29Tw7tdoK5g+acICmmlyz9noOeOpwxtZcs/VWjIK1v+qUJDYdnyTxF6hMGS5Z8qMgQWLP+8TXUvtfVPcVdGfXqpbf6LRIOs9+73H+pvCGh5U0GVK5+WdAHoAvbyNnZ4zOXKqCVbAqpjT2DHi0B17BnseBmojr2AHS4E1aFXoN1S0A7Y+IZvoLrFoDLqDmqyHHQFe+150FdifX6adYWlg8Nj2ZJQHRw6yxaF6uDQWbIsVMeGzoKFoR244TUfYLJgaagMC4mli0M3wLeuZw2PZctDdXDoLFsgqoPDatkSURm8wGrJIlEdG1ILlol24Ib3vEBnwUJRGRYiS5eK7oDvXc8aKssWi+rgEFq2XFQHh9ayBaM6OKz2/9V27jp6JMe6fRfZMrqy7uYAggANoIsl7xgUQEgERiRAkWPodfSip7oq/s6VHRHc0135ORuFPSMuMZmxwE8ZHZEsGdWxIbVg0WgHbpC4xpq4xiBxtdDjEvz5w3EDH8QxIP7t66d/fzigH65/J6ytsQauMQ1cw1NlX211b2aH5zzWwDVmgUvHnsCOA5eOPYMdBy4dewE7DFw69Aq0C1wdsPEN30B1gUtG3UFNAtcwgD10POgauMY0cOng0FgWuHRw6CwLXDo4dJYELh0bOgsCVwdueM0HmCwIXDIsJJYGrgGv0tcP4vY6a3gsC1w6OHSWBS4dHFbLApcMXmC1JHDp2JBaELg6cMN7XqCzIHDJsBBZGrgGvFFfa6J6nTVUlgUuHRxCywKXDg6tZYFLB4fVksClY0NqQeDqwI3vOXRmj4lNeYmwI0RmD4lBeeHF+uoA6nTWI1Rmj4m+vHrB24g71Yg7ZXNyX6GP+//TP75++sXIk7Walbf+tqcadKdsTq4MPQIdzsmVkSeQ3Zzc+9Toek813U7BnFwVdAE0mZM74NX66mzrdMor2PGcXBl6AzqekytD70DHc3JV6Jpvp2xOrgwNgwVzcu9jw9s9QF7BnFwVFd5K5+QOeLK+Zrp2OmioK5uTK2PDYNmcXBkbIsvm5MrYEFkyJ1eGhsiCObn3sfENh8OCObkiaoG+0jm5Ax6rh7XfQRcILJuTK2NDY9mcXBkbMsvm5MrYcFkyJ1eGhsqCObn3sfENh8SCObkqKvSVzskd8Ep9/fx4p4OGwLI5uTI2NJbNyVWxR8gsm5Pbi92mybmmydnSpKuqFjw/59hPjxQ7v3DL237Pc82Ss2XJpqbuQqPLPdcQOVuIbCpKw5zAPONjUE94mL4mIvQ54hnoM0T6ahKRF5DPJOlrSUReQT5zpK8kEXkD+YyRrpJE4B3gM0Q2lXQXGt7qmh7nR3psSkkDhassNwY/GIzH6Ot1o8shD9CVpUf/k8EiNKxlEdL/aLAIDXlZgPQ/GyxCQ16WH90PB4vIkJelRxbUbWp8t+Eti43NDwdroFCWBcagoPD+fI1M7XPKsJbFRl9QGnSBvCw7+oISoaEwS46+oERoGMyCoysoERkCs9jYFNRdani3C9RlebEpKA0U0rKkGBQUXpyvP4Q+pwxtWV70BSVCQ14WGn1BidBQmEVGX1AiNAxmidEVlIY8QmCWF5uCuksN7/YIddmbZ1NQXaBtOl1qOl3SUbcFL8yXWX7+/vlfD/ISkP9+1MT/vvzohJeaTpdsyq2GO4IbD7jVcCdw49m2Gu4MbjjWVoNdgHUTbW8io+pZai5dgmG2EuIGYjLHtuAh+Zow0ONwd4DjEbYSbs2kSzq9VgOGpbLBtRowLJXMrNVwYalgXO1NZnibBwgqmFQrQcJN6ZDagmfj612gx/lCT9l8Wg0YlspG02rAkFU2lVYDhqySgbQSboGsglm0N5nhfS7QVDCGVoKEoNIJtAUvxGXpdb5QVDZ8VgOGqLK5sxowdJWNnNWAYatk2qyGC1kFg2ZvMuP7DE0FM2YlSAgqHS9b8Bh8HUOH8x2hqGy0bBdwG/rWGvrWrMH1FXZ9xv7ygl1t9Ns5T/Y3/37XmvnWrLtVwx3BDVtbNdgJWNfXehMZXeW1hr01aGqVEBcQk47Wgmffq557HO4KcNzOquFu4Ma9rBruDm7cyCrh1sy3Zl2sGi4cFbSw3mSGd3mAnoL+VQkSZkqbVwveeq8f/uhxvpBT1rmqAcNRWduqBgxVZT2rGjBUlTSsarhQVdCtepMZ32dYKmhVVSALBJX2qY543b12yHU43wJFZU2qGjBElXWoasDQVdaeqgHDVklvqoYLWQWNqTeZ8X2GpoKuVAkSgkpbUke8514vUz3OF4rK+lE1YIgqa0aVgEfoKutE1YBhK3tddCXUg9tmza1mzc2yZlNALfG4DT/988t/vj2Q23uu81Zj5mYxsykgCXIE8kyYQQEVgMvbweEf61ZD5mYh0xeQBjwDfGZNX0Aa8ALwGTl9AWnAK8Bn5HQFpOFu4J6Rsymhm8z4Pu9AnmmzKSEFsgbN7RE0gxrCM+7x3emABzjKsqYvIg0ZqrLI6atIQ4axLHn6MtKQYSxLnq6ONGAYy5JnU0g3ofGthqwsdDaVJGHCU5Y3g0rCe+7x3euIoSqLnL6SNGQYy5KnryQJuUBcFkB9JWnI8JYFUFdJGjC0ZQG0qaSb0PBWFwjLsmdTSRImVGWxM6gkPOse372OGLKy5OkrSUOGsiyA+krSkCEuy6G+kjRkeMtyqKskDRjashzaVNJNaHirRwjLImhTSRImVGXpM6gkvO4e3+884jaA7jWA7hZAfR213P35v9i3ukHzGmV7kccX8l+/f/vy+Yd/uHsNorsFUV9IKvQI9BlIfSWp0BPQZyJ1paQizyCfkbSppdvU6GbvNY7uFkebYhJBV0DPKBpUE557j+9+p7yBfcZRX1Aq9A70GUt9QYnQNZ7uj3jqK0rFhsIsn7qSUqGhMAuoTU3dxobXe4C9LJw2RSWiQlwWTIOqwivw8d3voOEuC6e+rFRsKMxCqq8rFRsms7Dq60rFhsksrbq6UqFhMourTV3dxoY3vEBiFlWbuhJRoS+LqUFd4Wn4+O520AUCs6jq60rFhsYssvq6UrEhM4uuvq5UbLjMsqurKxUaKrPw2tTVbWx8wyExC65NXYmo0JeF1mBRLt6Lj+9+Bw2BWXD1m3JF7BEaswDrV+V2Yjdpcnh6SZPDk6VJvym3JT//xfH4db+/kM+/OZ7/8C2/6wNdgD7TpNuUqyKPIJ9hkjV1nxrc7gM6AXrGyGZTrgg6A3omyKCi8IB8fPc75QXsM0j6glKhV6DPOOnrSYXegD7TpC8oFXoH+kyTrqBE5JcweZAtTDYVdRsbXu4B7rIY2ZSUiAptWYIMagovysd3v4OGuSxI+qJSsSEwi5O+qlRseMzSpC8rFRseszTp6kqFhscsTDZ1dRsb33AozGJkU1ciKuxlCTKoK7wvH9/dDrpAYBYkfV2p2NCYxUlfVyo2ZGZp0teVig2XWZp0daVCQ2UWJpu6uo0Nb3iBxCxGNnUlokJfliCDusJr8/Hd76AhMAuSvq5UbGjM4qSvKxUbMrM06etKxB7hMkuTrq5UaKjMXkWburqN9SN/hqFG2CHY4PmaefzLf/nyK4LzOXvjzWU11PQ6pCs8J7w8H9/vYYfnPNQAO2QrPHXsCex4haeOPYMdr/DUsRewwxWeOvQKtFvh2QEb3/ANVLfCU0bdQU1WeE54hD6++x10zbFDusJTB4fHshWeOjh0lq3w1MGhs2SFp44NnQUrPDtww2s+wGTBCk8ZFhJLV3hOeI4+vjueNTyWrfDUwaGzbIWnDg6rZSs8ZfACqyUrPHVsSC1Y4dmBG97zAp0FKzxlWIgsXeE54VX6+O541lBZtsJTB4fQshWeOji0lq3w1MFhtWSFp44NqQUrPDtw43sOnQUrPFXYESJLV3hOeJw+vt9/1m3MLDVmlqzv9jX6+Bf+8PG/RJcA/afPv378+uM/51LTZsk6b4XwEfC491YInwAPu2+F7Bls13/bgxtd81KTZgk6cHXYFdikB3fGM/Xx3fOsN9DjLlwhfAc87sPVwWvoLGknrpAOrSW9uEI4tBZ04/YAh1d9gNGCflwdFzJLO3JnvFsf3z2PGz7LenKFdGgt68oV0mG3rC9XSIfdks5cIRx2C3pze4DD214gtqA7V8eF0tL+3Bmv2Md3x+MukFrWoSukQ21Zj66QDsFlXbpCOvyW9OkK4dBb0KnbAxzfdogt6NXVcaG0tFt3xpv28d3zuCG1rF9XRx+htqxjV0iH4OyZ1VdZNzpz8Pr0eG59nrSb7P98jf79737+8Pn4R9cv+zyt9zT/OjxWj66/4bf9TC4guwWg96n+mj9DR0DdBlAVdAI0WwF6/XIvmF6HPAOdrAAVkReQkxWgIvIKcrICVETeQI5XgIrAO8B+BehdaHirLeiezGgFqAYKXeUrQIEu/Q55gLDSFaAiNLSVrgAVoSGvdAWoCA15ZStARWTIK1oBepca3214K1oBqoFCWekK0BHojn8DGGCtbAWoCF0gr2wFqAoNhWUrQFVoGCxZAaoiQ2DBCtDb1PBuF6grWAEqgkJa6QrQCeip4ylDW9kKUBUa8spWgKrQUFi2AlSFhsGSFaAi8giBBStAb1PDuz1CXcEK0D7QNqA+HmqfV7KkK0BngM+E88ePxy8LdHnfKZeaUUu2BlTHHsGOV4Hq2BPY8TpQHXsGO1wJqkMvQLu1oB2wUVWVmlcfL7XN/yahom6gJutBF7CXrge9Ax6vCJWxa259eaB1haWDw2bZqlAdHDZL1oXq2LBZsDK0Aze85QNEFqwNlWHhsHR16Ar42vWsobFsfagODptlK0R1cEgtWyOqg0NqySpRGbtAasE60Q7c8J4X6CxYKSrDQmTpWtEN8K3rWUNl2WpRHRxCy9aL6uDQWrZiVAeH1ZI1ozo2pBasGu3Aje85dBasG+2FbRPXWBPXmCauHeizve7PH47r/+COAfdvXz/9+8OB/nD9O/FBjzVwjVngkqFHoOO8JUNPQMdxS4aegQ7Tloy8gOzC1n1qVFFjzVpjkLVU0A3QJGoNT5V9JZJex7wDHkctGbtGrTGNWjo4NJZFLR0cHkuilo4NkQVRqwM3vOUDJBZELRkWAkuj1jAAPvQ8a0gsi1o6OGSWRS0dHFLLopYODqklUUvGLpBaELU6cMN7XqCzIGrJsBBZGrUGvE1fO6J6nTVUlkUtHRxCy6KWDg6tZVFLB4fVkqilY0NqQdTqwI3vOXQWRC0ZFiKzB8SgvPBSfXX+dDrrESqzR0RfXjI4hGaPib68esHbiDvViDtlc3JfoY9//tM/vn76xciTteOUt/62p5pwp2ROrow8guzm5N6nRhd8qtF2CubkqqAzoMmc3AGv1VdPW6dTXsCO5+TK0CvQ8ZxcGXoDOp6TK0PvQIdzclXkGm+naE7ufWx4uQe4K5iTq6JCW+mc3AGP1ddM104HDXNlc3JlbAgsm5MrY8Nj2ZxcGRseS+bkytDwWDAn9z42vuFQWDAnV0WFvdI5uQPeqYel30EXCCybkytjQ2PZnFwZGzLL5uTK2HBZMidXhobKgjm597HhDS+QWDAnV0WFvtI5uQMeqK+fIO900BBYNidXxobGsjm5MjZkls3JVbFHuCyZk9sL3YbJuYbJ2cJkU1UtdH6OsJ8eAXZ+YZY3Xe+5psjZUmRTUxrmCOaZH4OKwpv0NRXhjeTwD3euKXK2FOnrSUSeQT6jpK8mEXkB+QySvpZE5BXkM0e6ShKBN4DPFNlU0l1ofKt3MM/42FSShFmD4/wIjkEp4TX6et/ocsYDbGXx0deSCA1pWYb0xSRCw12WIH01idBwlwVIV04iMtxl8bGpp7vU+G5DW5Ybm4LSQGEsS4zBjwXjBfoamtrnlCEty43+x4JFaLjLwqP/sWANukBhFh39jwWL0DCYJUf3Y8EiMgRmubH5seC71PBuF6jLAiMLSgSFtCwqBgWFN+frD6HPKUNbFhh9QYnQkJelRl9QIjQUZpnRF5QIDYNZZHQFJSJDYBYYm4K6Sw3v9gh1WVJsCkoDhbTstTMoKLwyXz+b/a5TbvPpUvPpko26fQU+/gx+/v75Xw/yEpD/fvzn//flR3+4S82oSzblVsMdwY0H3Gq4E7jhbFsNdgbWjbW9iYzu8lKT6RJMtJUQVxCTYbYFb8nXeIEeh7sBHM+x1XB3cOMRthJuTaZLOr1WA4akksG1Gi4kFcysvckML/MAPwXjaiVIqCmdVFvwcnw9DfQ4X9gpG1KrAUNS2XxaDRiuykbTasBwVTKVVsOFq4KBtDeZ4X0u0FQwi1aChKDSMbQFj8Rl7nS+BYrKJtBqwBBVNnxWA4ausrmzGjBslYyc1XAhq2Da7E1mfJ+hqWDQrAQJQaUzZgveg69j6HG+UFQ2XlYCHiGqbLJsF3Cb+daa+daswfUVdn3G/vKCXW081jlM9jf/ftea+daku1WDHYF1ra03kdFdXmvYW4O+VglxBjFpai14+L0KusfhLgDHHa0a7gpu3M6q4W7gxr2sGu4ObtjIKsHWyLdGXaw3meFVHmCnoIVVgoSY0v7Vgtfe6wdAepwv3JQ1r2rAUFTWuaoBw1RZ26oGDFMlPasaLkwVNKzeZMb3GZIKulUlSPgpbVUteN+99sh1ON8CRWV9qhowRJU1qWrA0FXWoaoBw1ZJe6qGC1kFvak3meF9LtBU0JgqQUJQaVfqiBfd622qx/lCUVlLqgYMUWX9qBowdJU1o0rAI2yVdKJquJCVPTE2M5bvMYNJQVtNmZulTBbQK+BxD37655f/fHsQt/dU0FYD5mYBMyggvOAe328Gh8e71Yy5Wcb0BaQBTwCfUdMXkAY8A3wmTl9AGvAC8Jk4XQFpuCu4Z+JsCugmM77PG5Bn2GxKSILcgTxzZlBCBeDS63xr1NweUdPXkIYMU1ni9EWkIUNYFjx9FWnIEJYFT1dGGjCEZcGzqaOb0PBSD3CVZc6mkCRMaMriZlBJeM49vnsdMUxlidNXkoYMYVnw9JWkIcNblj99JUnIBd6y/OkqSQOGtix/NpV0Exre6gJhWfRsKknChKosdQaVhFfd47vXEUNWFjx9JWnIUJblT19JGjLEZTHUV5KGDG9ZDHWVpAFDWxZDm0q6CY1vNYRlCbSpJAVzhKosfAaVhMfd47vTEY+QleVPX0ldyG0M3WsM3S2G+jpqufvzkXyr6zOvcZ8XeXwh//X7ty+ff/h73msc3S2O+kJSoUegzzzqKklFnkA+A2lTSrep0cXeaxjdLYw2tSSCLoCeQTQoJrz1Ht/9TnkF+wyjvppU6A3oM5T6glKhd6DPcOoLSoSu6XR/pFNXUSo0DGbxtCmp29jwdg+Ql0XTpqZEVHjLYmlQVHgCPr77HTTUZdHUV5WKDYNZRPVlpWJDZBZVfV2p2BCZZVVXVyo0RGZhtamr29j4hsNhFlSbutJQC/RlITWoK7wLH9/dDrpAYBZUfV2p2NCYBVZfVyo2ZGbB1deVig2XWXJ1daVCQ2UWXZu6uo2NbzgkZrG1qSsRFfqyyBrUFR6Lj+9+Bw2BWWz1daViQ2MWX31didgjZGYx1tdVJ3aTJoenlzQ5PFmadFXVgp//3nj8st9fwOcPTT1/TG/5TR/kAvIZJpuiuk0NrvcBHQE9Y2RTUyLoBOiZIIMduXg+Pr77nfIM9hkk/Y5cFXoB+oyTfkeuCr0CfaZJvyNXhd6APtOk25GrIu8gn2Gy2ZF7mxre7ZcYeUAtRrKiVFRYyxJkUFJ4Tj6+u53zAHFZkPQ1pWLDXxYnfVGp2NCYpUlfVSo2NGZp0pWVCg2NWZhs6uo2Nr7hMJjFyKauRFTIyxJkUFd4XT6++x00/GVB0teViF2gMYuTvq5UbMjM0qSvKxUbLrM06epKhYbKLEw2dXUbG97wAolZjGzqSkSFvixBBnWFt+bju99BQ2AWJH1dqdjQmMVJX1cqNmRmadLXlYoNl1madHUlQo9QmYXJpq5uY8MbPkJi9hza1FUfahtehxpeh3R354R35+P7+W+Of/nyK4LzuSnv7ec81Pw6ZMs7dewR7Hh7p449gR2v79SxZ7DD/Z069AK0W+DZARuV1VCD7BBs8JRRN1CTFZ4T3qCP744HvQMer/CUsWuaHdIVnjo4bJat8NTBYbNkhaeODZsFKzw7cMNbPkBkwQpPGRYOS1d4TniNPr47njU0lq3w1MFhs2yFpw4OqWUrPHVwSC1Z4SljF0gtWOHZgRve8wKdBSs8ZViILF3hOeFR+vjueNZQWbbCUweH0LIVnjo4tJat8NTBYbVkhaeODakFKzw7cON7Dp0FKzxlWIgsXeE54W36+O531iNUlq3w7AZvw2apYbNkfbev0cd/tz98/C/RJUD/6fOvH7/++DdeatgsWeetED4CHvbeCtkT2K77tgc3uualBs0S9N/qsAuwSQfuhEfq47vnWa+gxz24QvgGeNyFK4TvgMd9uDp4DZ0l68QVwmG1oBe3Bzi86QOEFnTj6rhwWdqPO+PV+vjuedzQWdaRK6TDallPrpAOuWVduUI65Jb05QrhkFvQmdsDHN92eC3ozZVxC5SWdufOeMM+vjsed4HUsv5cIR1qyzp0hXQILuvRFdLht6RLVwiH3oI+3R7g+LZDbEGnro4LpaW9ujNetI/vnscNqWXdukI61Jb16+roIwSXdewK6fCbPba6KusGZwzenh5vrs8jkIL9n6+xv//dzx8+H/+Nrl/yeYTSWQzb8Fg7uv3fN/0ZWgB1C0BV0BHQbAPo9cu9YN5MDv6An9ET0MkGUBF5BjnZACoiLyAnG0BF5BXkeAOoCLwB7DeA3oXGt3oH028AlTAt4Z7MdANoAfpdRRyf8QBfZRtAVWhYK9sAqkLDXdkGUBUa7ko2gKrIcFewAfQ2Nb7b0FawAVQEhbHSDaAj0GPHU4a0sg2gKjTclW0AFaELFJZtAFWhYbBkA6iKDIEFG0BvU8O7XaCuYAOoCApppRtAJ6CnjqcMbWUbQFVoyCvbAKpCQ2HZBlAVGgZLNoCqyBBYsAH0NjW82yPUFWwAFUEhrXQD6Az0/P5TbhPq46H2eWJutgG0BR//+I8fj18W6PK+P+BSg2rJtoDq2CPY8SZQHXsCO9wGqkPPQLuNoB2w0f0uNa2WYCuojLqCmmwGXcBeuh70Bni8HVTH3sGON4TK2DW9vrzPusLSwSGzZFOojg2ZBdtCO3DDSz7AY8HGUBkWCku3hq6Ar13PGhbLNofq4JBZtj1UB4fTsg2iOjiclmwR1bHhtGCTaAdueM8LdBZsE5VhIbJ0o+gG+NbzrAtUlm0V1cEhtGyzqA4OrWXbRXVwWC3ZMKpjQ2rBltEO3PieQ2fBplEZFiJLt43ugO9dzxoqyzaOdoO3cW+scW/M+nJb9PGP//zh+G/24I4B929fP/37w4H+cP078W97rGlvzLpyZegR6LAnV0aeQHYdufep0fUea8gbg35cFXQBNOnGHZ4q+/ppwV7HvAIeN+Pq2BvYcS+ujr2DHbfiytg16Y1ZJ66ODY0FjbgduOEdH6CwoA9XhoW+0jbcYQB86HnWUFjWhauDQ2VZE64ODqVlPbg6OJSWtODq2FBa0IHbgRvfc9gsaMBVYQtElvbfDnibvloTOp11gcqy9lsdHELLum91cGgta77VwWG1pPdWx4bUgtbbDtz4nkNnQeetDAuRpY23A16qrzF9vc4aKsv6bnVwCC1ru5XBR2gt67rVwWG1pOm2G7uNuFONuFPQc/uKepzIT//4+ukXg07WglTeeMmnGm6noOdWBR0BzXpu8WJ9zaB8Kzr8A55qsJ3SplsVegY66bpVoRegk7ZbFXoFOu67VZE3kH3j7W1qfLd3QH3nrQZaI+2Ut94OeK8e5n7HPMBbWe+tjA19Zc23MjYslnXfytiwWNJ+K0PDYkH/7X1sfMMhsKABV0WFu9IO3AFv1VfS7nTQ0FfWgitjw2JZD66KXSCzrAlXxobLki5cGRoqC9pw72PDG14gsaAPV0WFvtJG3AGP1Fe7QKeDhsCyTlwZGxrLWnFlbMgs68WVseGypBlXhobKgm7c+9jwho+QWNCO24naJsi5Jsg5nZQ74G366oP584dPj+w6v4DL2055rjlyzubkqsgjyPGUXBV5AjmekasizyCHE3JV4AVgNx/3NjQqpbkGyDmYjitibmAms3EHPEhfkx77HPEOdDwZV0SuKXJO5+Kq0DBXNhVXhYa5kpm4KjLMFUzEvU0Nb/YAaQXzcEVQ+CqdhlvwCl2e+p0ylJXNwlWhYa5sEq4KDYFlc3BVaAgsmYIrIhcILJiBe5sa3u0CdQUTcEVQSCudf1vw7nwF2T6nDG1l029VaMgrm32rQkNh2eRbFRoGS+beqsgQWDD19jY1vttQVzDzVgSFtNKJtwUvzdcOpS6nPEJb2bxbFRrysudOX1B90G1WXWpWXSyr+nJqwcfN+/n75389yEtA/vtxZv/78qPf8VKD6mJB1dWSBDsCe6bUppDuIaMbvdR0ulg6bapIQZxBPFNpUEJ4Ub52gfU43AXgM5X6+pFwV3DPZOqLR8LdwD3Tqa8dCXcH94ymrnYU2JpLl0cubYrnHjO8ygPsZHm0qR4FEmKyHBqUD96Py9TrfOEmy6G+fiRgKMqyqC8gCRimsjzqK0gChqksjLoSknBhKkuiTQndY8b3GZKyBNqUkAIJP1nyDEoIT8VXA2OH8y1QlCVPX0ISMERl6dOXkAQMXVkC9SUkAcNWFj9dCUm4kJVlz6aE7jHD+1ygKcucTQkpkBCUZc2ghPAqfP3AZY/zhaIsa/oSkoAhKsubvoQkYOjKMqcvIQV4hK0scLoS6sFtI99aI98aNLi+Iq7PxF9eiKuNBDun2P7W27zWsLcG3a0S4ghi0tpa8Ph7/eDwm7jhn+la496a9bVquDO4cVOrhruAG3e0argruGE7qwa7Aet6WW8i45u8g+gaWRXEmvPWHwyQxXtv2Tqd7gAzpeNjJWAIKh0eKwHDU+noWAkYnsoGx0q48FQ0NvYeM77PUFQ0NFaBhJ3ShtWCN96y9zpfCCrrVtWA4amsVVUCLtBV1qeqAcNWSZOqhgtZBR2qN5nhfS7QVNCeKkFCUGlv6ohX3au1r8f5QlFZY6oGDFFlXakaMHSVtaRqwLBV0o+q4UJWQTPqTWZ4n0doKuhElSAhqHQs7Ih33HF45/m2CXOrCXPLhsK+wh6/7E///PKfbw/u9q4/160GzS2bCCsCjwDH42BF4AngcBasiDuD6wbB3mVG13mrUXMLpsBqkCuQyQjYsQBcup3vBnI8/1UE3gGOh79qwDV2bunkVxEZukrGvorA0FUw8/UuNLzSA0wVDHzVMCGpdNrriMfc47vXEcNT2ahXERm6yua8isiwVjbkVUSGtZIJryIwrBWMd70LDW91gbCC2a4aJlSVDnYd8aZ7fHc64gJZZVNdRWQoKxvpKiJDXNk8VxEZ3kqGuYrA0FYwyfUuNL7VEFYwxlXDhKrSGa4jnnaP715HDFllA1w15BHKshDqK0lDhrgsi/pK6kJus+hes+huWdTVUYvdn//xt7q885pyeoHHF/Bfv3/78vmHv+W9htHdwmhTSLep0bXeaxDdLYg2lSSCToCeITQoJbzyHt/9TnkG+wyivpZU6AXoM5D6YlKhV6DPYOqrSYXegD6TqSsoFXkH+YymTUHdpoZ3u8bS/RFLm4oSUWEti6RBSeHx9/juds4DxGWx1NeUig1/WTz1RaViQ2MWU31VqdjQmOVUV1YqNDRmQbWpq9vY+IbDYBZSm7oSUSEvC6hBXeFF+Pjud9Dwl4VUX1cidoHGLKz6ulKxITMLrb6uVGy4zFKrqysVGiqz2NrU1W1seMMLJGaRtakrERX6srga1BWeiY/vfgcNgVlk9XWlYkNjFl19XanYkJlFWF9XKjZcZhnW1ZUIPUJlFmKburqN9TN9hqeXGDk8WYxsqqplPv+d8fgVv78wz7eM54/pDVV1QAugZ4IM9uTi4fj4fgc6OuWDPYJ9Bkm/J1eFnoA+46Tfk6tCz0CfadLvyVWhF6DPNOn25KrIK8hnmGz25N6mxnd7A/SMkc2eXBF0B/RMkEFB4SH5+O52yi9B8mBbkPQVpWLDXhYnfUmp2JCYpUlfUyo2JGZp0hWVCg2JWZhsquo2NrzgA/xlMbIpKxEV6rIEGdQVXpaP734HDXtZkPR1pWJDYhYnfV2p2HCZpUlfVyJ2gcssTbq6UqGhMguTTV3dxoY3vEBiFiObuhJRoS9LkEFd4Z35+O530BCYBUlfVyo2NGZx0teVig2ZWZr0daViw2WWJl1dqdBQmYXJpq5uY+MbDolZjGzqSkMdoS9LkEFd4dX5+O520CMEZi+hvq46sdsQO9QQO2TbO1+Tj//EX778ivh8joR8+297qFl2yNZ36tgj2OH+Th16Atot8OyAjS74UGPsEGzwlFEXUJMVnhNeoI/vjge9Ah6v8NSxN7DjFZ469g52vMJTxq6RdshWeOrYcFmwwrMDN7zjAzQWrPCUYWGwdIXnhLfo47vjWUNi2QpPHRwuy1Z46uBQWrbCUweH0pIVnjo2lBas8OzAje85bBas8FRhC0SWrvCc8CR9fPc76wKVZSs8dXAILVvhqYNDa9kKTx0cVktWeOrYkFqwwrMDN77n0FmwwlOGhcjSFZ4TXqaP745nDZVlKzx1cAgtW+Epg4/QWrbCsxu8zZqlZs2S9N2+Jh9/KH/4+F+SS0D+0+dfP3798e+71KxZgs7bHtzompcaM0vQe6vDTsAm3bcTHqiP755nPYMe998K4QvgcQeuEL4CHvfgCuEb4GEXrpC9g+36cHtww3te02aJOnF1XJgs7cWd8WB9fHc87QEyy7pxhXQ4LevHFdKhtqwjV0iH2pKeXCEcagu6cnuA49sOqwV9uTouhJZ25s54vz6+ex43nJb15uroBWrLunOFdAgu688V0uG3pENXCIfegh7dHuDwtheILejS1XGhtLRPd8Zr9vHd87ghtaxTV0iH2rJeXSEdgsu6dYV0+C3p19XBR+gt6NjtAQ5v+wix2VNrU2W9uIy++9PjmfX5503z/Z/P//Hzb6zPP6F6/POfP3w+/sn1y17/r+eP4bF6dP8NJ/2MLkAn+z9F5BHkZP+niDyBnOz/FJFnkOP9nyLwArDf/3kX6ovpmbmC6fd/apgbmMn+zwJy6XjEO9Dx/k8R2XLuSc72f6rQMFe2/1OFhrmS/Z8qMswV7P+8TQ1v9gBpBfs/RVD4Kt3/OQI9djxlKCvb/6lCw1zZ/k8VGgLL9n+q0BBYsv9TRC4QWLD/8zY1vNsF6gr2f4qgkFa6/3MCeup4ytBWtv9ThYa8sv2fKjQUlu3/VKFhsGT/p4oMgQX7P29T47sNdQX7P0VQSCvd/zkDPfc75RHayvZ/qtCQV7b/sxO6zaqPZ9rnCUXZ/s8WfBzJHz8evyzQ5X2/61LDakl2gOrQI9BuD2gHbHS7S02qJdgFKqPOoCb7QBewl64HvQAe7wTVsVew472gOvYGdrwbVMfewQ73g8rQNbu+vNGysDpwwys+wGLBnlAZFgJLd4WugK9dzxoOy/aF6uBQWbYzVAeH0bK9oTo4jJbsDtWxYbRgf2gHbnzPIbNgh6gMC4+le0Q3wLeeZ12gsmyXqA4OoWX7RHVwaC3bKaqDw2rJXlEdG1ILdot24Ib3vEBnwX5RGRYiS3eM7oDvXc8aKsv2jOrgEFq2a7QbvE1cY01cY5a4WvTx3+zPH45jeXDHgPu3r5/+/eFAf7j+nfi3PdbANSaBS0YeQXZ56z41uuBjjVtjELdU0BnQJG0NT5V9ve70OuYF8Dht6dgr2HHa0rE3sOO0pWPvYIdpS4auaWuM0lYHbnjFBxgsSFsyLOyVpq1hAHzoedYwWJa2dHCYLEtbOjiMlqUtHRxGS9KWjg2jBWmrAze+55BZkLZkWHgsTVsDHqavJbmdzrpAZVna0sEhtCxt6eDQWpa2dHBYLUlbOjakFqStDtzwnhfoLEhbMixElqatAc/U109a9DprqCxLWzo4hJalLR0cWrMXRV9eKvgIq9mToisvGRtSszfFprzuc4Pe16mm2ymYk/sKevxB/PSPr59+MeZkbU/ljbU11Vw7pXNyBzxYXz9G9FZ0eMxTTbZTNidXhp6AjufkytAz0PGcXBl6ATqckysjryC7Obn3qfHd3gB1c3JV0B3QZE7ugPfqKxL0OeUaaqd0Tq6MDXtlc3JlbEgsm5MrY0NiyZxcGRoSC+bk3seGF3yAv4I5uSoq1JXOyR3wWn2NG+p00LBXNidXxobEsjm5MjZcls3JVbELXJbMyZWhobJgTu59bHjDCyQWzMlVUaGvdE7ugGfqayNup4OGwLI5uTI2NJbNyZWxIbNsTq6MDZclc3JlaKgsmJN7HxvfcEgsmJMroo7QVzond8D79PXjDe876DZIzjVIzhYkfVW15Pk5wn56BNj5BVze9ic81zQ5W5r0NSUijyCfWdJXlIg8gXxGSVdPIvAM8Bkkm2q6C42u9VwT5GwJsqklDXMF88yOQSXhSfr6aZ0+R7wBfSZIX0ki8g7yGSN9JWnINUTOjxDpS0mEhrgsQ7paEpEhLkuQTTHdpYYXe4CzLDo21aSBQlcWGoMfDMY79PUX7z6nDGNZdPQ/GSxCQ1yWH/1PBovQ8JelR/+TwSI0/GXh0f1ksIgMf1l0bH4y+C41vNsF6rLM2PxksAYKaVlaDAoKL89l6HbKBdqyzOgLSoSGvCw4+oISoaEwi42+oERoGMxSoysoERkCs8zYFNRdany3oS4Li01BaaCQlsXEoKDw1nyNvepzytCWhUVfUBr0CHlZYvQFJUJDYfbe6QuqD7qNqkuNqksy6vYV97jzP3///K8HeAnAfz/+tP735Ue/4aXm1CWYcnsTGV3qpebTJRhwKyFOICazbQsela/5bT0OdwY4Hmur4S7gxhNtNdwV3HiYrYa7gRvOsdVgd2DdCNubyPAm10S6RNNrJUh4KR1cW/CCfHVgdTjeAWrKZtZqwDBUNq5WA4aoskm1GjBElQyp1XAhqmA+7U1mfJ/hqGA0rQQJPaVTaQtei69FDj3OF4bKBtJKwAWiymbRasDQVTaGVgOGrZIJtBouZBUMn73JDO9zgaaCubMSJASVjpwteBi+QmGP84WismmzGjBElQ2a1YChq2zGrAYMWyXjZSXcEbIKJsveZAYNrmsNe2vQ4PoKuD4Df3kBrjaG7Bwm+1sLaK05b027WwsegK//feNN3PBw1xr31qy1VcOdwI37WjXcGdy4qVXDXcANO1o12BVY1856Exnf5A1E18sqIe4gJo2sBQ++15CzDodb496adrFqwPBT1sKqAUNTWf+qBgxNJc2rGi40FXSu3mSG13mAoYK2VQkSckp7Vgteecve63zhp6xhVQOGprJuVQ0YtspaVSXgAlslfaoaLmQVNKneZIb3uUBTQYeqBAlBpe2pI951x6de5wtFZb2pGjBElTWmasDQVdaVqgHDVklLqoYLWQX9qDeZ8X2GpoJmVAVyhKDSTtQRL7nXqo8O5ztCUfas6EuoB7jNmVvNmZvlTF9ALfa4CD/988t/vj2427t+w1uNm5vFTV9AGvAI8Bk3XQFpuBO4Z9xsCugmM7rOW02amyXNpoAkyAXIM2QGBVQALt3OdwX5zJm+gDTgDeAzbvoS0oB3gM/U6UtIAq6pc3ukTldDGjBsZamzKaKb0PBGDxCVBc6miiRMOMqyZlBGeMs9vnsdMTRlcdPXkYYMW1nq9IWkIUNaFj59JWnIkJaFT1dJGjCkZeGzqaSb0PhWw1eWO5tKUjALVGWRM6gkPOke352OuEBWljp9JWnIUJaFT19JGjLEZRnUV5KGDG9ZBnWVpAFDW5ZBm0q6CY1vNYRl8bOpJAkTqrLkGVQSXnaP715HDFlZ+PSVpCFDWZZBfSVJyCPEZVHUV5KGDG9ZFHWV1AXcRtG9RtHdomhTRy1yf/5v9K0u0byGq17Q8QX61+/fvnz+0a3eawzdLYY2hSSCjoCeETSoJDzxHt/vQId/unuNobvFUF9KKvQM9BlHfS2p0AvQZyz1xaRCr0CfudRVk4q8gXwG06agblPju70DeobSpqA00BpI90cgDSoKD7/Hd7djHuAtC6W+pFRs6MvCqa8pFRsWs5Dqi0rFhsUspbqqUqFhMYupTVndxsY3HAKziNrUlYgKd1k8DeoKz8HHd7+Dhr4sovq6UrFhMYuqvq5E7AKZWWT1daViw2WWWV1dqdBQmYXWpq5uY8MbXiAxC6xNXYmo0JeF1aCu8EZ8fPc7aAjMAquvKxUbGrPg6utKxYbMLMD6ulKx4TJLsK6uVGiozCJsU1e3seENHyExi69NXfWhNglyeHpJkMOTJchgTS6ejY/v5785Hr/u9xfyOcLj/IdvOeaDXcA+g6Rfk6tCj0CfcdKvyVWhJ6DPNOnX5KrQM9BnmnRrclXkBeQzTDZrcm9Tg4I6oCugZ4xs1uSKoBugZ4IMCgrPyMd3v1PewT6DpC8oEfolTh5oi5O+olRsOMzSpC8pFRsOszTpakqFhsMsTDZFdRsb3u8B+rIY2VSViApzWYIMygrvysd3v4OGvCxI+rpSseEwi5O+rlRsqMzSpK8rFRsqszTp6kqELlCZhcmmrm5jwxteIDGLkU1diajQlyXIoK7wynx89ztoCMyCpK8rFRsaszjp60rFhswsTfq6UrHhMkuTrq5UaKjMwmRTV7ex8Q2HxCxGNnUlokJfliCDusKb8/Hd7aBHCMyCpK8rFRsas5dQX1ed2G2UHWqUHbL1na/Jx3/iL19+RYg+/+r49t/2UKPskOzv1KFHoN0Czw7Y6IIPNcUOwQZPGXUGNVnhOeEB+vjueNAL4PEKTx17BTte4aljb2DHKzx17B3scIWnDF0T7RCt8OzADa/4AIsFKzxlWAgsXeE54Sn6+O541nBYtsJTB4fKshWeOjiMlq3w1MFhtGSFp44NowUrPDtw43sOmQUrPGVYeCxd4TnhRfr47nfWBSrLVnjq4BBatsJTB4fWshWeOjislqzw1LEhtWCFZwdueM8LdBas8JRhIbJ0heeEh+nju+NZQ2XZCk8dHELLVnjq4NBatsJTBh9htWSFZzd2GzVLjZol6Lt9TT0uwx8+/pfUElD/9PnXj19/eM1LTZkl6LzVYUdgk97bCa/Tx/e74OEfc6lJs2Tdt0L4DHjcfyuEL4DHHbhC+Ap42IMrZG9guy7cHtz4nu/Auj5cGbYGzZJ34s54rT6+Ox72AJdlvbhCOpSWdeMK6TBb1o8rpMNsSUeuEA6zBT25PcDxbYfUgq5cHRc+S/tyZ7xeH989jxtKyzpzhXSYLevN1dELBJd15wrp8FvSnyuEQ29Bh24PcHjbC8QW9OjquFBa2qU74y37+O553JBa1qcrpENtWaeukA7BZb26Qjr8lnTrCuHQW9Cv2wMc3vYRYgs6dnVcKM0eWYOdhccvcA58Gp+bfG+cNrLv8y91Zd/xuV04Xf/Zon//u58/fD7+yfnL2v/r+WP4/ePr//5jPskF5GT9p4g8gpys/xSRJ5Dj9Z8i8AywX/95F+ru9clcwPTrPzXMFcxk/WcBuXQ84g3oeP2niryDHK//FJGvsHuRs/WfKjTElaz/VJEhrmD9521qeLEHOCtY/ymCQlfp+s8R6LHjKcNY2fpPFRriytZ/qtDwV7b+U4WGv5L1nyoy/BWs/7xNDe92gbqC9Z8iKKSVrv+cgJ76nXKBtrL1nyo05JWt/1ShobBs/acKDYMl6z9VZAgsWP95mxrfbagrWP8pgkJa6frPGei54ylDW9n6TxF6hLyy9Z8qNBSWrf/shG6jaqlR9fFM6/43iYZ7/GH88ePxq4Jc3vebLjWrlmAFaAdsdLlLzaklWAMqo06gJqtAF7CXrgc9Ax6vA9WxF7DjlaA69gp2vBZUx97ADleD6tA70G49aAdseMNran15omVhybDwV7omdAV87XnUAxSWrQrVwWGybF2oDg6hZStDdXAILVkbqmNDaMHq0A7c+J7DZcH6UBkWGktXiG6Ab13PGibL1ojK4AVCy1aJ6uDQWrZOVAeH1ZKVojo2pBasFe3ADe95gc6C1aIyLESWrhfdAd+7njVUlq0Y1cEhtGzNqA4OrWWrRrvB28Q11sQ1JomrJR+n8ucPxx/JAzsG2L99/fTvDwf5w/XvxL/rsQauMQhc96nRFR9r3hqDvKWCToAmcWt4quxrFEuvY54Bj+OWjr2AHcctHXsFO45bOvYGdhi3dOgdaBe3OmDDG17j1hjFLRkW8krj1jAAPnQ86gECy+KWDg6RZXFLB4fQsrilg0NoSdzSsSG0IG514Mb3HC4L4pYMC42lcWvAu/TVC97rrGGyLG7J4AVCy+KWDg6tZXFLB4fVkrilY0NqQdzqwA3veYHOgrglw0Jkadwa8Ep9Ob7XWUNlWdzSwSG0LG7p4NBaFrd0cFjNXhRdeanYI6RmT4pNed3nhvd8hM7sObEpr07YNthONdhO6ZzcAS/W199hfvrH10+/GHmylqvy1oOearSdsjm5MvQIdDwnV4aegI7n5MrQM9DhnFwZeQHZzcm9T40qaqrZdgrm5KqgG6DJnNwBL9bXYJROp7yDHc/JVaFrtJ3SObkyNhyWzcmVseGwZE6uDA2HBXNy72PD+z1AX8GcXBUV5krn5A54r772dnY6aMgrm5MrY8Nh2ZxcGRsqy+bkythQWTInV4UuUFkwJ/c+NrzhBRIL5uSqqNBXOid3wEP11Ybd6aAhsGxOrowNjWVzcmVsyCybkytjw2XJnFwZGioL5uTex8Y3HBIL5uSqqNBXOid3wAv15dY+Bz1CYNmc3F7sNk7ONU7OFid9VbXk+TnIfnrE2PkFXN72m55rmJwtTPqaEpFHkM8s6SpKBJ4APpNkU093odHFnmuEnC1CNtWkYS5gnuExqCU8Sl9/V+hzxCvQZ4T0lSQibyCfOdJXkoi8g3ymSF9JGnINkfMjRLpSEpHhLYuQTS3dpYb3eoCyLDs2xaSBwlaWGoMfDMZLdHnqd8oQlmVH/5PBIjS8ZQHS/2iwCA19WXz0PxosQkNflh7djwaLyNCXZcfmR4PvUuO7DXNZaGx+NFgCLZCWxcWgoPD2fA3q6XLKBdqy0OgLSoSGvCw5+oISoaEwy42+oERoGMxioysoERkCs9DYFNRdany3oS5Li01BaaCQluXEoKDw2ny9vfc5ZWjL0qIvKBEa8rLI6AtKgx6hMAuMvqBEaBjMXj1dQfUht0l1qUl1CUbdvmIe/+jn75//9YAuAfTvxx3535cf3OulJtQlmHIrIY4gJgNuC96Vr0aSN3HDP9WlJtMlm22r4c7gxmNtNdwF3HiirYa7ghsOs9VgN2DdHNubyPgm7yC6EbYKYs2iSz69tuAN+ZpE3+F0B5gpG1yrAUNQ2cxaDRieysbVasDwVDKpVsOFp4IhtTeZ8X2GooL5tBIk7JSOpi14ML7+TtvjfCGobCqtBgxPZQNpJeACXWWzaDVg2CoZQ6vhQlbBBNqbzPA+F2gqGD4rQUJQ6dzZgrfha8BNj/OForKRsxowRJVNm9WAoats0KwGDFslM2Y1XMgqGC97kxne5xGaCibL9kC2OW+tOW9NG1wLHoGvYU0/f//lBbvaCLRzmuxvPt21xr01627VcEdw49ZWDXcCN+5r1XBncMOmVg12AdZ1tN5ERrWz1rC3Bu2sEuIGYtLLWvDke/VW9DjcHeC4kVXCraFvTbtYNWBYKmth1YBhqaR/VcOFpYLm1ZvM8DYPEFTQuSpBwk1p22rBO2/Ze50v9JT1rGrAsFTWsKoBQ1ZZt6oGDFklraoSboGsgj7Vm8zwPhdoKmhSlSAhqLRDdcTL7vVXyh7nC0Vl7akaMESV9aZqwNBV1piqAcNWSVeqhgtZBS2pN5nxfYamgn5UCRKCSptRR7zlXj962OF8Rygq60TVgCEqe1b0JdQD3KbNrabNzdKmL6AWe1yHn/755T/fHtztXb/hrabNzdKmKyANdwT3TJtNAd1kRtd5q0Fzs6DZFJAEOQN5ZsyggArApdv5LiCfMdMXkAa8AnymTV9AGvAG8Bk6fQlpwDvAZ+h0JSTh1tC5PUJnU0M3oeGFHuApy5tNEUmYUJRFzaCK8JR7fPc6YljK0qYvIw0ZsrLQ6etIQ4azLHv6QtKQ4SzLnq6SNGA4y7JnU0k3ofGthq4sdjaVJGHCVJY4g0rCi+7x3emIC2RlodNXkoYMZVn29JWkIUNcFkF9JWnI8JZFUFdJGjC0ZRG0qaSb0PBWFwjL0mdTSRImVGXBM6gkPOwe372OGLKy7OkrSUOGsiyC+krSkCEuS6K+kiTkEd6yJOoqSQOGtiyJNpV0Exo8ee41hO4WQps6aon78yl8e9mfOV4jXS/m+ML86/dvXz7/qJL2GkB3C6BBIeF59/h+Bzo8472G0N1CqK8kFXoC+gyjvpRU6BnoM5T6WlKhF6DPVOqKSUVeQT5jaVNNt6nx3d4APSNpU1Ai6A7oGUeDgsKj7/Hd7ZRrJN0fkdRXlIoNe1k09SWlYkNiFlF9TanYkJhlVFdUKjQkZiG1qarb2PCCD/CXBdSmrERUqMvCaVBXeAs+vvsdNOxlAdXXlYoNiVlQ9XWlYsNlFlh9XYnYBS6zxOrqSoWGyiyyNnV1Gxve8AKJWVxt6kpEhb4sqgZ1hQfi47vfQUNgFld9XanY0JjFVl9XKjZkZvHV15WKDZdZfnV1pUJDZRZgm7q6jY1vOCRm4bWpKw11hL4suAaLcvFqfHy/+6CbIDk8vQTJ4cmCpN+T25KH69f9/kI+96Cf//Atf8TD00ucfEafcdLvyVWhR6DPNOn35KrQE9BnmnR7clXkGeQzTDZ7cm9Tg7s9PL3EyGfoGSObPbki6AromSCDesIj8vHd75Q3sM8g6QtKhd6BPuOkLygR+iVNDk+PNOkrSsWGwixNupJSoaEwC5NNTd3Ghtd7gL0sRjZFJaJCXJYgg6rCq/Lx3e+g4S4Lkr6sVGwozOKkrysVGyazNOnrSsWGySxNurpSoWEyC5NNXd3Ghje8QGIWI5u6ElGhL0uQQV3hjfn47nbQBQKzIOnrSsWGxixO+rpSsSEzS5O+rlRsuMzSpKsrFRoqszDZ1NVtbHzDITGLkU1diajQlyXIoK7w4nx89ztoCMyCpK8rEXuExixO+rpSsSEzewr1ddWJ3SbZoSbZIdnf+Rp8/Af+8uVXZOjzR7Le/rseapIdggWeHbDRBR9qiB2CDZ4y6gRqssJzwvvz8d3xoGfA4xWeOvYCdrzCU8dewY5XeOrYG9jhCk8degfarfDsgA1veM2yQ7TCU4aFv9IVnhMeoo/vfkc9QGHZCk8dHCbLVnjq4BBatsJTB4fQkhWeOjaEFqzw7MCN7zlcFqzwlGGhsXSF54QH6eO741nDZNkKTxm8QGjZCk8dHFrLVnjq4LBassJTx4bUghWeHbjhPS/QWbDCU4aFyNIVnhPepY/vjmcNlWUrPHVwCC1b4amDQ2vZCk8dHFZLVnjK2COkFqzw7MD1fbeHSV9sVoK+29fQ4w7+4eN/CS0B9E+ff/349YfVVWrALGnn7YTH6eP7XfDwqEsNmiXrvRXCJ8Dj7lshfAY87r8VwhfAww5cIXsF2/Xg9uDG93wD1nXh6rA7sEkf7oyn6uO741nXvFnSTlwhHUbLenGFdIgt68YV0iG2pB9XCIfYgo7cHuDwsg9wWtCTq+NCZ2lX7oy36+O753HDaFlfrpAOsWWduUI6/Jb15uroBX5LunOFcOgt6M/tAQ5ve4HYgg5dHRdKS3t0Z7xkH989jxtSy7p0hXSoLevTFdIhuKxTV0iH35JeXSEcegu6dXuA49sOsQX9ujLuCKWlHbtniV//56mr00Y4zR5Z/crCXnALwP/v/wM=\", BinaryEncoding.Base64), Compression.Deflate))),",
+                "    Typed = Table.TransformColumnTypes(Snapshot, {{\"DateKey\",Int64.Type},{\"FullDate\",type datetime},{\"DayOfMonth\",Int64.Type},{\"DayOfWeekISO\",Int64.Type},{\"DayName\",type text},{\"ISOWeek\",Int64.Type},{\"ISOYear\",Int64.Type},{\"ISOYearWeek\",Int64.Type},{\"MonthNumber\",Int64.Type},{\"MonthName\",type text},{\"YearMonth\",Int64.Type},{\"QuarterNumber\",Int64.Type},{\"YearQuarter\",Int64.Type},{\"FourMonthPeriod\",Int64.Type},{\"HalfYear\",Int64.Type},{\"CalendarYear\",Int64.Type},{\"Season\",type text},{\"SeasonYear\",Int64.Type},{\"IsWeekend\",type logical},{\"IsMonthEnd\",type logical},{\"LoadBatchId\",Int64.Type}}, \"en-US\"),",
+                "    Data = if UseSql then Sql.Database(ServerName, DatabaseName){[Schema=\"bi\", Item=\"DimDate\"]}[Data] else Typed",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendario",
+            "levels": [
+              {
+                "name": "CalendarYear",
+                "ordinal": 0,
+                "column": "CalendarYear"
+              },
+              {
+                "name": "HalfYear",
+                "ordinal": 1,
+                "column": "HalfYear"
+              },
+              {
+                "name": "QuarterNumber",
+                "ordinal": 2,
+                "column": "QuarterNumber"
+              },
+              {
+                "name": "MonthNumber",
+                "ordinal": 3,
+                "column": "MonthNumber"
+              },
+              {
+                "name": "FullDate",
+                "ordinal": 4,
+                "column": "FullDate"
+              }
+            ]
+          },
+          {
+            "name": "Trimestre / Mes",
+            "levels": [
+              {
+                "name": "YearQuarter",
+                "ordinal": 0,
+                "column": "YearQuarter"
+              },
+              {
+                "name": "YearMonth",
+                "ordinal": 1,
+                "column": "YearMonth"
+              }
+            ]
+          },
+          {
+            "name": "Semana ISO",
+            "levels": [
+              {
+                "name": "ISOYear",
+                "ordinal": 0,
+                "column": "ISOYear"
+              },
+              {
+                "name": "ISOWeek",
+                "ordinal": 1,
+                "column": "ISOWeek"
+              },
+              {
+                "name": "FullDate",
+                "ordinal": 2,
+                "column": "FullDate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "DimCurrency",
+        "columns": [
+          {
+            "name": "CurrencyKey",
+            "dataType": "int64",
+            "sourceColumn": "CurrencyKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "PK da moeda."
+          },
+          {
+            "name": "CurrencyCode",
+            "dataType": "string",
+            "sourceColumn": "CurrencyCode",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Código ISO: EUR/GBP; unique."
+          },
+          {
+            "name": "CurrencyName",
+            "dataType": "string",
+            "sourceColumn": "CurrencyName",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Nome a partir de ref.CurrencyAlias; EURO -> EUR."
+          },
+          {
+            "name": "MinorUnits",
+            "dataType": "int64",
+            "sourceColumn": "MinorUnits",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Precisão de apresentação; EUR e GBP=2. O armazenamento continua a seis casas decimais."
+          },
+          {
+            "name": "LoadBatchId",
+            "dataType": "int64",
+            "sourceColumn": "LoadBatchId",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Carga de inserção/atualização."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimCurrency",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Snapshot = #table({\"CurrencyKey\",\"CurrencyCode\",\"CurrencyName\",\"MinorUnits\",\"LoadBatchId\"}, Json.Document(Binary.Decompress(Binary.FromText(\"i4421FFyDQ1SApKlRflKOkY6hrE60UY6Su5OAUBBn8ykokSF1OKS1KKczLxEiHwsAA==\", BinaryEncoding.Base64), Compression.Deflate))),",
+                "    Typed = Table.TransformColumnTypes(Snapshot, {{\"CurrencyKey\",Int64.Type},{\"CurrencyCode\",type text},{\"CurrencyName\",type text},{\"MinorUnits\",Int64.Type},{\"LoadBatchId\",Int64.Type}}, \"en-US\"),",
+                "    Data = if UseSql then Sql.Database(ServerName, DatabaseName){[Schema=\"bi\", Item=\"DimCurrency\"]}[Data] else Typed",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimBranch",
+        "columns": [
+          {
+            "name": "BranchKey",
+            "dataType": "int64",
+            "sourceColumn": "BranchKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "PK da versão da unidade vendedora."
+          },
+          {
+            "name": "BranchCode",
+            "dataType": "string",
+            "sourceColumn": "BranchCode",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "ref.SourceBranchMap; valor inicial SEDE_PORTO para o sistema atual."
+          },
+          {
+            "name": "BranchName",
+            "dataType": "string",
+            "sourceColumn": "BranchName",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Configuração: More Rhythm - Sede Porto."
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Configuração explícita: Porto na origem atual."
+          },
+          {
+            "name": "CountryCode",
+            "dataType": "string",
+            "sourceColumn": "CountryCode",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Configuração: PT; futura sucursal no Reino Unido terá GB."
+          },
+          {
+            "name": "CountryName",
+            "dataType": "string",
+            "sourceColumn": "CountryName",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "ref.Country: Portugal ou Reino Unido, conforme a unidade."
+          },
+          {
+            "name": "ValidFrom",
+            "dataType": "dateTime",
+            "sourceColumn": "ValidFrom",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Início inclusivo da versão; na carga inicial, 1900-01-01 como limite convencional, sem afirmar existência histórica.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "ValidTo",
+            "dataType": "dateTime",
+            "sourceColumn": "ValidTo",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Fim exclusivo; 9999-12-31 para a versão corrente.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "IsCurrent",
+            "dataType": "boolean",
+            "sourceColumn": "IsCurrent",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "1 só na versão corrente; índice único filtrado pela chave durável."
+          },
+          {
+            "name": "HistoryBasis",
+            "dataType": "string",
+            "sourceColumn": "HistoryBasis",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "INITIAL_SNAPSHOT ou OBSERVED; identifica a origem do contexto histórico."
+          },
+          {
+            "name": "SourceUpdatedAt",
+            "dataType": "dateTime",
+            "sourceColumn": "SourceUpdatedAt",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Data/hora de atualização da origem consolidada; deteta alterações, não prova validade de negócio.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "LoadBatchId",
+            "dataType": "int64",
+            "sourceColumn": "LoadBatchId",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Identificador da carga que criou/alterou a versão; rastreável a etl.Batch."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DimBranch",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Snapshot = #table({\"BranchKey\",\"BranchCode\",\"BranchName\",\"City\",\"CountryCode\",\"CountryName\",\"ValidFrom\",\"ValidTo\",\"IsCurrent\",\"HistoryBasis\",\"SourceUpdatedAt\",\"LoadBatchId\"}, Json.Document(Binary.Decompress(Binary.FromText(\"i4421FEKdnVxjQ/wDwrxV9JR8s0vSlUIyqgsychV0FUITk1JVQjILyrJB0rB6RAopzQ9MQfINLQ0MNA1MASiEAMDKzACiloCga6hka4xsmhJUWmqjpKnn2eIp6NPfLCfY0Cwhz/IOCMDIzMMMwxjYwE=\", BinaryEncoding.Base64), Compression.Deflate))),",
+                "    Typed = Table.TransformColumnTypes(Snapshot, {{\"BranchKey\",Int64.Type},{\"BranchCode\",type text},{\"BranchName\",type text},{\"City\",type text},{\"CountryCode\",type text},{\"CountryName\",type text},{\"ValidFrom\",type datetime},{\"ValidTo\",type datetime},{\"IsCurrent\",type logical},{\"HistoryBasis\",type text},{\"SourceUpdatedAt\",type datetime},{\"LoadBatchId\",Int64.Type}}, \"en-US\"),",
+                "    Data = if UseSql then Sql.Database(ServerName, DatabaseName){[Schema=\"bi\", Item=\"DimBranch\"]}[Data] else Typed",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactSales",
+        "columns": [
+          {
+            "name": "SourceSystem",
+            "dataType": "int64",
+            "sourceColumn": "SourceSystem",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Primeira coluna da chave primária composta."
+          },
+          {
+            "name": "InvoiceLineId",
+            "dataType": "string",
+            "sourceColumn": "InvoiceLineId",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Identificador original da linha. Segunda coluna da chave primária."
+          },
+          {
+            "name": "InvoiceId",
+            "dataType": "string",
+            "sourceColumn": "InvoiceId",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "invoices.invoice_stamp_id com TRIM; dimensão degenerada, sem duplicar cabeçalhos."
+          },
+          {
+            "name": "InvoiceDateKey",
+            "dataType": "int64",
+            "sourceColumn": "InvoiceDateKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "FK DimDate por invoices.invoice_date."
+          },
+          {
+            "name": "PaymentDateKey",
+            "dataType": "int64",
+            "sourceColumn": "PaymentDateKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "FK DimDate, segundo papel, por invoices.payment_date; 1900-01-01 só vira -2 se confirmado como sentinela."
+          },
+          {
+            "name": "CustomerKey",
+            "dataType": "int64",
+            "sourceColumn": "CustomerKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "invoices.customer -> match.PartyMap (C) -> CustomerId -> versão DimCustomer válida na data da fatura."
+          },
+          {
+            "name": "ProductKey",
+            "dataType": "int64",
+            "sourceColumn": "ProductKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "invoices_lines.product -> versão DimProduct válida na data da fatura."
+          },
+          {
+            "name": "SupplierKey",
+            "dataType": "int64",
+            "sourceColumn": "SupplierKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "clean.ProductSupplierHistory -> SupplierId -> versão DimSupplier válida; fornecedor principal conhecido, não fornecedor do lote vendido."
+          },
+          {
+            "name": "EmployeeKey",
+            "dataType": "int64",
+            "sourceColumn": "EmployeeKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "invoices.employee -> versão DimEmployee válida; não customers.seller."
+          },
+          {
+            "name": "CurrencyKey",
+            "dataType": "int64",
+            "sourceColumn": "CurrencyKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "invoices.currency -> ref.CurrencyAlias -> DimCurrency.CurrencyCode."
+          },
+          {
+            "name": "BranchKey",
+            "dataType": "int64",
+            "sourceColumn": "BranchKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "ref.SourceBranchMap; unidade que vende, independente do país do cliente."
+          },
+          {
+            "name": "FxRateDateKey",
+            "dataType": "int64",
+            "sourceColumn": "FxRateDateKey",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "FK DimDate; data efetiva da taxa selecionada."
+          },
+          {
+            "name": "FxRateId",
+            "dataType": "int64",
+            "sourceColumn": "FxRateId",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "ref.ExchangeRate.RateId para auditoria; referência lógica entre bases, sem FK SQL entre bases."
+          },
+          {
+            "name": "EURPerUnit",
+            "dataType": "double",
+            "sourceColumn": "EURPerUnit",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Número de euros por unidade da moeda original; EUR=1.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "double",
+            "sourceColumn": "Quantity",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "invoices_lines.quantity > 0; não transformar sinais negativos em positivos.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "UnitPriceOriginal",
+            "dataType": "double",
+            "sourceColumn": "UnitPriceOriginal",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "invoices_lines.unit_price >= 0; não aditiva.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "UnitPriceEUR",
+            "dataType": "double",
+            "sourceColumn": "UnitPriceEUR",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "ROUND(UnitPriceOriginal * EURPerUnit,6); não aditiva.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "NetAmountOriginal",
+            "dataType": "double",
+            "sourceColumn": "NetAmountOriginal",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "invoices_lines.line_total; valor sem IVA e sem frete, após validação.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "VatAmountOriginal",
+            "dataType": "double",
+            "sourceColumn": "VatAmountOriginal",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "invoices_lines.line_vat; IVA observado, sem recomputação pela taxa atual.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "ShippingAmountOriginal",
+            "dataType": "double",
+            "sourceColumn": "ShippingAmountOriginal",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "invoices.shipping_cost imputado proporcionalmente ao valor das linhas; resíduo determinístico.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "NetAmountEUR",
+            "dataType": "double",
+            "sourceColumn": "NetAmountEUR",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Conversão do valor líquido com reconciliação por fatura/componente.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "VatAmountEUR",
+            "dataType": "double",
+            "sourceColumn": "VatAmountEUR",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Conversão do IVA com reconciliação por fatura/componente.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "ShippingAmountEUR",
+            "dataType": "double",
+            "sourceColumn": "ShippingAmountEUR",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Conversão do frete imputado com reconciliação por fatura/componente.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "SourceUpdatedAt",
+            "dataType": "dateTime",
+            "sourceColumn": "SourceUpdatedAt",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Maior data de atualização de cabeçalho/linha; detalhe horário preservado em raw.",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "LoadBatchId",
+            "dataType": "int64",
+            "sourceColumn": "LoadBatchId",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Carga que publicou a versão atual do facto."
+          },
+          {
+            "name": "GrossAmountOriginal",
+            "dataType": "double",
+            "sourceColumn": "GrossAmountOriginal",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Líquido + IVA, sem frete. Calculado no ETL.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "AmountBeforeVatOriginal",
+            "dataType": "double",
+            "sourceColumn": "AmountBeforeVatOriginal",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Líquido + frete, sem IVA. Calculado no ETL.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "TotalAmountOriginal",
+            "dataType": "double",
+            "sourceColumn": "TotalAmountOriginal",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Líquido + IVA + frete. Calculado no ETL.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "GrossAmountEUR",
+            "dataType": "double",
+            "sourceColumn": "GrossAmountEUR",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Líquido + IVA, sem frete. Calculado no ETL.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "AmountBeforeVatEUR",
+            "dataType": "double",
+            "sourceColumn": "AmountBeforeVatEUR",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Líquido + frete, sem IVA. Calculado no ETL.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "TotalAmountEUR",
+            "dataType": "double",
+            "sourceColumn": "TotalAmountEUR",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Líquido + IVA + frete. Calculado no ETL.",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactSales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Snapshot = #table({\"SourceSystem\",\"InvoiceLineId\",\"InvoiceId\",\"InvoiceDateKey\",\"PaymentDateKey\",\"CustomerKey\",\"ProductKey\",\"SupplierKey\",\"EmployeeKey\",\"CurrencyKey\",\"BranchKey\",\"FxRateDateKey\",\"FxRateId\",\"EURPerUnit\",\"Quantity\",\"UnitPriceOriginal\",\"UnitPriceEUR\",\"NetAmountOriginal\",\"VatAmountOriginal\",\"ShippingAmountOriginal\",\"NetAmountEUR\",\"VatAmountEUR\",\"ShippingAmountEUR\",\"SourceUpdatedAt\",\"LoadBatchId\",\"GrossAmountOriginal\",\"AmountBeforeVatOriginal\",\"TotalAmountOriginal\",\"GrossAmountEUR\",\"AmountBeforeVatEUR\",\"TotalAmountEUR\"}, Json.Document(Binary.Decompress(Binary.FromText(\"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\", BinaryEncoding.Base64), Compression.Deflate))),",
+                "    Typed = Table.TransformColumnTypes(Snapshot, {{\"SourceSystem\",Int64.Type},{\"InvoiceLineId\",type text},{\"InvoiceId\",type text},{\"InvoiceDateKey\",Int64.Type},{\"PaymentDateKey\",Int64.Type},{\"CustomerKey\",Int64.Type},{\"ProductKey\",Int64.Type},{\"SupplierKey\",Int64.Type},{\"EmployeeKey\",Int64.Type},{\"CurrencyKey\",Int64.Type},{\"BranchKey\",Int64.Type},{\"FxRateDateKey\",Int64.Type},{\"FxRateId\",Int64.Type},{\"EURPerUnit\",type number},{\"Quantity\",type number},{\"UnitPriceOriginal\",type number},{\"UnitPriceEUR\",type number},{\"NetAmountOriginal\",type number},{\"VatAmountOriginal\",type number},{\"ShippingAmountOriginal\",type number},{\"NetAmountEUR\",type number},{\"VatAmountEUR\",type number},{\"ShippingAmountEUR\",type number},{\"SourceUpdatedAt\",type datetime},{\"LoadBatchId\",Int64.Type},{\"GrossAmountOriginal\",type number},{\"AmountBeforeVatOriginal\",type number},{\"TotalAmountOriginal\",type number},{\"GrossAmountEUR\",type number},{\"AmountBeforeVatEUR\",type number},{\"TotalAmountEUR\",type number}}, \"en-US\"),",
+                "    Data = if UseSql then Sql.Database(ServerName, DatabaseName){[Schema=\"bi\", Item=\"FactSales\"]}[Data] else Typed",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Vendas sem IVA EUR",
+            "expression": "SUM(FactSales[NetAmountEUR])",
+            "formatString": "#,0.00",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "IVA EUR",
+            "expression": "SUM(FactSales[VatAmountEUR])",
+            "formatString": "#,0.00",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "Vendas produtos com IVA EUR",
+            "expression": "SUM(FactSales[GrossAmountEUR])",
+            "formatString": "#,0.00",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "Frete EUR",
+            "expression": "SUM(FactSales[ShippingAmountEUR])",
+            "formatString": "#,0.00",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "Total faturado EUR",
+            "expression": "SUM(FactSales[TotalAmountEUR])",
+            "formatString": "#,0.00",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "Quantidade",
+            "expression": "SUM(FactSales[Quantity])",
+            "formatString": "#,0.####",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "Faturas",
+            "expression": "COUNTROWS(SUMMARIZE(FactSales, FactSales[SourceSystem], FactSales[InvoiceId]))",
+            "formatString": "#,0.####",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "Ticket medio EUR",
+            "expression": "DIVIDE([Total faturado EUR], [Faturas])",
+            "formatString": "#,0.00",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "Preco medio ponderado EUR",
+            "expression": "DIVIDE([Vendas sem IVA EUR], [Quantidade])",
+            "formatString": "#,0.00",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "Peso frete",
+            "expression": "DIVIDE([Frete EUR], [Vendas sem IVA EUR])",
+            "formatString": "0.0%",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "IVA efetivo",
+            "expression": "DIVIDE([IVA EUR], [Vendas sem IVA EUR])",
+            "formatString": "0.0%",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "Quota categoria",
+            "expression": "DIVIDE([Vendas sem IVA EUR], CALCULATE([Vendas sem IVA EUR], ALL(DimProduct[CategoryName])))",
+            "formatString": "0.0%",
+            "displayFolder": "Indicadores"
+          },
+          {
+            "name": "A01 Vendas produtos com IVA EUR",
+            "expression": "CALCULATE([Vendas produtos com IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }), KEEPFILTERS(DimDate[HalfYear] IN { 1 }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A01"
+          },
+          {
+            "name": "A02 Frete EUR",
+            "expression": "CALCULATE([Frete EUR], KEEPFILTERS(DimDate[YearMonth] IN { 202502 }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A02"
+          },
+          {
+            "name": "A03 Quantidade",
+            "expression": "CALCULATE([Quantidade], KEEPFILTERS(DimDate[YearQuarter] IN { 20251 }))",
+            "formatString": "#,0.####",
+            "displayFolder": "Analises/A03"
+          },
+          {
+            "name": "A04 Vendas sem IVA EUR",
+            "expression": "CALCULATE([Vendas sem IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A04"
+          },
+          {
+            "name": "A04 IVA EUR",
+            "expression": "CALCULATE([IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A04"
+          },
+          {
+            "name": "A05 Vendas produtos com IVA EUR",
+            "expression": "CALCULATE([Vendas produtos com IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }), KEEPFILTERS(DimDate[IsMonthEnd] IN { TRUE() }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A05"
+          },
+          {
+            "name": "A06 Vendas produtos com IVA EUR",
+            "expression": "CALCULATE([Vendas produtos com IVA EUR], KEEPFILTERS(DimDate[ISOYearWeek] IN { 202514 }), KEEPFILTERS(DimCustomer[ZoneName] IN { \"Norte\" }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A06"
+          },
+          {
+            "name": "A07 Quantidade",
+            "expression": "CALCULATE([Quantidade], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }), KEEPFILTERS(DimDate[FourMonthPeriod] IN { 1 }))",
+            "formatString": "#,0.####",
+            "displayFolder": "Analises/A07"
+          },
+          {
+            "name": "A08 IVA EUR",
+            "expression": "CALCULATE([IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }), KEEPFILTERS(DimDate[Season] IN { \"Primavera\" }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A08"
+          },
+          {
+            "name": "A09 Vendas sem IVA EUR",
+            "expression": "CALCULATE([Vendas sem IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }), KEEPFILTERS(DimProduct[CategoryName] IN { \"Ar\", \"Cordas\", \"Membranas\" }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A09"
+          },
+          {
+            "name": "A10 Vendas produtos com IVA EUR",
+            "expression": "CALCULATE([Vendas produtos com IVA EUR], KEEPFILTERS(DimDate[YearQuarter] IN { 20252 }), KEEPFILTERS(DimDate[IsWeekend] IN { FALSE() }), KEEPFILTERS(DimProduct[FamilyName] IN { \"Acessórios\", \"Artigos de Pilhas\" }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A10"
+          },
+          {
+            "name": "A10 Quantidade",
+            "expression": "CALCULATE([Quantidade], KEEPFILTERS(DimDate[YearQuarter] IN { 20252 }), KEEPFILTERS(DimDate[IsWeekend] IN { FALSE() }), KEEPFILTERS(DimProduct[FamilyName] IN { \"Acessórios\", \"Artigos de Pilhas\" }))",
+            "formatString": "#,0.####",
+            "displayFolder": "Analises/A10"
+          },
+          {
+            "name": "A11 Vendas produtos com IVA EUR",
+            "expression": "CALCULATE([Vendas produtos com IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A11"
+          },
+          {
+            "name": "A11 Frete EUR",
+            "expression": "CALCULATE([Frete EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A11"
+          },
+          {
+            "name": "A12 Vendas sem IVA EUR",
+            "expression": "CALCULATE([Vendas sem IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A12"
+          },
+          {
+            "name": "A12 Quantidade",
+            "expression": "CALCULATE([Quantidade], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.####",
+            "displayFolder": "Analises/A12"
+          },
+          {
+            "name": "A13 Ticket medio EUR",
+            "expression": "CALCULATE([Ticket medio EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A13"
+          },
+          {
+            "name": "A13 Faturas",
+            "expression": "CALCULATE([Faturas], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.####",
+            "displayFolder": "Analises/A13"
+          },
+          {
+            "name": "A14 Peso frete",
+            "expression": "CALCULATE([Peso frete], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "0.0%",
+            "displayFolder": "Analises/A14"
+          },
+          {
+            "name": "A14 Frete EUR",
+            "expression": "CALCULATE([Frete EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A14"
+          },
+          {
+            "name": "A15 Preco medio ponderado EUR",
+            "expression": "CALCULATE([Preco medio ponderado EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A15"
+          },
+          {
+            "name": "A15 Quantidade",
+            "expression": "CALCULATE([Quantidade], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.####",
+            "displayFolder": "Analises/A15"
+          },
+          {
+            "name": "A16 Vendas sem IVA EUR",
+            "expression": "CALCULATE([Vendas sem IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A16"
+          },
+          {
+            "name": "A16 Faturas",
+            "expression": "CALCULATE([Faturas], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.####",
+            "displayFolder": "Analises/A16"
+          },
+          {
+            "name": "A17 Quantidade",
+            "expression": "CALCULATE([Quantidade], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.####",
+            "displayFolder": "Analises/A17"
+          },
+          {
+            "name": "A18 IVA efetivo",
+            "expression": "CALCULATE([IVA efetivo], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "0.0%",
+            "displayFolder": "Analises/A18"
+          },
+          {
+            "name": "A18 IVA EUR",
+            "expression": "CALCULATE([IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A18"
+          },
+          {
+            "name": "A19 Quota categoria",
+            "expression": "CALCULATE([Quota categoria], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "0.0%",
+            "displayFolder": "Analises/A19"
+          },
+          {
+            "name": "A19 Vendas sem IVA EUR",
+            "expression": "CALCULATE([Vendas sem IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A19"
+          },
+          {
+            "name": "A20 Faturas",
+            "expression": "CALCULATE([Faturas], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.####",
+            "displayFolder": "Analises/A20"
+          },
+          {
+            "name": "A20 Total faturado EUR",
+            "expression": "CALCULATE([Total faturado EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A20"
+          },
+          {
+            "name": "A20 Ticket medio EUR",
+            "expression": "CALCULATE([Ticket medio EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))",
+            "formatString": "#,0.00",
+            "displayFolder": "Analises/A20"
+          }
+        ]
+      },
+      {
+        "name": "FactInvoiceTotals",
+        "columns": [
+          {
+            "name": "SourceSystem",
+            "dataType": "int64",
+            "sourceColumn": "SourceSystem",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Primeira coluna da chave primária composta."
+          },
+          {
+            "name": "InvoiceId",
+            "dataType": "string",
+            "sourceColumn": "InvoiceId",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "invoices.invoice_stamp_id com TRIM; dimensão degenerada, sem duplicar cabeçalhos."
+          },
+          {
+            "name": "NetAmountOriginal",
+            "dataType": "double",
+            "sourceColumn": "NetAmountOriginal",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "invoices_lines.line_total; valor sem IVA e sem frete, após validação.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "VatAmountOriginal",
+            "dataType": "double",
+            "sourceColumn": "VatAmountOriginal",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "invoices_lines.line_vat; IVA observado, sem recomputação pela taxa atual.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "ShippingAmountOriginal",
+            "dataType": "double",
+            "sourceColumn": "ShippingAmountOriginal",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "invoices.shipping_cost imputado proporcionalmente ao valor das linhas; resíduo determinístico.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "NetAmountEUR",
+            "dataType": "double",
+            "sourceColumn": "NetAmountEUR",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Conversão do valor líquido com reconciliação por fatura/componente.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "VatAmountEUR",
+            "dataType": "double",
+            "sourceColumn": "VatAmountEUR",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Conversão do IVA com reconciliação por fatura/componente.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "ShippingAmountEUR",
+            "dataType": "double",
+            "sourceColumn": "ShippingAmountEUR",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Conversão do frete imputado com reconciliação por fatura/componente.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "GrossAmountOriginal",
+            "dataType": "double",
+            "sourceColumn": "GrossAmountOriginal",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Líquido + IVA, sem frete. Calculado no ETL.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "AmountBeforeVatOriginal",
+            "dataType": "double",
+            "sourceColumn": "AmountBeforeVatOriginal",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Líquido + frete, sem IVA. Calculado no ETL.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "TotalAmountOriginal",
+            "dataType": "double",
+            "sourceColumn": "TotalAmountOriginal",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Líquido + IVA + frete. Calculado no ETL.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "GrossAmountEUR",
+            "dataType": "double",
+            "sourceColumn": "GrossAmountEUR",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Líquido + IVA, sem frete. Calculado no ETL.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "AmountBeforeVatEUR",
+            "dataType": "double",
+            "sourceColumn": "AmountBeforeVatEUR",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Líquido + frete, sem IVA. Calculado no ETL.",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "TotalAmountEUR",
+            "dataType": "double",
+            "sourceColumn": "TotalAmountEUR",
+            "summarizeBy": "none",
+            "isHidden": false,
+            "description": "Líquido + IVA + frete. Calculado no ETL.",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "FactInvoiceTotals",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Snapshot = #table({\"SourceSystem\",\"InvoiceId\",\"NetAmountOriginal\",\"VatAmountOriginal\",\"ShippingAmountOriginal\",\"NetAmountEUR\",\"VatAmountEUR\",\"ShippingAmountEUR\",\"GrossAmountOriginal\",\"AmountBeforeVatOriginal\",\"TotalAmountOriginal\",\"GrossAmountEUR\",\"AmountBeforeVatEUR\",\"TotalAmountEUR\"}, Json.Document(Binary.Decompress(Binary.FromText(\"fVY7jlsxDLyLa0EgKX7LAGlzgsVWOUHu32T4vAE2Nu1iF5qRpZHIIfU+Pnjdfvz8RU582IrclylrppPflpDlpqVx9tFlvNVmzg43Eqa645Qd9Yr/XI+ydRaFOFem3NbJKEhkyeZY5bvCZlIjuOEBuBPpuVnfzIziZpEHF2fc+QRkTLfxwkqxiSluICpfMLaeV/R3QZG0OseXV6R4VgtmHezvbvvUCtmn107kMYQeUKrpJvzQDn4zM4qXn7KjWrfFZgadY7G9Y7wToZrJYmmIiJ0vAsk3eTMziAcmQ8NUssX1ktkqCyttILJ6zDhJI+wvMZKjVBF74XCwVCph5+u3cGP76JFgOj1OvwOcRCZuEEochSlcPXAnkU6cJG+phSRYB2QkjbQho0q+iKM7/c3Mg7gnlSwiSmQsII6YLUIKFP+p7AnrdozBXuPwemaeJFhypaD48lyGERQgXd5mXwfGHClDjgD4iDZ0hFj9BT1IFtpBMn5GuFXYFX4UQWBN7kBEJq4QZCBc4g5Rhkav6GdR76qDNOMP9+xmg0MGQqeXp//H2PQy8z+QOnLfZU53m9OWJUV5mumtKxvX8G0ICpL1ADN7FJ3Goo3KfSTG7RUNAMZIwi30XlGwT5eUb3SpkQvs3DWlvW3XHRIU8YofZT0losj63cguLofAisv3/0F0HoxgqavW4YBnZhDwRQkna3AbPbxr2LciEL3BA1aXHuJYDfASZE7cKCPh0fe2Nntext7aNSLPGC0IQzwjDZy268R9l1EkvhQ2Mbx3Vtl9EN7rtOP6nnhfcbxnholOg0TCGiEPlDM7yqEXmoRYW5u0DSDogIzm55tHSlIboLNRw8O0RV7QgyQiLcKOpgFJPHXtAO4A+Y4nfBBTDCW0QXtSJ26UicArSeUIZIReXQGbS9chHDtQZdIg0PsbwQkdn4Ec5SrwxnpZv1/4ZuiuIFiKsrP74zeRInAF9WTSnTj09ZHwauYu/vsPJbEo3IIGU6hd6Csah3C0jBHCb/1xcnrtSDrISwkBvYjoyMqbmc/Pvw==\", BinaryEncoding.Base64), Compression.Deflate))),",
+                "    Typed = Table.TransformColumnTypes(Snapshot, {{\"SourceSystem\",Int64.Type},{\"InvoiceId\",type text},{\"NetAmountOriginal\",type number},{\"VatAmountOriginal\",type number},{\"ShippingAmountOriginal\",type number},{\"NetAmountEUR\",type number},{\"VatAmountEUR\",type number},{\"ShippingAmountEUR\",type number},{\"GrossAmountOriginal\",type number},{\"AmountBeforeVatOriginal\",type number},{\"TotalAmountOriginal\",type number},{\"GrossAmountEUR\",type number},{\"AmountBeforeVatEUR\",type number},{\"TotalAmountEUR\",type number}}, \"en-US\"),",
+                "    Data = if UseSql then Sql.Database(ServerName, DatabaseName){[Schema=\"bi\", Item=\"FactInvoiceTotals\"]}[Data] else Typed",
+                "in",
+                "    Data"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "2518e2cb-823e-5dca-b9ef-72c0affb43ab",
+        "fromTable": "FactSales",
+        "fromColumn": "InvoiceDateKey",
+        "toTable": "DimDate",
+        "toColumn": "DateKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "6ba4f83f-ea72-576d-a347-55bc84cc6a50",
+        "fromTable": "FactSales",
+        "fromColumn": "PaymentDateKey",
+        "toTable": "DimDate",
+        "toColumn": "DateKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": false
+      },
+      {
+        "name": "ad7bbeab-9909-5b48-8d1e-a44d3338b7ad",
+        "fromTable": "FactSales",
+        "fromColumn": "FxRateDateKey",
+        "toTable": "DimDate",
+        "toColumn": "DateKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": false
+      },
+      {
+        "name": "28f79ef1-a75c-5303-bdce-b2f662636367",
+        "fromTable": "FactSales",
+        "fromColumn": "CustomerKey",
+        "toTable": "DimCustomer",
+        "toColumn": "CustomerKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "e9a1d6a8-a4da-55bb-9803-5e633a901c30",
+        "fromTable": "FactSales",
+        "fromColumn": "ProductKey",
+        "toTable": "DimProduct",
+        "toColumn": "ProductKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "cf9fc996-042e-54cd-aaaa-57be28294587",
+        "fromTable": "FactSales",
+        "fromColumn": "SupplierKey",
+        "toTable": "DimSupplier",
+        "toColumn": "SupplierKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "6374b419-d0ae-5607-9be2-3b6a359ca085",
+        "fromTable": "FactSales",
+        "fromColumn": "EmployeeKey",
+        "toTable": "DimEmployee",
+        "toColumn": "EmployeeKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "5d41cf7e-c66e-5018-a21f-e1c4136a8426",
+        "fromTable": "FactSales",
+        "fromColumn": "CurrencyKey",
+        "toTable": "DimCurrency",
+        "toColumn": "CurrencyKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "c14962f2-df59-5961-a6b1-050d6c25c18f",
+        "fromTable": "FactSales",
+        "fromColumn": "BranchKey",
+        "toTable": "DimBranch",
+        "toColumn": "BranchKey",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ],
+    "expressions": [
+      {
+        "name": "ServerName",
+        "kind": "m",
+        "expression": "\".\\ARMDD\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "DatabaseName",
+        "kind": "m",
+        "expression": "\"ARMDD_2627_DataMart_Qualidade\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "UseSql",
+        "kind": "m",
+        "expression": "false meta [IsParameterQuery=true, Type=\"Logical\", IsParameterQueryRequired=true]"
+      }
+    ]
+  }
+}

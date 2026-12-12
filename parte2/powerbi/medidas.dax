@@ -1,0 +1,87 @@
+Vendas sem IVA EUR = SUM(FactSales[NetAmountEUR])
+
+IVA EUR = SUM(FactSales[VatAmountEUR])
+
+Vendas produtos com IVA EUR = SUM(FactSales[GrossAmountEUR])
+
+Frete EUR = SUM(FactSales[ShippingAmountEUR])
+
+Total faturado EUR = SUM(FactSales[TotalAmountEUR])
+
+Quantidade = SUM(FactSales[Quantity])
+
+Faturas = COUNTROWS(SUMMARIZE(FactSales, FactSales[SourceSystem], FactSales[InvoiceId]))
+
+Ticket medio EUR = DIVIDE([Total faturado EUR], [Faturas])
+
+Preco medio ponderado EUR = DIVIDE([Vendas sem IVA EUR], [Quantidade])
+
+Peso frete = DIVIDE([Frete EUR], [Vendas sem IVA EUR])
+
+IVA efetivo = DIVIDE([IVA EUR], [Vendas sem IVA EUR])
+
+Quota categoria = DIVIDE([Vendas sem IVA EUR], CALCULATE([Vendas sem IVA EUR], ALL(DimProduct[CategoryName])))
+
+A01 Vendas produtos com IVA EUR = CALCULATE([Vendas produtos com IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }), KEEPFILTERS(DimDate[HalfYear] IN { 1 }))
+
+A02 Frete EUR = CALCULATE([Frete EUR], KEEPFILTERS(DimDate[YearMonth] IN { 202502 }))
+
+A03 Quantidade = CALCULATE([Quantidade], KEEPFILTERS(DimDate[YearQuarter] IN { 20251 }))
+
+A04 Vendas sem IVA EUR = CALCULATE([Vendas sem IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A04 IVA EUR = CALCULATE([IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A05 Vendas produtos com IVA EUR = CALCULATE([Vendas produtos com IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }), KEEPFILTERS(DimDate[IsMonthEnd] IN { TRUE() }))
+
+A06 Vendas produtos com IVA EUR = CALCULATE([Vendas produtos com IVA EUR], KEEPFILTERS(DimDate[ISOYearWeek] IN { 202514 }), KEEPFILTERS(DimCustomer[ZoneName] IN { "Norte" }))
+
+A07 Quantidade = CALCULATE([Quantidade], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }), KEEPFILTERS(DimDate[FourMonthPeriod] IN { 1 }))
+
+A08 IVA EUR = CALCULATE([IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }), KEEPFILTERS(DimDate[Season] IN { "Primavera" }))
+
+A09 Vendas sem IVA EUR = CALCULATE([Vendas sem IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }), KEEPFILTERS(DimProduct[CategoryName] IN { "Ar", "Cordas", "Membranas" }))
+
+A10 Vendas produtos com IVA EUR = CALCULATE([Vendas produtos com IVA EUR], KEEPFILTERS(DimDate[YearQuarter] IN { 20252 }), KEEPFILTERS(DimDate[IsWeekend] IN { FALSE() }), KEEPFILTERS(DimProduct[FamilyName] IN { "Acessórios", "Artigos de Pilhas" }))
+
+A10 Quantidade = CALCULATE([Quantidade], KEEPFILTERS(DimDate[YearQuarter] IN { 20252 }), KEEPFILTERS(DimDate[IsWeekend] IN { FALSE() }), KEEPFILTERS(DimProduct[FamilyName] IN { "Acessórios", "Artigos de Pilhas" }))
+
+A11 Vendas produtos com IVA EUR = CALCULATE([Vendas produtos com IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A11 Frete EUR = CALCULATE([Frete EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A12 Vendas sem IVA EUR = CALCULATE([Vendas sem IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A12 Quantidade = CALCULATE([Quantidade], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A13 Ticket medio EUR = CALCULATE([Ticket medio EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A13 Faturas = CALCULATE([Faturas], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A14 Peso frete = CALCULATE([Peso frete], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A14 Frete EUR = CALCULATE([Frete EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A15 Preco medio ponderado EUR = CALCULATE([Preco medio ponderado EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A15 Quantidade = CALCULATE([Quantidade], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A16 Vendas sem IVA EUR = CALCULATE([Vendas sem IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A16 Faturas = CALCULATE([Faturas], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A17 Quantidade = CALCULATE([Quantidade], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A18 IVA efetivo = CALCULATE([IVA efetivo], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A18 IVA EUR = CALCULATE([IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A19 Quota categoria = CALCULATE([Quota categoria], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A19 Vendas sem IVA EUR = CALCULATE([Vendas sem IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A20 Faturas = CALCULATE([Faturas], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A20 Total faturado EUR = CALCULATE([Total faturado EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A20 Ticket medio EUR = CALCULATE([Ticket medio EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
