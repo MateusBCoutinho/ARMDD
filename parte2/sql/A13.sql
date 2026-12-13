@@ -1,4 +1,4 @@
-﻿-- Ticket medio por tipo de cliente
+﻿-- Valor médio por tipo de cliente
 SELECT c.[CustomerType] AS [Customer_CustomerType],
  c.[CustomerName] AS [Customer_CustomerName],
  SUM(f.TotalAmountEUR)/NULLIF(COUNT(DISTINCT f.InvoiceId),0) AS [Ticket medio EUR],

@@ -1,4 +1,4 @@
-﻿-- Frete por cidade e familia
+﻿-- Frete por cidade e família
 SELECT c.[City] AS [Customer_City],
  p.[FamilyName] AS [Product_FamilyName],
  SUM(f.ShippingAmountEUR) AS [Frete EUR]

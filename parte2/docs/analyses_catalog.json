@@ -38,7 +38,7 @@
   },
   {
     "id": 2,
-    "title": "Frete por cidade e familia",
+    "title": "Frete por cidade e família",
     "rows": [
       [
         "DimCustomer",
@@ -68,7 +68,7 @@
   },
   {
     "id": 3,
-    "title": "Quantidades por fornecedor e funcionario",
+    "title": "Quantidades por fornecedor e funcionário",
     "rows": [
       [
         "DimSupplier",
@@ -113,7 +113,8 @@
     ],
     "measures": [
       "Vendas sem IVA EUR",
-      "IVA EUR"
+      "IVA pago EUR",
+      "IVA faturado EUR"
     ],
     "filters": [
       [
@@ -124,7 +125,7 @@
         ]
       ]
     ],
-    "note": "O IVA corresponde às vendas faturadas em 2025. A origem não identifica o montante de imposto efetivamente entregue.",
+    "note": "Vendas e IVA faturado pela data da fatura. IVA pago pela data de pagamento registada, sem inferir a entrega do imposto ao Estado.",
     "optional": false
   },
   {
@@ -284,7 +285,7 @@
   },
   {
     "id": 9,
-    "title": "Liquido por cliente e periodo",
+    "title": "Líquido por cliente e período",
     "rows": [
       [
         "DimCustomer",
@@ -385,7 +386,7 @@
   },
   {
     "id": 11,
-    "title": "Evolucao mensal das vendas",
+    "title": "Evolução mensal das vendas",
     "rows": [
       [
         "DimDate",
@@ -449,7 +450,7 @@
   },
   {
     "id": 13,
-    "title": "Ticket medio por tipo de cliente",
+    "title": "Valor médio por tipo de cliente",
     "rows": [
       [
         "DimCustomer",
@@ -509,7 +510,7 @@
   },
   {
     "id": 15,
-    "title": "Preco medio ponderado por familia",
+    "title": "Preço médio ponderado por família",
     "rows": [
       [
         "DimProduct",
@@ -539,7 +540,7 @@
   },
   {
     "id": 16,
-    "title": "Desempenho mensal por funcionario",
+    "title": "Desempenho mensal por funcionário",
     "rows": [
       [
         "DimEmployee",
@@ -574,7 +575,7 @@
   },
   {
     "id": 17,
-    "title": "Fornecedores e familias vendidas",
+    "title": "Fornecedores e famílias vendidas",
     "rows": [
       [
         "DimSupplier",

@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "A17",
-  "displayName": "A17 Fornecedores e familias vendidas",
+  "displayName": "A17 Fornecedores e famílias vendidas",
   "displayOption": "FitToPage",
   "width": 1280,
   "height": 720

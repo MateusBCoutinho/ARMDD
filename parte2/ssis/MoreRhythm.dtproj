@@ -4,14 +4,14 @@
 <Database><Name>MoreRhythm.database</Name><FullPath>MoreRhythm.database</FullPath></Database>
 <DataSources/><DataSourceViews/><DeploymentModelSpecificContent><Manifest><SSIS:Project SSIS:ProtectionLevel="DontSaveSensitive" xmlns:SSIS="www.microsoft.com/SqlServer/SSIS">
   <SSIS:Properties>
-    <SSIS:Property SSIS:Name="ID">{f455a4cd-f094-419c-845c-fc4c4ca84ba5}</SSIS:Property>
+    <SSIS:Property SSIS:Name="ID">{e520a21b-eb58-4dc7-9e49-9cd61c2a9c56}</SSIS:Property>
     <SSIS:Property SSIS:Name="Name">MoreRhythm</SSIS:Property>
     <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
     <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
     <SSIS:Property SSIS:Name="VersionBuild">0</SSIS:Property>
     <SSIS:Property SSIS:Name="VersionComments">
     </SSIS:Property>
-    <SSIS:Property SSIS:Name="CreationDate">2026-11-26T00:35:38.3566833Z</SSIS:Property>
+    <SSIS:Property SSIS:Name="CreationDate">2026-12-12T20:32:47.090765Z</SSIS:Property>
     <SSIS:Property SSIS:Name="CreatorName">Pedro Sousa / Mateus Coutinho</SSIS:Property>
     <SSIS:Property SSIS:Name="CreatorComputerName">MÁQUINA€PEDRO</SSIS:Property>
     <SSIS:Property SSIS:Name="Description">Pedro Sousa (1201428) / Mateus Coutinho (1230567) - ARMDD 2026-2027</SSIS:Property>
@@ -19,24 +19,25 @@
     <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
   </SSIS:Properties>
   <SSIS:Packages>
-    <SSIS:Package SSIS:Name="MoreRhythm_ETL.dtsx" SSIS:EntryPoint="1" />
+    <SSIS:Package SSIS:Name="Main.dtsx" SSIS:EntryPoint="1" />
   </SSIS:Packages>
   <SSIS:ConnectionManagers />
   <SSIS:DeploymentInfo>
     <SSIS:ProjectConnectionParameters />
     <SSIS:PackageInfo>
-      <SSIS:PackageMetaData SSIS:Name="MoreRhythm_ETL.dtsx">
+      <SSIS:PackageMetaData SSIS:Name="Main.dtsx">
         <SSIS:Properties>
-          <SSIS:Property SSIS:Name="ID">{F2E45406-6D5C-4ABB-8B67-68C0B58BDAD8}</SSIS:Property>
-          <SSIS:Property SSIS:Name="Name">MoreRhythm_ETL</SSIS:Property>
+          <SSIS:Property SSIS:Name="ID">{F35C8FCE-A3C6-43EC-B7F4-FF33F252E21B}</SSIS:Property>
+          <SSIS:Property SSIS:Name="Name">Main</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionBuild">0</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionComments">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="VersionGUID">{451D2BF0-7050-4BED-980B-45FD86BBE0C6}</SSIS:Property>
+          <SSIS:Property SSIS:Name="VersionGUID">{AF5D6A9F-67AB-4454-AE91-E5559BB078CA}</SSIS:Property>
           <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
-          <SSIS:Property SSIS:Name="Description">Carga incremental More Rhythm: extracao consistente, qualidade, SCD, reconciliacao e publicacao.</SSIS:Property>
+          <SSIS:Property SSIS:Name="Description">
+          </SSIS:Property>
           <SSIS:Property SSIS:Name="ProtectionLevel">0</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Parameters>
@@ -244,7 +245,7 @@
               <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
               <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
               <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-              <SSIS:Property SSIS:Name="Value">ARMDD_2627_Staging_Qualidade</SSIS:Property>
+              <SSIS:Property SSIS:Name="Value">ARMDD_Final1212_Stage</SSIS:Property>
               <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
             </SSIS:Properties>
           </SSIS:Parameter>
@@ -304,6 +305,188 @@
               <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
               <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
               <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+            </SSIS:Properties>
+          </SSIS:Parameter>
+          <SSIS:Parameter SSIS:Name="CM.TaxasCSV.AlwaysCheckForRowDelimiters">
+            <SSIS:Properties>
+              <SSIS:Property SSIS:Name="ID">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="CreationName">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="Description">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Value">true</SSIS:Property>
+              <SSIS:Property SSIS:Name="DataType">3</SSIS:Property>
+            </SSIS:Properties>
+          </SSIS:Parameter>
+          <SSIS:Parameter SSIS:Name="CM.TaxasCSV.CodePage">
+            <SSIS:Properties>
+              <SSIS:Property SSIS:Name="ID">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="CreationName">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="Description">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Value">65001</SSIS:Property>
+              <SSIS:Property SSIS:Name="DataType">9</SSIS:Property>
+            </SSIS:Properties>
+          </SSIS:Parameter>
+          <SSIS:Parameter SSIS:Name="CM.TaxasCSV.ColumnNamesInFirstDataRow">
+            <SSIS:Properties>
+              <SSIS:Property SSIS:Name="ID">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="CreationName">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="Description">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Value">true</SSIS:Property>
+              <SSIS:Property SSIS:Name="DataType">3</SSIS:Property>
+            </SSIS:Properties>
+          </SSIS:Parameter>
+          <SSIS:Parameter SSIS:Name="CM.TaxasCSV.ConnectByProxy">
+            <SSIS:Properties>
+              <SSIS:Property SSIS:Name="ID">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="CreationName">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="Description">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Value">false</SSIS:Property>
+              <SSIS:Property SSIS:Name="DataType">3</SSIS:Property>
+            </SSIS:Properties>
+          </SSIS:Parameter>
+          <SSIS:Parameter SSIS:Name="CM.TaxasCSV.DataRowsToSkip">
+            <SSIS:Properties>
+              <SSIS:Property SSIS:Name="ID">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="CreationName">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="Description">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Value">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="DataType">9</SSIS:Property>
+            </SSIS:Properties>
+          </SSIS:Parameter>
+          <SSIS:Parameter SSIS:Name="CM.TaxasCSV.Format">
+            <SSIS:Properties>
+              <SSIS:Property SSIS:Name="ID">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="CreationName">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="Description">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Value">Delimited</SSIS:Property>
+              <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+            </SSIS:Properties>
+          </SSIS:Parameter>
+          <SSIS:Parameter SSIS:Name="CM.TaxasCSV.HeaderRowDelimiter">
+            <SSIS:Properties>
+              <SSIS:Property SSIS:Name="ID">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="CreationName">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="Description">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+              <SSIS:Property xml:space="preserve" SSIS:Name="Value">
+</SSIS:Property>
+              <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+            </SSIS:Properties>
+          </SSIS:Parameter>
+          <SSIS:Parameter SSIS:Name="CM.TaxasCSV.HeaderRowsToSkip">
+            <SSIS:Properties>
+              <SSIS:Property SSIS:Name="ID">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="CreationName">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="Description">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Value">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="DataType">9</SSIS:Property>
+            </SSIS:Properties>
+          </SSIS:Parameter>
+          <SSIS:Parameter SSIS:Name="CM.TaxasCSV.LocaleID">
+            <SSIS:Properties>
+              <SSIS:Property SSIS:Name="ID">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="CreationName">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="Description">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Value">2070</SSIS:Property>
+              <SSIS:Property SSIS:Name="DataType">9</SSIS:Property>
+            </SSIS:Properties>
+          </SSIS:Parameter>
+          <SSIS:Parameter SSIS:Name="CM.TaxasCSV.RowDelimiter">
+            <SSIS:Properties>
+              <SSIS:Property SSIS:Name="ID">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="CreationName">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="Description">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Value">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+            </SSIS:Properties>
+          </SSIS:Parameter>
+          <SSIS:Parameter SSIS:Name="CM.TaxasCSV.TextQualifier">
+            <SSIS:Properties>
+              <SSIS:Property SSIS:Name="ID">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="CreationName">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="Description">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Value">"</SSIS:Property>
+              <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
+            </SSIS:Properties>
+          </SSIS:Parameter>
+          <SSIS:Parameter SSIS:Name="CM.TaxasCSV.Unicode">
+            <SSIS:Properties>
+              <SSIS:Property SSIS:Name="ID">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="CreationName">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="Description">
+              </SSIS:Property>
+              <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
+              <SSIS:Property SSIS:Name="Value">false</SSIS:Property>
+              <SSIS:Property SSIS:Name="DataType">3</SSIS:Property>
             </SSIS:Properties>
           </SSIS:Parameter>
         </SSIS:Parameters>

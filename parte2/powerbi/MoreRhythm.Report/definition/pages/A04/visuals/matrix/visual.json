@@ -56,11 +56,25 @@
                       "Entity": "FactSales"
                     }
                   },
-                  "Property": "A04 IVA EUR"
+                  "Property": "A04 IVA pago EUR"
                 }
               },
-              "queryRef": "FactSales.A04 IVA EUR",
-              "nativeQueryRef": "A04 IVA EUR"
+              "queryRef": "FactSales.A04 IVA pago EUR",
+              "nativeQueryRef": "A04 IVA pago EUR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSales"
+                    }
+                  },
+                  "Property": "A04 IVA faturado EUR"
+                }
+              },
+              "queryRef": "FactSales.A04 IVA faturado EUR",
+              "nativeQueryRef": "A04 IVA faturado EUR"
             }
           ]
         },

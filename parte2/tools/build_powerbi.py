@@ -76,11 +76,16 @@ def main(demo=False):
   pid=f'A{a["id"]:02d}';pages.append(pid);p=report/'definition/pages'/pid
   save(p/'page.json',{'$schema':SCHEMA+'page/2.0.0/schema.json','name':pid,'displayName':pid+' '+a['title'],'displayOption':'FitToPage','width':1280,'height':720})
   subtitle='DEMONSTRAÇÃO SSIS  /  FATURA SINTÉTICA  /  '+pid if demo else f'MORE RHYTHM  /  {pid}  /  '+('Análise complementar' if a['optional'] else 'Requisito do enunciado')
-  vs=[textbox('heading',a['title'],30,18,1220,56,26,bold=True),textbox('subheading',subtitle,32,72,1200,32,12,'#4A7370')]
+  periods=['1.º semestre de 2025','Fevereiro de 2025','1.º trimestre de 2025','2025  /  Faturação e pagamento','2025  /  Último dia de cada mês','2025  /  Norte  /  Semana ISO 14','Janeiro a abril de 2025','Março a maio de 2025','2025  /  Ar, Cordas e Membranas','2.º trimestre de 2025  /  Dias úteis  /  Acessórios e Artigos de Pilhas']
+  subtitle+='  /  '+(periods[a['id']-1] if a['id']<=10 else '2025')
+  vs=[textbox('heading' ,a['title'],30,18,1220,56,26,bold=True),textbox('subheading',subtitle,32,72,1200,32,12,'#4A7370')]
   metrics=[f'{pid} {m}' for m in a['measures']]
   for j,m in enumerate(metrics):vs.append(visual('kpi'+str(j),'card',30+j*350,112,330,95,{'Values':{'projections':[measure(m)]}},a['measures'][j]))
   state={'Rows':{'projections':[column(*f) for f in a['rows']]},'Values':{'projections':[measure(m) for m in metrics]}}
   if a['cols']:state['Columns']={'projections':[column(*f) for f in a['cols']]}
+  if pid=='A10':
+   state['Rows']['projections'][0].update(nativeQueryRef='Zona do fornecedor', displayName='Zona do fornecedor')
+   state['Columns']['projections'][0].update(nativeQueryRef='Zona do cliente', displayName='Zona do cliente')
   vs.append(visual('matrix','pivotTable',30,222,760 if a['optional'] else 1220,410,state,'Detalhe e hierarquias',{'rowHeaders':[{'properties':{'stepped':lit(True),'showExpandCollapseButtons':lit(True)}}],'values':[{'properties':{'fontSize':lit(11)}}]}))
   if a['optional']:
    kind='lineChart' if a['id'] in [11,20] else 'clusteredBarChart'
@@ -92,6 +97,8 @@ def main(demo=False):
   q=sql_query(a)
   if not demo:(ROOT/'parte2/sql'/f'{pid}.sql').write_text('-- '+a['title']+'\n'+q+'\n',encoding='utf-8-sig')
   data=query(q.rstrip(';')+' FOR JSON PATH, INCLUDE_NULL_VALUES',CFG['TargetServer'],CFG['DataMartDatabase'])
+  if not data and not demo:
+   save(p/'visuals'/'note'/'visual.json',textbox('note','Sem vendas válidas na amostra para estes filtros. A matriz apresenta dados após uma atualização com vendas elegíveis.',30,646,1220,38,11))
   results.append({'id':a['id'],'title':a['title'],'row_count':len(data),'rows':data})
   dax.extend(f'{pid} {m} = {filtered_measure(a,m)}' for m in a['measures'])
   fields=[f"    '{t}'[{c}]" for t,c in a['rows']+a['cols']]

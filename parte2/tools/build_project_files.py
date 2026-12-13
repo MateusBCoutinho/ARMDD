@@ -33,3 +33,5 @@ Global
 EndGlobal
 ''',encoding='utf-8')
 print('Visual Studio solution and project generated from deployment metadata.')
+
+(root/'MoreRhythm.dtproj.user').write_text('<?xml version="1.0" encoding="utf-8"?>\n<DataTransformationsUserConfiguration>\n  <Configurations>\n    <Configuration>\n      <Name>Development</Name>\n      <Options>\n        <StartObjectID>Main.dtsx</StartObjectID>\n      </Options>\n    </Configuration>\n  </Configurations>\n</DataTransformationsUserConfiguration>\n',encoding='utf-8')

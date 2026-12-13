@@ -1,0 +1,215 @@
+{
+  "executed_at": "2026-12-12T18:46:10.321042",
+  "source": "ARMDD_2627_TestSource_184031",
+  "stage": "ARMDD_2627_TestStage_184031",
+  "mart": "ARMDD_2627_TestMart_184031",
+  "tests": [
+    {
+      "test": "Initial load matches document decisions",
+      "status": "PASS",
+      "evidence": {
+        "facts": 65,
+        "approved_lines": 65
+      }
+    },
+    {
+      "test": "All business dimensions classified by SSIS",
+      "status": "PASS",
+      "evidence": {
+        "Customer": 19,
+        "Employee": 6,
+        "Supplier": 14,
+        "Product": 55,
+        "Branch": 1
+      }
+    },
+    {
+      "test": "Exactly one result per sales key lookup chain",
+      "status": "PASS",
+      "evidence": [
+        {
+          "Issue": null,
+          "n": 72
+        },
+        {
+          "Issue": "CUSTOMER_NOT_VALID",
+          "n": 17
+        }
+      ]
+    },
+    {
+      "test": "Supplier audit and employee email are nonblocking",
+      "status": "PASS",
+      "evidence": {
+        "warning_rows": 8,
+        "supplier_8": 1,
+        "employee_5_without_email": 1
+      }
+    },
+    {
+      "test": "Employee hierarchy links to the chief dimension version",
+      "status": "PASS",
+      "evidence": {
+        "links": [
+          {
+            "Chief": 6
+          }
+        ]
+      }
+    },
+    {
+      "test": "Idempotent unchanged load",
+      "status": "PASS",
+      "evidence": {
+        "InsertedCount": 0,
+        "UpdatedCount": 0
+      }
+    },
+    {
+      "test": "Incremental insert and repeated product lines",
+      "status": "PASS",
+      "evidence": {
+        "lines": {
+          "n": 2,
+          "shipping": 10.0
+        },
+        "invoice_totals": {
+          "net": 100.0,
+          "gross": 123.0,
+          "before_vat": 110.0,
+          "total": 133.0
+        }
+      }
+    },
+    {
+      "test": "Header-only change reloads whole invoice",
+      "status": "PASS",
+      "evidence": {
+        "n": 2,
+        "shipping": 20.0
+      }
+    },
+    {
+      "test": "Fact split detects both changed freight shares",
+      "status": "PASS",
+      "evidence": {
+        "updates": 2
+      }
+    },
+    {
+      "test": "SCD2 preserves old sales context",
+      "status": "PASS",
+      "evidence": {
+        "versions": 2,
+        "current_versions": 1
+      }
+    },
+    {
+      "test": "SCD1 updates presentation in all versions",
+      "status": "PASS",
+      "evidence": {
+        "updated_versions": 2
+      }
+    },
+    {
+      "test": "GBP conversion reconciles each component",
+      "status": "PASS",
+      "evidence": {
+        "net": 125.0,
+        "vat": 28.75,
+        "shipping": 25.0
+      }
+    },
+    {
+      "test": "Unknown currency is rejected",
+      "status": "PASS",
+      "evidence": {
+        "facts": 0
+      }
+    },
+    {
+      "test": "One invalid line removes the complete invoice",
+      "status": "PASS",
+      "evidence": {
+        "published_lines": 0,
+        "invoice_totals": 0,
+        "decision": {
+          "Decision": "REJECT",
+          "ExpectedLines": 2,
+          "ValidatedLines": 0
+        }
+      }
+    },
+    {
+      "test": "Technical failure does not advance watermark",
+      "status": "PASS",
+      "evidence": {
+        "watermark_batch": 10
+      }
+    },
+    {
+      "test": "Retry restores both invoice lines after correction",
+      "status": "PASS",
+      "evidence": {
+        "restored_lines": 2
+      }
+    },
+    {
+      "test": "Visual split detects inconsistent arithmetic and blocks the invoice",
+      "status": "PASS",
+      "evidence": {
+        "issue": "LINE_ARITHMETIC",
+        "published_lines": 0
+      }
+    },
+    {
+      "test": "Visual date lookup routes missing dates and blocks the invoice",
+      "status": "PASS",
+      "evidence": {
+        "missing_dates": 2,
+        "rejections": [
+          {
+            "RuleCode": "DATE_NOT_FOUND"
+          }
+        ]
+      }
+    },
+    {
+      "test": "Atomic rollback when invoice totals fail",
+      "status": "PASS",
+      "evidence": {
+        "lines": 143.0,
+        "total": 143.0
+      }
+    },
+    {
+      "test": "Retry commits both fact grains",
+      "status": "PASS",
+      "evidence": {
+        "total": 153
+      }
+    },
+    {
+      "test": "Stale rate rejected by FX lookup",
+      "status": "PASS",
+      "evidence": {
+        "rate": "2025-02-15",
+        "invoice": "2025-03-11"
+      }
+    },
+    {
+      "test": "CSV alone triggers reevaluation and restores sales",
+      "status": "PASS",
+      "evidence": {
+        "total": 183.6
+      }
+    },
+    {
+      "test": "SCD intervals never overlap",
+      "status": "PASS",
+      "evidence": {
+        "overlaps": 0
+      }
+    }
+  ]
+}

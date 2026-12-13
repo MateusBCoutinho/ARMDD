@@ -12,7 +12,7 @@ BEGIN
    WHERE r.BatchId=l.BatchId AND r.RawRowId=l.RawRowId
   ) v WHERE v.Outcomes<>1
  ) THROW 51023,'Cobertura incompleta ou duplicada da validacao SSIS.',1;
- DECLARE @tol decimal(28,6)=(SELECT CONVERT(float,JSON_VALUE(Config,'$.AmountTolerance')) FROM etl.Settings),@age int=(SELECT JSON_VALUE(Config,'$.MaxFxAgeDays') FROM etl.Settings),@rateVersion varchar(20)=(SELECT JSON_VALUE(Config,'$.FxRateVersion') FROM etl.Settings);
+ DECLARE @tol decimal(28,6)=(SELECT CONVERT(float,JSON_VALUE(Config,'$.AmountTolerance')) FROM etl.Settings);
  SELECT i.*,s.N,s.Net,s.Vat,s.MissingVat,
  CASE WHEN s.N IS NULL OR s.N=0 THEN 'NO_LINES'
  WHEN i.products_total<0 OR i.shipping_cost<0 OR i.vat_value<0 OR i.final_total<0 THEN 'HEADER_NEGATIVE'
@@ -24,50 +24,28 @@ BEGIN
  ELSE NULL END AS HeaderIssue
  INTO #Invoice FROM raw.CurrentInvoice i JOIN work.AffectedInvoice a ON a.BatchId=@b AND a.InvoiceId=i.invoice_stamp_id AND a.SourceSystem=@ss
  OUTER APPLY(SELECT COUNT(*) N,SUM(line_total) Net,SUM(line_vat) Vat,SUM(CASE WHEN line_vat IS NULL THEN 1 ELSE 0 END) MissingVat FROM raw.CurrentInvoiceLine l WHERE l.invoice_stamp_id=i.invoice_stamp_id)s;
- -- Resolve currency and exchange rate once per invoice before converting its lines.
- SELECT i.invoice_stamp_id,cr.CurrencyKey,fx.RateId,fx.RateDate,fx.EURPerUnit
- INTO #InvoiceFx
- FROM #Invoice i
- LEFT JOIN ref.CurrencyAlias ca ON ca.SourceValue=etl.Clean(i.currency)
- LEFT JOIN [$(MartDB)].dbo.DimCurrency cr ON cr.CurrencyCode=ca.CurrencyCode
- OUTER APPLY(SELECT TOP(1) r.* FROM ref.ExchangeRate r WHERE r.CurrencyCode=ca.CurrencyCode AND r.TargetCurrency='EUR' AND r.RateVersion=@rateVersion AND r.RateDate<=i.invoice_date AND DATEDIFF(day,r.RateDate,i.invoice_date)<=@age AND r.EURPerUnit>0 ORDER BY r.RateDate DESC,r.RateId DESC) fx;
+ IF EXISTS(SELECT 1 FROM work.SalesLineDate l WHERE l.BatchId=@b AND (SELECT COUNT(*) FROM work.KeyOutcome k WHERE k.BatchId=@b AND k.RawRowId=l.RawRowId)<>1)
+ THROW 51024,'Cobertura invalida dos Lookups de vendas.',1;
  SELECT l.RawRowId,l.invoice_line_stamp_id AS InvoiceLineId,i.invoice_stamp_id AS InvoiceId,i.invoice_date,i.payment_date,l.product,i.customer,i.employee,
  l.quantity AS Quantity,l.unit_price AS UnitPriceOriginal,l.line_total AS NetAmountOriginal,l.line_vat AS VatAmountOriginal,
  CONVERT(decimal(28,6),CASE WHEN i.Net=0 THEN 0 ELSE ROUND((CONVERT(decimal(19,6),l.line_total)/NULLIF(CONVERT(decimal(19,6),i.Net),0))*CONVERT(decimal(19,6),i.shipping_cost),6) END) AS ShippingPre,
  i.shipping_cost AS HeaderShipping,i.products_total AS HeaderNet,i.vat_value AS HeaderVat,i.HeaderIssue,
  ROW_NUMBER() OVER(PARTITION BY i.invoice_stamp_id ORDER BY l.line_total DESC,l.invoice_line_stamp_id COLLATE Latin1_General_100_BIN2) AS AllocationRank,
- v.InvoiceDateKey,pd.DateKey AS PaymentDateKey,cu.CustomerKey,pr.ProductKey,su.SupplierKey,em.EmployeeKey,fx.CurrencyKey,br.BranchKey,
+ v.InvoiceDateKey,k.PaymentDateKey,k.CustomerKey,k.ProductKey,k.SupplierKey,k.EmployeeKey,k.CurrencyKey,k.BranchKey,k.FxRateDateKey,
  fx.RateId,fx.RateDate,fx.EURPerUnit,
  CONVERT(datetime2(7),CASE WHEN i.last_update_date>l.last_update_date THEN i.last_update_date ELSE l.last_update_date END) AS SourceUpdatedAt,
  CASE WHEN i.HeaderIssue IS NOT NULL THEN i.HeaderIssue
  WHEN v.LineIssue IS NOT NULL THEN v.LineIssue
- WHEN v.InvoiceDateKey IS NULL OR pd.DateKey IS NULL THEN 'DATE_NOT_FOUND'
- WHEN fx.CurrencyKey IS NULL THEN 'CURRENCY_NOT_FOUND'
- WHEN fx.RateId IS NULL THEN 'FX_NOT_FOUND'
- WHEN cu.CustomerKey IS NULL OR cc.CustomerId IS NULL THEN 'CUSTOMER_NOT_VALID'
- WHEN pr.ProductKey IS NULL OR cp.ProductReference IS NULL THEN 'PRODUCT_NOT_VALID'
- WHEN su.SupplierKey IS NULL OR cs.SupplierId IS NULL THEN 'SUPPLIER_NOT_VALID'
- WHEN em.EmployeeKey IS NULL OR ce.EmployeeNumber IS NULL THEN 'EMPLOYEE_NOT_VALID'
- WHEN br.BranchKey IS NULL THEN 'BRANCH_NOT_FOUND'
+ WHEN v.InvoiceDateKey IS NULL THEN 'DATE_NOT_FOUND'
+ WHEN o.Issue IS NOT NULL THEN o.Issue
  WHEN EXISTS(SELECT 1 FROM dq.Reject r WHERE r.BatchId=@b AND r.EntityName='invoices_lines' AND r.SourceKey=l.invoice_line_stamp_id) THEN 'LINE_QUALITY'
  ELSE NULL END AS Issue
  INTO #Line
  FROM #Invoice i JOIN raw.CurrentInvoiceLine l ON l.invoice_stamp_id=i.invoice_stamp_id
  JOIN work.SalesValidationResult v ON v.BatchId=@b AND v.RawRowId=l.RawRowId
- LEFT JOIN [$(MartDB)].dbo.DimDate pd ON pd.FullDate=i.payment_date
- LEFT JOIN match.PartyMap cm ON cm.SourceSystem=@ss AND cm.PartyType='C' AND cm.SourceNumber=i.customer
- LEFT JOIN clean.Customer cc ON cc.CustomerId=cm.PartyId
- LEFT JOIN [$(MartDB)].dbo.DimCustomer cu ON cu.CustomerId=cm.PartyId AND i.invoice_date>=cu.ValidFrom AND i.invoice_date<cu.ValidTo
- LEFT JOIN clean.Product cp ON cp.SourceSystem=@ss AND cp.ProductReference=RTRIM(l.product)
- LEFT JOIN [$(MartDB)].dbo.DimProduct pr ON pr.SourceSystem=@ss AND pr.ProductReference=RTRIM(l.product) AND i.invoice_date>=pr.ValidFrom AND i.invoice_date<pr.ValidTo
- LEFT JOIN clean.ProductSupplierHistory ph ON ph.SourceSystem=@ss AND ph.ProductReference=RTRIM(l.product) AND i.invoice_date>=ph.ValidFrom AND i.invoice_date<ph.ValidTo
- LEFT JOIN clean.Supplier cs ON cs.SupplierId=ph.SupplierId
- LEFT JOIN [$(MartDB)].dbo.DimSupplier su ON su.SupplierId=ph.SupplierId AND i.invoice_date>=su.ValidFrom AND i.invoice_date<su.ValidTo
- LEFT JOIN clean.Employee ce ON ce.SourceSystem=@ss AND ce.EmployeeNumber=i.employee
- LEFT JOIN [$(MartDB)].dbo.DimEmployee em ON em.SourceSystem=@ss AND em.EmployeeNumber=i.employee AND i.invoice_date>=em.ValidFrom AND i.invoice_date<em.ValidTo
- LEFT JOIN ref.SourceBranchMap bm ON bm.SourceSystem=@ss AND bm.SourceBranchCode='DEFAULT'
- LEFT JOIN [$(MartDB)].dbo.DimBranch br ON br.BranchCode=bm.BranchCode AND i.invoice_date>=br.ValidFrom AND i.invoice_date<br.ValidTo
- JOIN #InvoiceFx fx ON fx.invoice_stamp_id=i.invoice_stamp_id;
+ LEFT JOIN work.KeyInput fx ON fx.BatchId=@b AND fx.RawRowId=l.RawRowId
+ LEFT JOIN work.KeyOutcome o ON o.BatchId=@b AND o.RawRowId=l.RawRowId
+ LEFT JOIN work.ResolvedKeys k ON k.BatchId=@b AND k.RawRowId=l.RawRowId;
  SELECT *,CONVERT(decimal(28,6),ShippingPre+CASE WHEN AllocationRank=1 THEN HeaderShipping-SUM(ShippingPre) OVER(PARTITION BY InvoiceId) ELSE 0 END) AS ShippingAmountOriginal INTO #Allocated FROM #Line;
  SELECT *,CONVERT(decimal(28,6),ROUND(NetAmountOriginal*EURPerUnit,6)) AS NetEURPre,CONVERT(decimal(28,6),ROUND(VatAmountOriginal*EURPerUnit,6)) AS VatEURPre,CONVERT(decimal(28,6),ROUND(ShippingAmountOriginal*EURPerUnit,6)) AS ShipEURPre INTO #Converted FROM #Allocated;
  SELECT *,CONVERT(decimal(28,6),NetEURPre+CASE WHEN AllocationRank=1 THEN ROUND(HeaderNet*EURPerUnit,6)-SUM(NetEURPre) OVER(PARTITION BY InvoiceId) ELSE 0 END) AS NetEUR,
@@ -85,9 +63,10 @@ BEGIN
  INSERT dq.[Rule] SELECT DISTINCT Issue,@rv,Issue,'REJECT',1 FROM #Final f WHERE Issue IS NOT NULL AND NOT EXISTS(SELECT 1 FROM dq.[Rule] r WHERE r.RuleCode=f.Issue);
  INSERT dq.Reject(BatchId,EntityName,SourceKey,RawRowId,RuleCode,RuleVersion,ColumnName,ObservedValue,RejectedAt) SELECT @b,'invoices_lines',InvoiceLineId,RawRowId,Issue,@rv,NULL,CONCAT('Fatura=',RTRIM(InvoiceId),'; produto=',RTRIM(product)),SYSUTCDATETIME() FROM #Final WHERE Issue IS NOT NULL;
  INSERT work.SalesReady(SourceSystem,InvoiceLineId,InvoiceId,InvoiceDateKey,PaymentDateKey,CustomerKey,ProductKey,SupplierKey,EmployeeKey,CurrencyKey,BranchKey,FxRateDateKey,FxRateId,EURPerUnit,Quantity,UnitPriceOriginal,UnitPriceEUR,NetAmountOriginal,VatAmountOriginal,ShippingAmountOriginal,NetAmountEUR,VatAmountEUR,ShippingAmountEUR,SourceUpdatedAt,RecordHash,LoadBatchId,GrossAmountOriginal,AmountBeforeVatOriginal,TotalAmountOriginal,GrossAmountEUR,AmountBeforeVatEUR,TotalAmountEUR)
- SELECT @ss,RTRIM(f.InvoiceLineId),RTRIM(f.InvoiceId),InvoiceDateKey,PaymentDateKey,CustomerKey,ProductKey,SupplierKey,EmployeeKey,CurrencyKey,BranchKey,CONVERT(int,CONVERT(char(8),RateDate,112)),RateId,EURPerUnit,Quantity,UnitPriceOriginal,ROUND(UnitPriceOriginal*EURPerUnit,6),NetAmountOriginal,VatAmountOriginal,ShippingAmountOriginal,NetEUR,VatEUR,ShipEUR,SourceUpdatedAt,0x,@b,
+ SELECT @ss,RTRIM(f.InvoiceLineId),RTRIM(f.InvoiceId),InvoiceDateKey,PaymentDateKey,CustomerKey,ProductKey,SupplierKey,EmployeeKey,CurrencyKey,BranchKey,FxRateDateKey,RateId,EURPerUnit,Quantity,UnitPriceOriginal,ROUND(UnitPriceOriginal*EURPerUnit,6),NetAmountOriginal,VatAmountOriginal,ShippingAmountOriginal,NetEUR,VatEUR,ShipEUR,SourceUpdatedAt,0x,@b,
  NetAmountOriginal+VatAmountOriginal,NetAmountOriginal+ShippingAmountOriginal,NetAmountOriginal+VatAmountOriginal+ShippingAmountOriginal,
  NetEUR+VatEUR,NetEUR+ShipEUR,NetEUR+VatEUR+ShipEUR
  FROM #Final f JOIN dq.InvoiceDecision d ON d.BatchId=@b AND d.SourceSystem=@ss AND d.InvoiceId=f.InvoiceId AND d.Decision='ACCEPT';
+UPDATE s SET RecordHash=HASHBYTES('SHA2_256',(SELECT s.[SourceSystem] AS [SourceSystem],s.[InvoiceLineId] AS [InvoiceLineId],s.[InvoiceId] AS [InvoiceId],s.[InvoiceDateKey] AS [InvoiceDateKey],s.[PaymentDateKey] AS [PaymentDateKey],s.[CustomerKey] AS [CustomerKey],s.[ProductKey] AS [ProductKey],s.[SupplierKey] AS [SupplierKey],s.[EmployeeKey] AS [EmployeeKey],s.[CurrencyKey] AS [CurrencyKey],s.[BranchKey] AS [BranchKey],s.[FxRateDateKey] AS [FxRateDateKey],s.[FxRateId] AS [FxRateId],s.[EURPerUnit] AS [EURPerUnit],s.[Quantity] AS [Quantity],s.[UnitPriceOriginal] AS [UnitPriceOriginal],s.[UnitPriceEUR] AS [UnitPriceEUR],s.[NetAmountOriginal] AS [NetAmountOriginal],s.[VatAmountOriginal] AS [VatAmountOriginal],s.[ShippingAmountOriginal] AS [ShippingAmountOriginal],s.[NetAmountEUR] AS [NetAmountEUR],s.[VatAmountEUR] AS [VatAmountEUR],s.[ShippingAmountEUR] AS [ShippingAmountEUR],s.[GrossAmountOriginal] AS [GrossAmountOriginal],s.[AmountBeforeVatOriginal] AS [AmountBeforeVatOriginal],s.[TotalAmountOriginal] AS [TotalAmountOriginal],s.[GrossAmountEUR] AS [GrossAmountEUR],s.[AmountBeforeVatEUR] AS [AmountBeforeVatEUR],s.[TotalAmountEUR] AS [TotalAmountEUR] FOR JSON PATH,WITHOUT_ARRAY_WRAPPER,INCLUDE_NULL_VALUES)) FROM work.SalesReady s;
 END;
 GO

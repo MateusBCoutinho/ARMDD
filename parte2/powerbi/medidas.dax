@@ -2,6 +2,10 @@ Vendas sem IVA EUR = SUM(FactSales[NetAmountEUR])
 
 IVA EUR = SUM(FactSales[VatAmountEUR])
 
+IVA pago EUR = CALCULATE([IVA EUR], USERELATIONSHIP(FactSales[PaymentDateKey], DimDate[DateKey]))
+
+IVA faturado EUR = [IVA EUR]
+
 Vendas produtos com IVA EUR = SUM(FactSales[GrossAmountEUR])
 
 Frete EUR = SUM(FactSales[ShippingAmountEUR])
@@ -30,7 +34,9 @@ A03 Quantidade = CALCULATE([Quantidade], KEEPFILTERS(DimDate[YearQuarter] IN { 2
 
 A04 Vendas sem IVA EUR = CALCULATE([Vendas sem IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
 
-A04 IVA EUR = CALCULATE([IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+A04 IVA pago EUR = CALCULATE([IVA pago EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
+
+A04 IVA faturado EUR = CALCULATE([IVA faturado EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }))
 
 A05 Vendas produtos com IVA EUR = CALCULATE([Vendas produtos com IVA EUR], KEEPFILTERS(DimDate[CalendarYear] IN { 2025 }), KEEPFILTERS(DimDate[IsMonthEnd] IN { TRUE() }))
 

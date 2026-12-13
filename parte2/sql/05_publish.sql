@@ -1,19 +1,64 @@
-﻿USE [$(StageDB)];
+USE [$(StageDB)];
 GO
 CREATE OR ALTER PROCEDURE etl.Publish AS
 BEGIN
 SET NOCOUNT ON; SET XACT_ABORT ON;
 DECLARE @b bigint=etl.ActiveBatch(),@ss smallint=$(SourceSystem);
-UPDATE s SET RecordHash=HASHBYTES('SHA2_256',(SELECT s.[SourceSystem] AS [SourceSystem],s.[InvoiceLineId] AS [InvoiceLineId],s.[InvoiceId] AS [InvoiceId],s.[InvoiceDateKey] AS [InvoiceDateKey],s.[PaymentDateKey] AS [PaymentDateKey],s.[CustomerKey] AS [CustomerKey],s.[ProductKey] AS [ProductKey],s.[SupplierKey] AS [SupplierKey],s.[EmployeeKey] AS [EmployeeKey],s.[CurrencyKey] AS [CurrencyKey],s.[BranchKey] AS [BranchKey],s.[FxRateDateKey] AS [FxRateDateKey],s.[FxRateId] AS [FxRateId],s.[EURPerUnit] AS [EURPerUnit],s.[Quantity] AS [Quantity],s.[UnitPriceOriginal] AS [UnitPriceOriginal],s.[UnitPriceEUR] AS [UnitPriceEUR],s.[NetAmountOriginal] AS [NetAmountOriginal],s.[VatAmountOriginal] AS [VatAmountOriginal],s.[ShippingAmountOriginal] AS [ShippingAmountOriginal],s.[NetAmountEUR] AS [NetAmountEUR],s.[VatAmountEUR] AS [VatAmountEUR],s.[ShippingAmountEUR] AS [ShippingAmountEUR],s.[GrossAmountOriginal] AS [GrossAmountOriginal],s.[AmountBeforeVatOriginal] AS [AmountBeforeVatOriginal],s.[TotalAmountOriginal] AS [TotalAmountOriginal],s.[GrossAmountEUR] AS [GrossAmountEUR],s.[AmountBeforeVatEUR] AS [AmountBeforeVatEUR],s.[TotalAmountEUR] AS [TotalAmountEUR] FOR JSON PATH,WITHOUT_ARRAY_WRAPPER,INCLUDE_NULL_VALUES)) FROM work.SalesReady s;
+IF EXISTS(SELECT 1 FROM work.SalesReady s WHERE (SELECT COUNT(*) FROM work.SalesDelta d WHERE d.BatchId=@b AND d.SourceSystem=s.SourceSystem AND d.InvoiceLineId=s.InvoiceLineId)<>1)
+ THROW 51025,'Decisao SSIS em falta ou repetida no delta de factos.',1;
 BEGIN TRAN;
 DELETE f FROM [$(MartDB)].dbo.FactSales f JOIN work.AffectedInvoice a ON a.BatchId=@b AND a.SourceSystem=f.SourceSystem AND a.InvoiceId=f.InvoiceId WHERE NOT EXISTS(SELECT 1 FROM work.SalesReady s WHERE s.SourceSystem=f.SourceSystem AND s.InvoiceLineId=f.InvoiceLineId);
-UPDATE f SET [InvoiceId]=s.[InvoiceId],[InvoiceDateKey]=s.[InvoiceDateKey],[PaymentDateKey]=s.[PaymentDateKey],[CustomerKey]=s.[CustomerKey],[ProductKey]=s.[ProductKey],[SupplierKey]=s.[SupplierKey],[EmployeeKey]=s.[EmployeeKey],[CurrencyKey]=s.[CurrencyKey],[BranchKey]=s.[BranchKey],[FxRateDateKey]=s.[FxRateDateKey],[FxRateId]=s.[FxRateId],[EURPerUnit]=s.[EURPerUnit],[Quantity]=s.[Quantity],[UnitPriceOriginal]=s.[UnitPriceOriginal],[UnitPriceEUR]=s.[UnitPriceEUR],[NetAmountOriginal]=s.[NetAmountOriginal],[VatAmountOriginal]=s.[VatAmountOriginal],[ShippingAmountOriginal]=s.[ShippingAmountOriginal],[NetAmountEUR]=s.[NetAmountEUR],[VatAmountEUR]=s.[VatAmountEUR],[ShippingAmountEUR]=s.[ShippingAmountEUR],[SourceUpdatedAt]=s.[SourceUpdatedAt],[LoadBatchId]=s.[LoadBatchId],[RecordHash]=s.[RecordHash],[GrossAmountOriginal]=s.[GrossAmountOriginal],[AmountBeforeVatOriginal]=s.[AmountBeforeVatOriginal],[TotalAmountOriginal]=s.[TotalAmountOriginal],[GrossAmountEUR]=s.[GrossAmountEUR],[AmountBeforeVatEUR]=s.[AmountBeforeVatEUR],[TotalAmountEUR]=s.[TotalAmountEUR] FROM [$(MartDB)].dbo.FactSales f JOIN work.SalesReady s ON s.SourceSystem=f.SourceSystem AND s.InvoiceLineId=f.InvoiceLineId WHERE f.RecordHash<>s.RecordHash;
+UPDATE f SET [InvoiceId]=s.[InvoiceId],[InvoiceDateKey]=s.[InvoiceDateKey],[PaymentDateKey]=s.[PaymentDateKey],[CustomerKey]=s.[CustomerKey],[ProductKey]=s.[ProductKey],[SupplierKey]=s.[SupplierKey],[EmployeeKey]=s.[EmployeeKey],[CurrencyKey]=s.[CurrencyKey],[BranchKey]=s.[BranchKey],[FxRateDateKey]=s.[FxRateDateKey],[FxRateId]=s.[FxRateId],[EURPerUnit]=s.[EURPerUnit],[Quantity]=s.[Quantity],[UnitPriceOriginal]=s.[UnitPriceOriginal],[UnitPriceEUR]=s.[UnitPriceEUR],[NetAmountOriginal]=s.[NetAmountOriginal],[VatAmountOriginal]=s.[VatAmountOriginal],[ShippingAmountOriginal]=s.[ShippingAmountOriginal],[NetAmountEUR]=s.[NetAmountEUR],[VatAmountEUR]=s.[VatAmountEUR],[ShippingAmountEUR]=s.[ShippingAmountEUR],[SourceUpdatedAt]=s.[SourceUpdatedAt],[LoadBatchId]=s.[LoadBatchId],[RecordHash]=s.[RecordHash],[GrossAmountOriginal]=s.[GrossAmountOriginal],[AmountBeforeVatOriginal]=s.[AmountBeforeVatOriginal],[TotalAmountOriginal]=s.[TotalAmountOriginal],[GrossAmountEUR]=s.[GrossAmountEUR],[AmountBeforeVatEUR]=s.[AmountBeforeVatEUR],[TotalAmountEUR]=s.[TotalAmountEUR] FROM [$(MartDB)].dbo.FactSales f JOIN work.SalesReady s ON s.SourceSystem=f.SourceSystem AND s.InvoiceLineId=f.InvoiceLineId JOIN work.SalesUpdate u ON u.BatchId=@b AND u.SourceSystem=s.SourceSystem AND u.InvoiceLineId=s.InvoiceLineId;
 DECLARE @updated bigint=@@ROWCOUNT;
-INSERT [$(MartDB)].dbo.FactSales ([SourceSystem],[InvoiceLineId],[InvoiceId],[InvoiceDateKey],[PaymentDateKey],[CustomerKey],[ProductKey],[SupplierKey],[EmployeeKey],[CurrencyKey],[BranchKey],[FxRateDateKey],[FxRateId],[EURPerUnit],[Quantity],[UnitPriceOriginal],[UnitPriceEUR],[NetAmountOriginal],[VatAmountOriginal],[ShippingAmountOriginal],[NetAmountEUR],[VatAmountEUR],[ShippingAmountEUR],[SourceUpdatedAt],[LoadBatchId],[RecordHash],[GrossAmountOriginal],[AmountBeforeVatOriginal],[TotalAmountOriginal],[GrossAmountEUR],[AmountBeforeVatEUR],[TotalAmountEUR]) SELECT s.[SourceSystem],s.[InvoiceLineId],s.[InvoiceId],s.[InvoiceDateKey],s.[PaymentDateKey],s.[CustomerKey],s.[ProductKey],s.[SupplierKey],s.[EmployeeKey],s.[CurrencyKey],s.[BranchKey],s.[FxRateDateKey],s.[FxRateId],s.[EURPerUnit],s.[Quantity],s.[UnitPriceOriginal],s.[UnitPriceEUR],s.[NetAmountOriginal],s.[VatAmountOriginal],s.[ShippingAmountOriginal],s.[NetAmountEUR],s.[VatAmountEUR],s.[ShippingAmountEUR],s.[SourceUpdatedAt],s.[LoadBatchId],s.[RecordHash],s.[GrossAmountOriginal],s.[AmountBeforeVatOriginal],s.[TotalAmountOriginal],s.[GrossAmountEUR],s.[AmountBeforeVatEUR],s.[TotalAmountEUR] FROM work.SalesReady s WHERE NOT EXISTS(SELECT 1 FROM [$(MartDB)].dbo.FactSales f WHERE f.SourceSystem=s.SourceSystem AND f.InvoiceLineId=s.InvoiceLineId);
+INSERT [$(MartDB)].dbo.FactSales ([SourceSystem],[InvoiceLineId],[InvoiceId],[InvoiceDateKey],[PaymentDateKey],[CustomerKey],[ProductKey],[SupplierKey],[EmployeeKey],[CurrencyKey],[BranchKey],[FxRateDateKey],[FxRateId],[EURPerUnit],[Quantity],[UnitPriceOriginal],[UnitPriceEUR],[NetAmountOriginal],[VatAmountOriginal],[ShippingAmountOriginal],[NetAmountEUR],[VatAmountEUR],[ShippingAmountEUR],[SourceUpdatedAt],[LoadBatchId],[RecordHash],[GrossAmountOriginal],[AmountBeforeVatOriginal],[TotalAmountOriginal],[GrossAmountEUR],[AmountBeforeVatEUR],[TotalAmountEUR]) SELECT s.[SourceSystem],s.[InvoiceLineId],s.[InvoiceId],s.[InvoiceDateKey],s.[PaymentDateKey],s.[CustomerKey],s.[ProductKey],s.[SupplierKey],s.[EmployeeKey],s.[CurrencyKey],s.[BranchKey],s.[FxRateDateKey],s.[FxRateId],s.[EURPerUnit],s.[Quantity],s.[UnitPriceOriginal],s.[UnitPriceEUR],s.[NetAmountOriginal],s.[VatAmountOriginal],s.[ShippingAmountOriginal],s.[NetAmountEUR],s.[VatAmountEUR],s.[ShippingAmountEUR],s.[SourceUpdatedAt],s.[LoadBatchId],s.[RecordHash],s.[GrossAmountOriginal],s.[AmountBeforeVatOriginal],s.[TotalAmountOriginal],s.[GrossAmountEUR],s.[AmountBeforeVatEUR],s.[TotalAmountEUR] FROM work.SalesReady s JOIN work.SalesInsert u ON u.BatchId=@b AND u.SourceSystem=s.SourceSystem AND u.InvoiceLineId=s.InvoiceLineId;
 DECLARE @inserted bigint=@@ROWCOUNT;
-DELETE h FROM [$(MartDB)].dbo.FactInvoiceTotals h JOIN work.AffectedInvoice a ON a.BatchId=@b AND a.SourceSystem=h.SourceSystem AND a.InvoiceId=h.InvoiceId;
-INSERT [$(MartDB)].dbo.FactInvoiceTotals (SourceSystem,InvoiceId,[NetAmountOriginal],[VatAmountOriginal],[ShippingAmountOriginal],[NetAmountEUR],[VatAmountEUR],[ShippingAmountEUR],[GrossAmountOriginal],[AmountBeforeVatOriginal],[TotalAmountOriginal],[GrossAmountEUR],[AmountBeforeVatEUR],[TotalAmountEUR]) SELECT SourceSystem,InvoiceId,SUM([NetAmountOriginal]),SUM([VatAmountOriginal]),SUM([ShippingAmountOriginal]),SUM([NetAmountEUR]),SUM([VatAmountEUR]),SUM([ShippingAmountEUR]),SUM([GrossAmountOriginal]),SUM([AmountBeforeVatOriginal]),SUM([TotalAmountOriginal]),SUM([GrossAmountEUR]),SUM([AmountBeforeVatEUR]),SUM([TotalAmountEUR]) FROM work.SalesReady GROUP BY SourceSystem,InvoiceId;
-
+-- Reconcile only the affected invoices. Keep unchanged aggregates untouched.
+SELECT SourceSystem,InvoiceId,
+ SUM(NetAmountOriginal) AS NetAmountOriginal,
+ SUM(VatAmountOriginal) AS VatAmountOriginal,
+ SUM(ShippingAmountOriginal) AS ShippingAmountOriginal,
+ SUM(NetAmountEUR) AS NetAmountEUR,
+ SUM(VatAmountEUR) AS VatAmountEUR,
+ SUM(ShippingAmountEUR) AS ShippingAmountEUR,
+ SUM(GrossAmountOriginal) AS GrossAmountOriginal,
+ SUM(AmountBeforeVatOriginal) AS AmountBeforeVatOriginal,
+ SUM(TotalAmountOriginal) AS TotalAmountOriginal,
+ SUM(GrossAmountEUR) AS GrossAmountEUR,
+ SUM(AmountBeforeVatEUR) AS AmountBeforeVatEUR,
+ SUM(TotalAmountEUR) AS TotalAmountEUR
+INTO #Totals FROM work.SalesReady GROUP BY SourceSystem,InvoiceId;
+DELETE h FROM [$(MartDB)].dbo.FactInvoiceTotals h JOIN work.AffectedInvoice a
+ ON a.BatchId=@b AND a.SourceSystem=h.SourceSystem AND a.InvoiceId=h.InvoiceId
+ WHERE NOT EXISTS(SELECT 1 FROM #Totals t WHERE t.SourceSystem=h.SourceSystem AND t.InvoiceId=h.InvoiceId);
+UPDATE h SET NetAmountOriginal=t.NetAmountOriginal,
+ VatAmountOriginal=t.VatAmountOriginal,
+ ShippingAmountOriginal=t.ShippingAmountOriginal,
+ NetAmountEUR=t.NetAmountEUR,
+ VatAmountEUR=t.VatAmountEUR,
+ ShippingAmountEUR=t.ShippingAmountEUR,
+ GrossAmountOriginal=t.GrossAmountOriginal,
+ AmountBeforeVatOriginal=t.AmountBeforeVatOriginal,
+ TotalAmountOriginal=t.TotalAmountOriginal,
+ GrossAmountEUR=t.GrossAmountEUR,
+ AmountBeforeVatEUR=t.AmountBeforeVatEUR,
+ TotalAmountEUR=t.TotalAmountEUR
+ FROM [$(MartDB)].dbo.FactInvoiceTotals h JOIN #Totals t ON t.SourceSystem=h.SourceSystem AND t.InvoiceId=h.InvoiceId
+ WHERE h.NetAmountOriginal<>t.NetAmountOriginal OR
+ h.VatAmountOriginal<>t.VatAmountOriginal OR
+ h.ShippingAmountOriginal<>t.ShippingAmountOriginal OR
+ h.NetAmountEUR<>t.NetAmountEUR OR
+ h.VatAmountEUR<>t.VatAmountEUR OR
+ h.ShippingAmountEUR<>t.ShippingAmountEUR OR
+ h.GrossAmountOriginal<>t.GrossAmountOriginal OR
+ h.AmountBeforeVatOriginal<>t.AmountBeforeVatOriginal OR
+ h.TotalAmountOriginal<>t.TotalAmountOriginal OR
+ h.GrossAmountEUR<>t.GrossAmountEUR OR
+ h.AmountBeforeVatEUR<>t.AmountBeforeVatEUR OR
+ h.TotalAmountEUR<>t.TotalAmountEUR;
+INSERT [$(MartDB)].dbo.FactInvoiceTotals (SourceSystem,InvoiceId,NetAmountOriginal,VatAmountOriginal,ShippingAmountOriginal,NetAmountEUR,VatAmountEUR,ShippingAmountEUR,GrossAmountOriginal,AmountBeforeVatOriginal,TotalAmountOriginal,GrossAmountEUR,AmountBeforeVatEUR,TotalAmountEUR)
+ SELECT t.* FROM #Totals t WHERE NOT EXISTS(SELECT 1 FROM [$(MartDB)].dbo.FactInvoiceTotals h WHERE t.SourceSystem=h.SourceSystem AND t.InvoiceId=h.InvoiceId);
+IF EXISTS (SELECT * FROM #Totals EXCEPT SELECT * FROM [$(MartDB)].dbo.FactInvoiceTotals)
+ THROW 51026,'Totais por fatura divergentes.',1;
 IF EXISTS(SELECT 1 FROM dq.AllocationLedger a LEFT JOIN [$(MartDB)].dbo.FactSales f ON f.SourceSystem=a.SourceSystem AND f.InvoiceLineId=a.InvoiceLineId WHERE a.BatchId=@b AND a.Decision='ACCEPT' AND (f.InvoiceLineId IS NULL OR f.NetAmountOriginal<>a.NetOriginal OR f.VatAmountOriginal<>a.VatOriginal OR f.ShippingAmountOriginal<>a.ShippingOriginal)) THROW 51020,'Reconciliacao da publicacao falhou.',1;
 IF EXISTS(
  SELECT 1 FROM dq.InvoiceDecision d

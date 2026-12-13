@@ -1,4 +1,4 @@
-﻿-- Desempenho mensal por funcionario
+﻿-- Desempenho mensal por funcionário
 SELECT e.[Department] AS [Employee_Department],
  e.[EmployeeName] AS [Employee_EmployeeName],
  d.[YearMonth] AS [Date_YearMonth],

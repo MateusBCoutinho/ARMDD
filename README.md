@@ -6,20 +6,20 @@ A Parte 2 implementa o Data Mart dimensional, a carga incremental em SSIS e as a
 
 ## Entregas
 
-- O ZIP `1201428_1230567.zip` contém o relatório final, o projeto SSIS, o projeto Power BI, os scripts, os mapeamentos e as evidências.
+- Para o Moodle, usar apenas `1201428_1230567.zip`, que contém o PDF e o projeto SSIS com as dependências de execução. Esta versão completa é para trabalho em grupo e inclui também Power BI, enunciado, origem, mapeamentos e evidências.
 - O enunciado indica 13/12/2026 às 23h59 como prazo da Parte 2 e a presença dos dois alunos na discussão.
 
 ## Arranque rápido
 
 - `Abrir-PowerBI.cmd` abre o projeto Power BI com as 20 análises e o snapshot incluído.
-- `Executar.cmd -Install` instala e executa a carga após configurar as bases no JSON. Use `Executar.cmd` nas cargas seguintes.
-- Os três diagramas UML do relatório estão em `parte2/docs/diagramas`. Os ficheiros `arquitetura.puml`, `modelo_dimensional.puml` e `cambio.puml` são editáveis em PlantUML. Para exportar, executar `java -jar plantuml.jar -charset UTF-8 -tsvg nome.puml`. O ZIP inclui os SVG e as versões vetoriais em PDF usadas na composição do relatório, em `parte1/latex/images`. A comparação das 37 faturas está em `parte2/evidence/comparacao_faturas.csv`.
+- Editar `parte2/config/projeto.json`, abrir `parte2/ssis/MoreRhythm.sln` por duplo clique, abrir `Main.dtsx` em SSIS Packages e premir F5. Consultar `LEIA-ME.txt`.
+- Os três diagramas UML do relatório estão em `parte2/docs/diagramas`. Os ficheiros `arquitetura.puml`, `modelo_dimensional.puml` e `cambio.puml` são editáveis em PlantUML. Para exportar, executar `java -jar plantuml.jar -charset UTF-8 -tsvg nome.puml`. A cópia completa inclui os SVG e as versões vetoriais em PDF usadas na composição do relatório, em `parte1/latex/images`. A comparação das 37 faturas está em `parte2/evidence/comparacao_faturas.csv`.
 
 ## Abrir as análises
 
 Abrir `parte2/powerbi/MoreRhythm.pbip` no Power BI Desktop para explorar as 20 páginas e o modelo semântico com o snapshot importado. Manter as pastas do relatório e do modelo semântico junto do ficheiro PBIP. Na primeira abertura, selecionar **Base > Atualizar** para carregar o snapshot incorporado.
 
-O parâmetro Power Query `UseSql=false` usa o snapshot incorporado, exportado do Data Mart real. Para atualizar de SQL Server, mudar `UseSql=true`, ajustar `ServerName` e `DatabaseName` em Transformar dados > Gerir parâmetros e atualizar. A ligação usa as credenciais Windows do utilizador. Não é necessário iniciar sessão no serviço Power BI para a avaliação local.
+O parâmetro Power Query `UseSql=false` usa o snapshot incorporado, exportado do Data Mart real. Para atualizar de SQL Server, mudar `UseSql=true`, confirmar `ServerName` e `DatabaseName` em Transformar dados > Gerir parâmetros e atualizar. A ligação usa as credenciais Windows do utilizador. Não é necessário iniciar sessão no serviço Power BI para a avaliação local.
 
 As contagens da carga revista encontram-se no relatório e em `parte2/evidence/production.json`. Os avisos são registados em `dq.Warning`. A auditoria de faturas está em `parte2/sql/auditoria_publicacao.sql`.
 
@@ -27,27 +27,23 @@ Para reproduzir uma análise na Vista de Consulta DAX do Power BI Desktop, copia
 
 ## Reproduzir SSIS
 
-Requisitos usados: Windows, motor SQL Server, runtime completo Integration Services de 64 bits (Standard, Developer ou superior), fornecedor OLE DB `MSOLEDBSQL`, `sqlcmd` e Windows PowerShell 5.1. Para editar e compilar, usar Visual Studio 2022 com a extensão SQL Server Integration Services Projects. O lançador está configurado para o runtime 17 de SQL Server 2025. O parâmetro `SsisRuntimeVersion` permite selecionar o runtime completo 16 quando instalado.
+Consultar os requisitos e o procedimento em `parte2/ssis/EXECUCAO.txt`. A primeira execução por F5 usa a localização da solução aberta e cria os destinos SQL. Manter `MoreRhythm.dtproj.user` junto do projeto. Este ficheiro define apenas o pacote de arranque. O PowerShell sincroniza os parâmetros do modelo Power BI quando este existe. O valor de `BatchSize` é relido em cada execução. A execução da solução pelo Visual Studio dispensa instalação prévia dos scripts SQL.
 
-1. Disponibilizar uma cópia da base MoreRhythm fornecida pelo docente numa instância SQL Server. A base original e os MDF/LDF não estão incluídos neste ZIP.
-2. Editar `parte2/config/projeto.json`: servidores e nomes das bases. Staging e mart têm de ser distintos da origem e entre si. Usar bases de destino novas para reproduzir a carga inicial; não apontar para outras bases de trabalho. A conta integrada precisa de ler a origem e criar/carregar os destinos.
-3. A partir da pasta extraída, executar:
+### Percurso para a demonstração
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\parte2\tools\Run.ps1 -Install
-```
-
-4. Para a carga incremental seguinte:
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\parte2\tools\Run.ps1
-```
-
-5. Abrir `parte2/ssis/MoreRhythm.sln` para inspecionar o projeto SSIS. No Data Flow `05b Validar linhas e resolver data` são visíveis o Derived Column, o Conditional Split e o Lookup de data. Para atualizar uma instalação anterior, executar `-Install -Build`. O pacote inclui as ligações de desenho da configuração do projeto. Noutro ambiente, ajustar o JSON, instalar as bases e reconstruir o pacote com `-Build -ValidateOnly` para atualizar as ligações no designer. A execução usa o launcher, que prepara as variáveis e a janela incremental. O `.ispac` compilado também está incluído.
+- Em Main.dtsx seguir os cinco Sequence Containers. As 34 tarefas e os cinco contentores do Control Flow e a tarefa de tratamento de erros têm DelayValidation=True.
+- Em 01 Extracao verificar a ligação retida e os nove fluxos que escrevem em raw.
+- Em 02 CalendarioCambio abrir a origem de ficheiro e as expressões de limpeza e separação. O ficheiro fornecido só contém o cabeçalho.
+- Em 03 Dimensoes abrir SCD2 DimCustomer. A ausência de correspondência cria um novo membro. Um hash T2 diferente pede nova versão. A rotina SQL aplica as cinco decisões em lote e trata as correções T1.
+- Em 04 Vendas seguir a validação de domínio, a resolução das nove chaves e as saídas sem correspondência. A publicação requer uma fatura completa.
+- Em 05 Publicacao observar a separação de inserções, alterações e linhas inalteradas. O SQL confirma os dois grãos factuais e a marca de sucesso na mesma transação.
+- No Power BI, comparar faturação e pagamento em A04. Usar A05 para navegar de categoria até produto e A18 para explicar a taxa efetiva.
 
 Os caminhos são resolvidos relativamente a `ProjectRoot`, que por omissão é a pasta `parte2`. O CSV de taxas contém apenas o cabeçalho, pois não foram fornecidas cotações GBP. EUR usa taxa 1. Para novas moedas, adicionar taxas verificadas com a versão configurada; o ficheiro de teste GBP não é usado na produção.
 
 ## Evidências e testes
+
+A validação desta entrega está em `parte2/evidence/validacao_final.json`. A bateria de integração e o perfil de produção documentam execuções anteriores à consolidação do pacote.
 
 - `parte2/evidence/integration_tests.json`: resultados dos testes de integração SSIS.
 - `parte2/evidence/visual_studio_build.log`: compilação do projeto sem erros.

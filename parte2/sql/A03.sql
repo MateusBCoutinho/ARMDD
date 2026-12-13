@@ -1,4 +1,4 @@
-﻿-- Quantidades por fornecedor e funcionario
+﻿-- Quantidades por fornecedor e funcionário
 SELECT s.[SupplierName] AS [Supplier_SupplierName],
  e.[EmployeeName] AS [Employee_EmployeeName],
  SUM(f.Quantity) AS [Quantidade]

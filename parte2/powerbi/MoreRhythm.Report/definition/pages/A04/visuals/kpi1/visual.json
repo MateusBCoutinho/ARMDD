@@ -24,11 +24,11 @@
                       "Entity": "FactSales"
                     }
                   },
-                  "Property": "A04 IVA EUR"
+                  "Property": "A04 IVA pago EUR"
                 }
               },
-              "queryRef": "FactSales.A04 IVA EUR",
-              "nativeQueryRef": "A04 IVA EUR"
+              "queryRef": "FactSales.A04 IVA pago EUR",
+              "nativeQueryRef": "A04 IVA pago EUR"
             }
           ]
         }
@@ -48,7 +48,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'IVA EUR'"
+                  "Value": "'IVA pago EUR'"
                 }
               }
             },

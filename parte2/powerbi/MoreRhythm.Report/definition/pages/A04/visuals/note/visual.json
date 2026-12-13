@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "O IVA corresponde às vendas faturadas em 2025. A origem não identifica o montante de imposto efetivamente entregue.",
+                    "value": "Vendas e IVA faturado pela data da fatura. IVA pago pela data de pagamento registada, sem inferir a entrega do imposto ao Estado.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

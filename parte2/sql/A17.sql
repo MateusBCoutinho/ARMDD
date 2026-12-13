@@ -1,4 +1,4 @@
-﻿-- Fornecedores e familias vendidas
+﻿-- Fornecedores e famílias vendidas
 SELECT s.[ZoneName] AS [Supplier_ZoneName],
  s.[SupplierName] AS [Supplier_SupplierName],
  p.[FamilyName] AS [Product_FamilyName],

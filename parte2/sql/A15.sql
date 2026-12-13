@@ -1,4 +1,4 @@
-﻿-- Preco medio ponderado por familia
+﻿-- Preço médio ponderado por família
 SELECT p.[FamilyName] AS [Product_FamilyName],
  p.[ProductName] AS [Product_ProductName],
  SUM(f.NetAmountEUR)/NULLIF(SUM(f.Quantity),0) AS [Preco medio ponderado EUR],

@@ -28,7 +28,8 @@
                 }
               },
               "queryRef": "DimSupplier.ZoneName",
-              "nativeQueryRef": "ZoneName"
+              "nativeQueryRef": "Zona do fornecedor",
+              "displayName": "Zona do fornecedor"
             },
             {
               "field": {
@@ -92,7 +93,8 @@
                 }
               },
               "queryRef": "DimCustomer.ZoneName",
-              "nativeQueryRef": "ZoneName"
+              "nativeQueryRef": "Zona do cliente",
+              "displayName": "Zona do cliente"
             },
             {
               "field": {

@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "A03",
-  "displayName": "A03 Quantidades por fornecedor e funcionario",
+  "displayName": "A03 Quantidades por fornecedor e funcionário",
   "displayOption": "FitToPage",
   "width": 1280,
   "height": 720

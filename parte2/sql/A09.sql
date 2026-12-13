@@ -1,4 +1,4 @@
-﻿-- Liquido por cliente e periodo
+﻿-- Líquido por cliente e período
 SELECT c.[ZoneName] AS [Customer_ZoneName],
  c.[CustomerName] AS [Customer_CustomerName],
  d.[YearQuarter] AS [Date_YearQuarter],

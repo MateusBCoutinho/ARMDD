@@ -1,0 +1,194 @@
+{
+  "zip": "1201428_1230567.zip",
+  "sha256": "e807ff7965e0e5ed5020bd89223da3718b2afe5b36236083d0ffb24ea3de5992",
+  "ambiente": "Visual Studio 2022, Main.dtsx, Start/F5 sem configuração prévia em consola, SQL Server local. Pasta e CSV renomeados, origem e destinos diferentes.",
+  "pacotes": 1,
+  "sequence_containers": 5,
+  "data_flows": 18,
+  "delay_validation": 40,
+  "destinos_batchsize": 41,
+  "batchsize_teste": 7,
+  "Teste_em_copia_de_trabalho": [
+    {
+      "lote": 1,
+      "estado": "SUCCESS",
+      "insercoes": 65,
+      "atualizacoes": 0
+    },
+    {
+      "lote": 2,
+      "estado": "SUCCESS",
+      "insercoes": 0,
+      "atualizacoes": 0
+    }
+  ],
+  "Teste_ZIP_Moodle": {
+    "estado": "SUCCESS",
+    "faturas": 23,
+    "linhas": 65,
+    "total_EUR": 30279.134
+  },
+  "comparacoes_SQL_DAX": [
+    {
+      "analysis": 1,
+      "status": "PASS",
+      "sql_rows": 21,
+      "dax_rows": 21,
+      "max_abs_difference": 0,
+      "errors": []
+    },
+    {
+      "analysis": 2,
+      "status": "PASS",
+      "sql_rows": 14,
+      "dax_rows": 14,
+      "max_abs_difference": 0,
+      "errors": []
+    },
+    {
+      "analysis": 3,
+      "status": "PASS",
+      "sql_rows": 17,
+      "dax_rows": 17,
+      "max_abs_difference": 0,
+      "errors": []
+    },
+    {
+      "analysis": 4,
+      "status": "PASS",
+      "sql_rows": 22,
+      "dax_rows": 22,
+      "max_abs_difference": 0,
+      "errors": []
+    },
+    {
+      "analysis": 5,
+      "status": "PASS",
+      "sql_rows": 52,
+      "dax_rows": 52,
+      "max_abs_difference": 0,
+      "errors": []
+    },
+    {
+      "analysis": 6,
+      "status": "PASS",
+      "sql_rows": 5,
+      "dax_rows": 5,
+      "max_abs_difference": 0,
+      "errors": []
+    },
+    {
+      "analysis": 7,
+      "status": "PASS",
+      "sql_rows": 63,
+      "dax_rows": 63,
+      "max_abs_difference": 0,
+      "errors": []
+    },
+    {
+      "analysis": 8,
+      "status": "PASS",
+      "sql_rows": 26,
+      "dax_rows": 26,
+      "max_abs_difference": 0,
+      "errors": []
+    },
+    {
+      "analysis": 9,
+      "status": "PASS",
+      "sql_rows": 17,
+      "dax_rows": 17,
+      "max_abs_difference": 0,
+      "errors": []
+    },
+    {
+      "analysis": 10,
+      "status": "PASS",
+      "sql_rows": 2,
+      "dax_rows": 2,
+      "max_abs_difference": 0,
+      "errors": []
+    },
+    {
+      "analysis": 11,
+      "status": "PASS",
+      "sql_rows": 5,
+      "dax_rows": 5,
+      "max_abs_difference": 0,
+      "errors": []
+    },
+    {
+      "analysis": 12,
+      "status": "PASS",
+      "sql_rows": 31,
+      "dax_rows": 31,
+      "max_abs_difference": 0,
+      "errors": []
+    },
+    {
+      "analysis": 13,
+      "status": "PASS",
+      "sql_rows": 14,
+      "dax_rows": 14,
+      "max_abs_difference": 6.666665512966574e-07,
+      "errors": []
+    },
+    {
+      "analysis": 14,
+      "status": "PASS",
+      "sql_rows": 13,
+      "dax_rows": 13,
+      "max_abs_difference": 3.469446951953614e-18,
+      "errors": []
+    },
+    {
+      "analysis": 15,
+      "status": "PASS",
+      "sql_rows": 31,
+      "dax_rows": 31,
+      "max_abs_difference": 0,
+      "errors": []
+    },
+    {
+      "analysis": 16,
+      "status": "PASS",
+      "sql_rows": 18,
+      "dax_rows": 18,
+      "max_abs_difference": 0,
+      "errors": []
+    },
+    {
+      "analysis": 17,
+      "status": "PASS",
+      "sql_rows": 13,
+      "dax_rows": 13,
+      "max_abs_difference": 0,
+      "errors": []
+    },
+    {
+      "analysis": 18,
+      "status": "PASS",
+      "sql_rows": 43,
+      "dax_rows": 43,
+      "max_abs_difference": 2.7755575615628914e-17,
+      "errors": []
+    },
+    {
+      "analysis": 19,
+      "status": "PASS",
+      "sql_rows": 10,
+      "dax_rows": 10,
+      "max_abs_difference": 9.395361175168482e-07,
+      "errors": []
+    },
+    {
+      "analysis": 20,
+      "status": "PASS",
+      "sql_rows": 5,
+      "dax_rows": 5,
+      "max_abs_difference": 6.666666649834951e-07,
+      "errors": []
+    }
+  ],
+  "limites": "Validação local. DAX no modelo importado do Power BI Desktop. O perfil e a bateria de integração históricos são anteriores à unificação do pacote."
+}

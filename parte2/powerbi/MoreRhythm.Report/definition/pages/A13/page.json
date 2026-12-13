@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "A13",
-  "displayName": "A13 Ticket medio por tipo de cliente",
+  "displayName": "A13 Valor médio por tipo de cliente",
   "displayOption": "FitToPage",
   "width": 1280,
   "height": 720

@@ -1,0 +1,19 @@
+{
+  "delay_validation_all_tasks": true,
+  "compiled_structure_matches": true,
+  "packages": {
+    "Main.dtsx": {
+      "tasks": 40,
+      "flows": 18,
+      "components": {
+        "Microsoft.OLEDBDestination": 41,
+        "Microsoft.OLEDBSource": 17,
+        "Microsoft.DerivedColumn": 2,
+        "Microsoft.FlatFileSource": 1,
+        "Microsoft.ConditionalSplit": 8,
+        "Microsoft.Lookup": 15,
+        "Microsoft.RowCount": 1
+      }
+    }
+  }
+}

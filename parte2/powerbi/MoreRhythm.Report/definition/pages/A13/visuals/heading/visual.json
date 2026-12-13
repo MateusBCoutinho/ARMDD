@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ticket medio por tipo de cliente",
+                    "value": "Valor médio por tipo de cliente",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "26pt",

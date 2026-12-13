@@ -17,6 +17,8 @@ UPDATE r SET SourceHash=HASHBYTES('SHA2_256',(SELECT r.[invoice_line_stamp_id] A
 
 DELETE work.SalesReady;
 DECLARE @dependency bit=0;
+-- Reevaluate dependencies after a failed batch, even when raw already saw the change.
+IF EXISTS(SELECT 1 FROM etl.Batch WHERE Status='FAILED' AND BatchId>ISNULL((SELECT MAX(BatchId) FROM etl.Batch WHERE Status='SUCCESS'),0)) SET @dependency=1;
 IF EXISTS(SELECT 1 FROM raw.Customer r OUTER APPLY(SELECT TOP(1) p.SourceHash FROM raw.Customer p WHERE p.SourceSystem=r.SourceSystem AND p.[number]=r.[number] AND p.BatchId<@b ORDER BY p.BatchId DESC,p.RawRowId DESC) p WHERE r.BatchId=@b AND (p.SourceHash IS NULL OR p.SourceHash<>r.SourceHash)) SET @dependency=1;
 IF EXISTS(SELECT 1 FROM raw.Product r OUTER APPLY(SELECT TOP(1) p.SourceHash FROM raw.Product p WHERE p.SourceSystem=r.SourceSystem AND p.[reference]=r.[reference] AND p.BatchId<@b ORDER BY p.BatchId DESC,p.RawRowId DESC) p WHERE r.BatchId=@b AND (p.SourceHash IS NULL OR p.SourceHash<>r.SourceHash)) SET @dependency=1;
 IF EXISTS(SELECT 1 FROM raw.Supplier r OUTER APPLY(SELECT TOP(1) p.SourceHash FROM raw.Supplier p WHERE p.SourceSystem=r.SourceSystem AND p.[number]=r.[number] AND p.BatchId<@b ORDER BY p.BatchId DESC,p.RawRowId DESC) p WHERE r.BatchId=@b AND (p.SourceHash IS NULL OR p.SourceHash<>r.SourceHash)) SET @dependency=1;

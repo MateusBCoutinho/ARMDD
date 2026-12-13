@@ -1,0 +1,2695 @@
+﻿[
+    {
+        "id":  1,
+        "dax":  "-- A01 Vendas por zona e categoria\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimCustomer\u0027[ZoneName],\r\n    \u0027DimProduct\u0027[CategoryName],\r\n    \"Vendas produtos com IVA EUR\", [A01 Vendas produtos com IVA EUR]\r\n)",
+        "row_count":  21,
+        "rows":  [
+                     {
+                         "Customer_ZoneName":  "Norte",
+                         "Product_CategoryName":  "Peças",
+                         "Vendas produtos com IVA EUR":  4.674
+                     },
+                     {
+                         "Customer_ZoneName":  "Norte",
+                         "Product_CategoryName":  "Cordas",
+                         "Vendas produtos com IVA EUR":  2088.54
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Product_CategoryName":  "Cordas",
+                         "Vendas produtos com IVA EUR":  6804.36
+                     },
+                     {
+                         "Customer_ZoneName":  "Sul",
+                         "Product_CategoryName":  "Cordas",
+                         "Vendas produtos com IVA EUR":  1923.72
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Product_CategoryName":  "Interface",
+                         "Vendas produtos com IVA EUR":  113.16
+                     },
+                     {
+                         "Customer_ZoneName":  "Sul",
+                         "Product_CategoryName":  "Interface",
+                         "Vendas produtos com IVA EUR":  113.16
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Product_CategoryName":  "Cases",
+                         "Vendas produtos com IVA EUR":  68.88
+                     },
+                     {
+                         "Customer_ZoneName":  "Sul",
+                         "Product_CategoryName":  "Cases",
+                         "Vendas produtos com IVA EUR":  68.88
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Product_CategoryName":  "Ar",
+                         "Vendas produtos com IVA EUR":  7826.49
+                     },
+                     {
+                         "Customer_ZoneName":  "Norte",
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Vendas produtos com IVA EUR":  341.94
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Vendas produtos com IVA EUR":  805.65
+                     },
+                     {
+                         "Customer_ZoneName":  "Sul",
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Vendas produtos com IVA EUR":  507.99
+                     },
+                     {
+                         "Customer_ZoneName":  "Norte",
+                         "Product_CategoryName":  "Membranas",
+                         "Vendas produtos com IVA EUR":  2183.25
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Product_CategoryName":  "Membranas",
+                         "Vendas produtos com IVA EUR":  2678.94
+                     },
+                     {
+                         "Customer_ZoneName":  "Sul",
+                         "Product_CategoryName":  "Membranas",
+                         "Vendas produtos com IVA EUR":  1108.23
+                     },
+                     {
+                         "Customer_ZoneName":  "Norte",
+                         "Product_CategoryName":  "Pilhas",
+                         "Vendas produtos com IVA EUR":  24.6
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Product_CategoryName":  "Pilhas",
+                         "Vendas produtos com IVA EUR":  23.37
+                     },
+                     {
+                         "Customer_ZoneName":  "Sul",
+                         "Product_CategoryName":  "Pilhas",
+                         "Vendas produtos com IVA EUR":  63.96
+                     },
+                     {
+                         "Customer_ZoneName":  "Norte",
+                         "Product_CategoryName":  "Leitor de Mp3",
+                         "Vendas produtos com IVA EUR":  2675.25
+                     },
+                     {
+                         "Customer_ZoneName":  "Sul",
+                         "Product_CategoryName":  "Leitor de Mp3",
+                         "Vendas produtos com IVA EUR":  125.46
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Product_CategoryName":  "Leitor de Cd",
+                         "Vendas produtos com IVA EUR":  125.46
+                     }
+                 ]
+    },
+    {
+        "id":  2,
+        "dax":  "-- A02 Frete por cidade e família\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimCustomer\u0027[City],\r\n    \u0027DimProduct\u0027[FamilyName],\r\n    \"Frete EUR\", [A02 Frete EUR]\r\n)",
+        "row_count":  14,
+        "rows":  [
+                     {
+                         "Customer_City":  "Campolide",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o ar",
+                         "Frete EUR":  29.375
+                     },
+                     {
+                         "Customer_City":  "Santarém",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o ar",
+                         "Frete EUR":  29.375
+                     },
+                     {
+                         "Customer_City":  "Bairro Agro-tuela",
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório são cordas",
+                         "Frete EUR":  30.95
+                     },
+                     {
+                         "Customer_City":  "Santarém",
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório são cordas",
+                         "Frete EUR":  38.25
+                     },
+                     {
+                         "Customer_City":  "Alfragide",
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório são cordas",
+                         "Frete EUR":  17
+                     },
+                     {
+                         "Customer_City":  "Bairro Além do Rio",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "Frete EUR":  1.775
+                     },
+                     {
+                         "Customer_City":  "Almodena",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "Frete EUR":  3.35
+                     },
+                     {
+                         "Customer_City":  "Bairro Agro-tuela",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "Frete EUR":  1.35
+                     },
+                     {
+                         "Customer_City":  "Campolide",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "Frete EUR":  1.2
+                     },
+                     {
+                         "Customer_City":  "Alfragide",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "Frete EUR":  2.7
+                     },
+                     {
+                         "Customer_City":  "Bairro Além do Rio",
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório é uma membrana retesada",
+                         "Frete EUR":  17
+                     },
+                     {
+                         "Customer_City":  "Santarém",
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório é uma membrana retesada",
+                         "Frete EUR":  4.7
+                     },
+                     {
+                         "Customer_City":  "Almodena",
+                         "Product_FamilyName":  "Artigos de Pilhas",
+                         "Frete EUR":  0.5
+                     },
+                     {
+                         "Customer_City":  "Alfragide",
+                         "Product_FamilyName":  "Artigos de Pilhas",
+                         "Frete EUR":  1.3
+                     }
+                 ]
+    },
+    {
+        "id":  3,
+        "dax":  "-- A03 Quantidades por fornecedor e funcionário\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimSupplier\u0027[SupplierName],\r\n    \u0027DimEmployee\u0027[EmployeeName],\r\n    \"Quantidade\", [A03 Quantidade]\r\n)",
+        "row_count":  17,
+        "rows":  [
+                     {
+                         "Supplier_SupplierName":  "FaroInstrumentos II",
+                         "Employee_EmployeeName":  "Jorge Junqueira",
+                         "Quantidade":  9
+                     },
+                     {
+                         "Supplier_SupplierName":  "MusiCarlos, Audio lda",
+                         "Employee_EmployeeName":  "Jorge Junqueira",
+                         "Quantidade":  13
+                     },
+                     {
+                         "Supplier_SupplierName":  "Bruno Silva Matos",
+                         "Employee_EmployeeName":  "Jorge Junqueira",
+                         "Quantidade":  52
+                     },
+                     {
+                         "Supplier_SupplierName":  "FaroInstrumentos",
+                         "Employee_EmployeeName":  "Jorge Junqueira",
+                         "Quantidade":  11
+                     },
+                     {
+                         "Supplier_SupplierName":  "FaroInstrumentos",
+                         "Employee_EmployeeName":  "Francisco Miguel Gamito",
+                         "Quantidade":  5
+                     },
+                     {
+                         "Supplier_SupplierName":  "FaroInstrumentos II",
+                         "Employee_EmployeeName":  "Sara Sofia Ramos",
+                         "Quantidade":  4
+                     },
+                     {
+                         "Supplier_SupplierName":  "MusiCarlos, Audio lda",
+                         "Employee_EmployeeName":  "Sara Sofia Ramos",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Supplier_SupplierName":  "Fernando Martins",
+                         "Employee_EmployeeName":  "Sara Sofia Ramos",
+                         "Quantidade":  3
+                     },
+                     {
+                         "Supplier_SupplierName":  "Bruno Silva Matos",
+                         "Employee_EmployeeName":  "Sara Sofia Ramos",
+                         "Quantidade":  27
+                     },
+                     {
+                         "Supplier_SupplierName":  "FaroInstrumentos",
+                         "Employee_EmployeeName":  "Sara Sofia Ramos",
+                         "Quantidade":  9
+                     },
+                     {
+                         "Supplier_SupplierName":  "FaroInstrumentos",
+                         "Employee_EmployeeName":  "Nuno Gama Pinto",
+                         "Quantidade":  4
+                     },
+                     {
+                         "Supplier_SupplierName":  "MusiCarlos, Audio lda",
+                         "Employee_EmployeeName":  "Carminda Sofia Costa das Neves",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Supplier_SupplierName":  "FaroInstrumentos",
+                         "Employee_EmployeeName":  "Carminda Sofia Costa das Neves",
+                         "Quantidade":  15
+                     },
+                     {
+                         "Supplier_SupplierName":  "FaroInstrumentos II",
+                         "Employee_EmployeeName":  "Elvira Cristina P. Andrade",
+                         "Quantidade":  5
+                     },
+                     {
+                         "Supplier_SupplierName":  "MusiCarlos, Audio lda",
+                         "Employee_EmployeeName":  "Elvira Cristina P. Andrade",
+                         "Quantidade":  6
+                     },
+                     {
+                         "Supplier_SupplierName":  "Bruno Silva Matos",
+                         "Employee_EmployeeName":  "Elvira Cristina P. Andrade",
+                         "Quantidade":  4
+                     },
+                     {
+                         "Supplier_SupplierName":  "FaroInstrumentos",
+                         "Employee_EmployeeName":  "Elvira Cristina P. Andrade",
+                         "Quantidade":  2
+                     }
+                 ]
+    },
+    {
+        "id":  4,
+        "dax":  "-- A04 Vendas e IVA por cliente e funcionário\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimCustomer\u0027[CustomerName],\r\n    \u0027DimEmployee\u0027[EmployeeName],\r\n    \"Vendas sem IVA EUR\", [A04 Vendas sem IVA EUR],\r\n    \"IVA pago EUR\", [A04 IVA pago EUR],\r\n    \"IVA faturado EUR\", [A04 IVA faturado EUR]\r\n)",
+        "row_count":  22,
+        "rows":  [
+                     {
+                         "Customer_CustomerName":  "Ritmos Quentes, lda",
+                         "Employee_EmployeeName":  "Jorge Junqueira",
+                         "Vendas sem IVA EUR":  1555,
+                         "IVA pago EUR":  357.65,
+                         "IVA faturado EUR":  357.65
+                     },
+                     {
+                         "Customer_CustomerName":  "Eira e Beira, lda",
+                         "Employee_EmployeeName":  "Jorge Junqueira",
+                         "Vendas sem IVA EUR":  376,
+                         "IVA pago EUR":  86.48,
+                         "IVA faturado EUR":  86.48
+                     },
+                     {
+                         "Customer_CustomerName":  "La Musical Fashion",
+                         "Employee_EmployeeName":  "Jorge Junqueira",
+                         "Vendas sem IVA EUR":  840,
+                         "IVA pago EUR":  193.2,
+                         "IVA faturado EUR":  193.2
+                     },
+                     {
+                         "Customer_CustomerName":  "Sons e Ritmos",
+                         "Employee_EmployeeName":  "Jorge Junqueira",
+                         "Vendas sem IVA EUR":  237,
+                         "IVA pago EUR":  54.51,
+                         "IVA faturado EUR":  54.51
+                     },
+                     {
+                         "Customer_CustomerName":  "Eira e Beira, lda",
+                         "Employee_EmployeeName":  "Francisco Miguel Gamito",
+                         "Vendas sem IVA EUR":  72,
+                         "IVA pago EUR":  16.56,
+                         "IVA faturado EUR":  16.56
+                     },
+                     {
+                         "Customer_CustomerName":  "Orquestra de Vila Real",
+                         "Employee_EmployeeName":  "Sara Sofia Ramos",
+                         "Vendas sem IVA EUR":  2329,
+                         "IVA pago EUR":  535.67,
+                         "IVA faturado EUR":  535.67
+                     },
+                     {
+                         "Customer_CustomerName":  "Loja de Instrumentos, lda",
+                         "Employee_EmployeeName":  "Sara Sofia Ramos",
+                         "Vendas sem IVA EUR":  3.8,
+                         "IVA pago EUR":  0.874,
+                         "IVA faturado EUR":  0.874
+                     },
+                     {
+                         "Customer_CustomerName":  "Albertino Maciel",
+                         "Employee_EmployeeName":  "Sara Sofia Ramos",
+                         "Vendas sem IVA EUR":  2058,
+                         "IVA pago EUR":  473.34,
+                         "IVA faturado EUR":  473.34
+                     },
+                     {
+                         "Customer_CustomerName":  "Supermercados Gota Doce, S.A.",
+                         "Employee_EmployeeName":  "Sara Sofia Ramos",
+                         "Vendas sem IVA EUR":  128,
+                         "IVA pago EUR":  29.44,
+                         "IVA faturado EUR":  29.44
+                     },
+                     {
+                         "Customer_CustomerName":  "Marisa Filipa Neves Lousa",
+                         "Employee_EmployeeName":  "Sara Sofia Ramos",
+                         "Vendas sem IVA EUR":  774,
+                         "IVA pago EUR":  178.02,
+                         "IVA faturado EUR":  178.02
+                     },
+                     {
+                         "Customer_CustomerName":  "Supermercados Gota Doce, S.A.",
+                         "Employee_EmployeeName":  "Nuno Gama Pinto",
+                         "Vendas sem IVA EUR":  1223,
+                         "IVA pago EUR":  281.29,
+                         "IVA faturado EUR":  281.29
+                     },
+                     {
+                         "Customer_CustomerName":  "Sons e Ritmos",
+                         "Employee_EmployeeName":  "Nuno Gama Pinto",
+                         "Vendas sem IVA EUR":  268,
+                         "IVA pago EUR":  61.64,
+                         "IVA faturado EUR":  61.64
+                     },
+                     {
+                         "Customer_CustomerName":  "Ritmos Quentes, lda",
+                         "Employee_EmployeeName":  "Carminda Sofia Costa das Neves",
+                         "Vendas sem IVA EUR":  751,
+                         "IVA pago EUR":  172.73,
+                         "IVA faturado EUR":  172.73
+                     },
+                     {
+                         "Customer_CustomerName":  "Orquestra de Vila Real",
+                         "Employee_EmployeeName":  "Carminda Sofia Costa das Neves",
+                         "Vendas sem IVA EUR":  19,
+                         "IVA pago EUR":  4.37,
+                         "IVA faturado EUR":  4.37
+                     },
+                     {
+                         "Customer_CustomerName":  "Fernando Martins",
+                         "Employee_EmployeeName":  "Carminda Sofia Costa das Neves",
+                         "Vendas sem IVA EUR":  1454,
+                         "IVA pago EUR":  334.42,
+                         "IVA faturado EUR":  334.42
+                     },
+                     {
+                         "Customer_CustomerName":  "Gosto pela Música",
+                         "Employee_EmployeeName":  "Carminda Sofia Costa das Neves",
+                         "Vendas sem IVA EUR":  2893,
+                         "IVA pago EUR":  665.39,
+                         "IVA faturado EUR":  665.39
+                     },
+                     {
+                         "Customer_CustomerName":  "Hora a Hora, lda",
+                         "Employee_EmployeeName":  "Carminda Sofia Costa das Neves",
+                         "Vendas sem IVA EUR":  1835,
+                         "IVA pago EUR":  422.05,
+                         "IVA faturado EUR":  422.05
+                     },
+                     {
+                         "Customer_CustomerName":  "Loja de Instrumentos, lda",
+                         "Employee_EmployeeName":  "Elvira Cristina P. Andrade",
+                         "Vendas sem IVA EUR":  1292,
+                         "IVA pago EUR":  297.16,
+                         "IVA faturado EUR":  297.16
+                     },
+                     {
+                         "Customer_CustomerName":  "Albertino Maciel",
+                         "Employee_EmployeeName":  "Elvira Cristina P. Andrade",
+                         "Vendas sem IVA EUR":  816,
+                         "IVA pago EUR":  187.68,
+                         "IVA faturado EUR":  187.68
+                     },
+                     {
+                         "Customer_CustomerName":  "Bernardo Santiago",
+                         "Employee_EmployeeName":  "Elvira Cristina P. Andrade",
+                         "Vendas sem IVA EUR":  1044,
+                         "IVA pago EUR":  240.12,
+                         "IVA faturado EUR":  240.12
+                     },
+                     {
+                         "Customer_CustomerName":  "Rancho Folclórico da Beira Baixa",
+                         "Employee_EmployeeName":  "Elvira Cristina P. Andrade",
+                         "Vendas sem IVA EUR":  3879,
+                         "IVA pago EUR":  892.17,
+                         "IVA faturado EUR":  892.17
+                     },
+                     {
+                         "Customer_CustomerName":  "Gosto pela Música",
+                         "Employee_EmployeeName":  "Elvira Cristina P. Andrade",
+                         "Vendas sem IVA EUR":  280,
+                         "IVA pago EUR":  64.4,
+                         "IVA faturado EUR":  64.4
+                     }
+                 ]
+    },
+    {
+        "id":  5,
+        "dax":  "-- A05 Vendas no último dia de cada mês\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimProduct\u0027[CategoryName],\r\n    \u0027DimProduct\u0027[ProductName],\r\n    \u0027DimDate\u0027[YearMonth],\r\n    \"Vendas produtos com IVA EUR\", [A05 Vendas produtos com IVA EUR]\r\n)",
+        "row_count":  52,
+        "rows":  [
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Guitarra portuguesa",
+                         "Date_YearMonth":  202501,
+                         "Vendas produtos com IVA EUR":  836.4
+                     },
+                     {
+                         "Product_CategoryName":  "Cases",
+                         "Product_ProductName":  "Caixa para Guitarras",
+                         "Date_YearMonth":  202501,
+                         "Vendas produtos com IVA EUR":  68.88
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Rabeca chuleira",
+                         "Date_YearMonth":  202501,
+                         "Vendas produtos com IVA EUR":  1626.06
+                     },
+                     {
+                         "Product_CategoryName":  "Ar",
+                         "Product_ProductName":  "Acordeon gaita sanfona minuano 40 baixos",
+                         "Date_YearMonth":  202501,
+                         "Vendas produtos com IVA EUR":  3045.48
+                     },
+                     {
+                         "Product_CategoryName":  "Ar",
+                         "Product_ProductName":  "Acordeon gaita sanfona minuano 120 baixos",
+                         "Date_YearMonth":  202501,
+                         "Vendas produtos com IVA EUR":  1725.69
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Ferrinhos",
+                         "Date_YearMonth":  202501,
+                         "Vendas produtos com IVA EUR":  166.05
+                     },
+                     {
+                         "Product_CategoryName":  "Leitor de Mp3",
+                         "Product_ProductName":  "Leitor de mp3 gmini xs 100",
+                         "Date_YearMonth":  202501,
+                         "Vendas produtos com IVA EUR":  125.46
+                     },
+                     {
+                         "Product_CategoryName":  "Ar",
+                         "Product_ProductName":  "Gaita de foles",
+                         "Date_YearMonth":  202502,
+                         "Vendas produtos com IVA EUR":  2890.5
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Viola toeira",
+                         "Date_YearMonth":  202502,
+                         "Vendas produtos com IVA EUR":  1284.12
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Viola de arame",
+                         "Date_YearMonth":  202502,
+                         "Vendas produtos com IVA EUR":  597.78
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Product_ProductName":  "Caixa e tamboril",
+                         "Date_YearMonth":  202502,
+                         "Vendas produtos com IVA EUR":  231.24
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Product_ProductName":  "Bombos",
+                         "Date_YearMonth":  202503,
+                         "Vendas produtos com IVA EUR":  190.65
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Product_ProductName":  "Caixa e tamboril",
+                         "Date_YearMonth":  202503,
+                         "Vendas produtos com IVA EUR":  1618.68
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Cordas para guitarras",
+                         "Date_YearMonth":  202503,
+                         "Vendas produtos com IVA EUR":  905.28
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Ferrinhos",
+                         "Date_YearMonth":  202502,
+                         "Vendas produtos com IVA EUR":  265.68
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Matracas",
+                         "Date_YearMonth":  202502,
+                         "Vendas produtos com IVA EUR":  157.44
+                     },
+                     {
+                         "Product_CategoryName":  "Pilhas",
+                         "Product_ProductName":  "Pilha zinco-carbono r14",
+                         "Date_YearMonth":  202502,
+                         "Vendas produtos com IVA EUR":  24.6
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Guitarra portuguesa",
+                         "Date_YearMonth":  202502,
+                         "Vendas produtos com IVA EUR":  1672.8
+                     },
+                     {
+                         "Product_CategoryName":  "Pilhas",
+                         "Product_ProductName":  "Pilha alcalina lr6",
+                         "Date_YearMonth":  202502,
+                         "Vendas produtos com IVA EUR":  63.96
+                     },
+                     {
+                         "Product_CategoryName":  "Peças",
+                         "Product_ProductName":  "Fusivel duplo",
+                         "Date_YearMonth":  202501,
+                         "Vendas produtos com IVA EUR":  2.46
+                     },
+                     {
+                         "Product_CategoryName":  "Peças",
+                         "Product_ProductName":  "Fusivel master",
+                         "Date_YearMonth":  202501,
+                         "Vendas produtos com IVA EUR":  1.23
+                     },
+                     {
+                         "Product_CategoryName":  "Peças",
+                         "Product_ProductName":  "Fusivel simples",
+                         "Date_YearMonth":  202501,
+                         "Vendas produtos com IVA EUR":  0.984
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Viola amarantina",
+                         "Date_YearMonth":  202502,
+                         "Vendas produtos com IVA EUR":  686.34
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Product_ProductName":  "Adufe",
+                         "Date_YearMonth":  202502,
+                         "Vendas produtos com IVA EUR":  645.75
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Product_ProductName":  "Bombos",
+                         "Date_YearMonth":  202502,
+                         "Vendas produtos com IVA EUR":  190.65
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Búzios",
+                         "Date_YearMonth":  202502,
+                         "Vendas produtos com IVA EUR":  87.33
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Gaita de amolador",
+                         "Date_YearMonth":  202503,
+                         "Vendas produtos com IVA EUR":  44.28
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Gaita de palhas",
+                         "Date_YearMonth":  202503,
+                         "Vendas produtos com IVA EUR":  8.61
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Matracas",
+                         "Date_YearMonth":  202503,
+                         "Vendas produtos com IVA EUR":  59.04
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Product_ProductName":  "Adufe",
+                         "Date_YearMonth":  202503,
+                         "Vendas produtos com IVA EUR":  1291.5
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Castanholas",
+                         "Date_YearMonth":  202503,
+                         "Vendas produtos com IVA EUR":  34.44
+                     },
+                     {
+                         "Product_CategoryName":  "Interface",
+                         "Product_ProductName":  "Formas para guitarras",
+                         "Date_YearMonth":  202503,
+                         "Vendas produtos com IVA EUR":  113.16
+                     },
+                     {
+                         "Product_CategoryName":  "Pilhas",
+                         "Product_ProductName":  "Pilha alcalina lr6",
+                         "Date_YearMonth":  202503,
+                         "Vendas produtos com IVA EUR":  9.84
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Búzios",
+                         "Date_YearMonth":  202503,
+                         "Vendas produtos com IVA EUR":  349.32
+                     },
+                     {
+                         "Product_CategoryName":  "Pilhas",
+                         "Product_ProductName":  "Pilha zinco-carbono r14",
+                         "Date_YearMonth":  202503,
+                         "Vendas produtos com IVA EUR":  3.69
+                     },
+                     {
+                         "Product_CategoryName":  "Ar",
+                         "Product_ProductName":  "Flauta",
+                         "Date_YearMonth":  202503,
+                         "Vendas produtos com IVA EUR":  82.41
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Ferrinhos",
+                         "Date_YearMonth":  202503,
+                         "Vendas produtos com IVA EUR":  66.42
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Búzios",
+                         "Date_YearMonth":  202504,
+                         "Vendas produtos com IVA EUR":  349.32
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Product_ProductName":  "Caixa e tamboril",
+                         "Date_YearMonth":  202504,
+                         "Vendas produtos com IVA EUR":  1156.2
+                     },
+                     {
+                         "Product_CategoryName":  "Leitor de Cd",
+                         "Product_ProductName":  "Leitor de cd cdp 5300",
+                         "Date_YearMonth":  202504,
+                         "Vendas produtos com IVA EUR":  125.46
+                     },
+                     {
+                         "Product_CategoryName":  "Pilhas",
+                         "Product_ProductName":  "Pilha zinco-carbono r20",
+                         "Date_YearMonth":  202504,
+                         "Vendas produtos com IVA EUR":  9.84
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Viola de arame",
+                         "Date_YearMonth":  202504,
+                         "Vendas produtos com IVA EUR":  597.78
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Viola amarantina",
+                         "Date_YearMonth":  202504,
+                         "Vendas produtos com IVA EUR":  686.34
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Castanholas",
+                         "Date_YearMonth":  202504,
+                         "Vendas produtos com IVA EUR":  34.44
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Cordas para guitarras",
+                         "Date_YearMonth":  202504,
+                         "Vendas produtos com IVA EUR":  113.16
+                     },
+                     {
+                         "Product_CategoryName":  "Interface",
+                         "Product_ProductName":  "Formas para guitarras",
+                         "Date_YearMonth":  202504,
+                         "Vendas produtos com IVA EUR":  113.16
+                     },
+                     {
+                         "Product_CategoryName":  "Cases",
+                         "Product_ProductName":  "Caixa para Guitarras",
+                         "Date_YearMonth":  202504,
+                         "Vendas produtos com IVA EUR":  68.88
+                     },
+                     {
+                         "Product_CategoryName":  "Ar",
+                         "Product_ProductName":  "Flauta",
+                         "Date_YearMonth":  202504,
+                         "Vendas produtos com IVA EUR":  82.41
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Ferrinhos",
+                         "Date_YearMonth":  202504,
+                         "Vendas produtos com IVA EUR":  33.21
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Guitarra portuguesa",
+                         "Date_YearMonth":  202504,
+                         "Vendas produtos com IVA EUR":  836.4
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Product_ProductName":  "Adufe",
+                         "Date_YearMonth":  202504,
+                         "Vendas produtos com IVA EUR":  645.75
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Cavaquinho",
+                         "Date_YearMonth":  202504,
+                         "Vendas produtos com IVA EUR":  974.16
+                     }
+                 ]
+    },
+    {
+        "id":  6,
+        "dax":  "-- A06 Norte na semana ISO 14\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimProduct\u0027[FamilyName],\r\n    \u0027DimProduct\u0027[ProductName],\r\n    \"Vendas produtos com IVA EUR\", [A06 Vendas produtos com IVA EUR]\r\n)",
+        "row_count":  5,
+        "rows":  [
+                     {
+                         "Product_FamilyName":  "Acessórios",
+                         "Product_ProductName":  "Cordas para guitarras",
+                         "Vendas produtos com IVA EUR":  565.8
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "Product_ProductName":  "Gaita de amolador",
+                         "Vendas produtos com IVA EUR":  14.76
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "Product_ProductName":  "Gaita de palhas",
+                         "Vendas produtos com IVA EUR":  8.61
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório é uma membrana retesada",
+                         "Product_ProductName":  "Caixa e tamboril",
+                         "Vendas produtos com IVA EUR":  1156.2
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório é uma membrana retesada",
+                         "Product_ProductName":  "Bombos",
+                         "Vendas produtos com IVA EUR":  190.65
+                     }
+                 ]
+    },
+    {
+        "id":  7,
+        "dax":  "-- A07 Quantidades no primeiro quadrimestre\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimCustomer\u0027[CustomerType],\r\n    \u0027DimCustomer\u0027[CustomerName],\r\n    \u0027DimProduct\u0027[ProductName],\r\n    \"Quantidade\", [A07 Quantidade]\r\n)",
+        "row_count":  63,
+        "rows":  [
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Albertino Maciel",
+                         "Product_ProductName":  "Guitarra portuguesa",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Albertino Maciel",
+                         "Product_ProductName":  "Caixa para Guitarras",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Albertino Maciel",
+                         "Product_ProductName":  "Rabeca chuleira",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Rancho Folclórico da Beira Baixa",
+                         "Product_ProductName":  "Acordeon gaita sanfona minuano 40 baixos",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Rancho Folclórico da Beira Baixa",
+                         "Product_ProductName":  "Acordeon gaita sanfona minuano 120 baixos",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Sons e Ritmos",
+                         "Product_ProductName":  "Ferrinhos",
+                         "Quantidade":  5
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Sons e Ritmos",
+                         "Product_ProductName":  "Leitor de mp3 gmini xs 100",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Gosto pela Música",
+                         "Product_ProductName":  "Gaita de foles",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Gosto pela Música",
+                         "Product_ProductName":  "Viola toeira",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Gosto pela Música",
+                         "Product_ProductName":  "Viola de arame",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Gosto pela Música",
+                         "Product_ProductName":  "Caixa e tamboril",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Ritmos Quentes, lda",
+                         "Product_ProductName":  "Bombos",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Ritmos Quentes, lda",
+                         "Product_ProductName":  "Caixa e tamboril",
+                         "Quantidade":  5
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Ritmos Quentes, lda",
+                         "Product_ProductName":  "Cordas para guitarras",
+                         "Quantidade":  10
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Orquestra de Vila Real",
+                         "Product_ProductName":  "Ferrinhos",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Orquestra de Vila Real",
+                         "Product_ProductName":  "Matracas",
+                         "Quantidade":  5
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Orquestra de Vila Real",
+                         "Product_ProductName":  "Pilha zinco-carbono r14",
+                         "Quantidade":  20
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "La Musical Fashion",
+                         "Product_ProductName":  "Guitarra portuguesa",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "La Musical Fashion",
+                         "Product_ProductName":  "Ferrinhos",
+                         "Quantidade":  4
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "La Musical Fashion",
+                         "Product_ProductName":  "Pilha alcalina lr6",
+                         "Quantidade":  52
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Supermercados Gota Doce, S.A.",
+                         "Product_ProductName":  "Gaita de foles",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Supermercados Gota Doce, S.A.",
+                         "Product_ProductName":  "Matracas",
+                         "Quantidade":  3
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Loja de Instrumentos, lda",
+                         "Product_ProductName":  "Fusivel duplo",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Loja de Instrumentos, lda",
+                         "Product_ProductName":  "Fusivel master",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Loja de Instrumentos, lda",
+                         "Product_ProductName":  "Fusivel simples",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Loja de Instrumentos, lda",
+                         "Product_ProductName":  "Viola amarantina",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Loja de Instrumentos, lda",
+                         "Product_ProductName":  "Ferrinhos",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Loja de Instrumentos, lda",
+                         "Product_ProductName":  "Guitarra portuguesa",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Ritmos Quentes, lda",
+                         "Product_ProductName":  "Adufe",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Ritmos Quentes, lda",
+                         "Product_ProductName":  "Búzios",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Orquestra de Vila Real",
+                         "Product_ProductName":  "Gaita de amolador",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Orquestra de Vila Real",
+                         "Product_ProductName":  "Gaita de palhas",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Eira e Beira, lda",
+                         "Product_ProductName":  "Matracas",
+                         "Quantidade":  3
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Eira e Beira, lda",
+                         "Product_ProductName":  "Gaita de amolador",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Fernando Martins",
+                         "Product_ProductName":  "Adufe",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Fernando Martins",
+                         "Product_ProductName":  "Caixa e tamboril",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Fernando Martins",
+                         "Product_ProductName":  "Castanholas",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Gosto pela Música",
+                         "Product_ProductName":  "Cordas para guitarras",
+                         "Quantidade":  4
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Gosto pela Música",
+                         "Product_ProductName":  "Formas para guitarras",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Gosto pela Música",
+                         "Product_ProductName":  "Pilha alcalina lr6",
+                         "Quantidade":  4
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Eira e Beira, lda",
+                         "Product_ProductName":  "Búzios",
+                         "Quantidade":  4
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Eira e Beira, lda",
+                         "Product_ProductName":  "Cordas para guitarras",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Supermercados Gota Doce, S.A.",
+                         "Product_ProductName":  "Pilha alcalina lr6",
+                         "Quantidade":  4
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Supermercados Gota Doce, S.A.",
+                         "Product_ProductName":  "Pilha zinco-carbono r14",
+                         "Quantidade":  3
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Supermercados Gota Doce, S.A.",
+                         "Product_ProductName":  "Flauta",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Supermercados Gota Doce, S.A.",
+                         "Product_ProductName":  "Ferrinhos",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Albertino Maciel",
+                         "Product_ProductName":  "Búzios",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Albertino Maciel",
+                         "Product_ProductName":  "Caixa e tamboril",
+                         "Quantidade":  3
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Albertino Maciel",
+                         "Product_ProductName":  "Leitor de cd cdp 5300",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Albertino Maciel",
+                         "Product_ProductName":  "Pilha zinco-carbono r20",
+                         "Quantidade":  4
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Bernardo Santiago",
+                         "Product_ProductName":  "Viola de arame",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Bernardo Santiago",
+                         "Product_ProductName":  "Viola amarantina",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Sons e Ritmos",
+                         "Product_ProductName":  "Castanholas",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Sons e Ritmos",
+                         "Product_ProductName":  "Cordas para guitarras",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Sons e Ritmos",
+                         "Product_ProductName":  "Formas para guitarras",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Sons e Ritmos",
+                         "Product_ProductName":  "Caixa para Guitarras",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Funcionário",
+                         "Customer_CustomerName":  "Marisa Filipa Neves Lousa",
+                         "Product_ProductName":  "Flauta",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Funcionário",
+                         "Customer_CustomerName":  "Marisa Filipa Neves Lousa",
+                         "Product_ProductName":  "Ferrinhos",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Funcionário",
+                         "Customer_CustomerName":  "Marisa Filipa Neves Lousa",
+                         "Product_ProductName":  "Guitarra portuguesa",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Hora a Hora, lda",
+                         "Product_ProductName":  "Adufe",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Hora a Hora, lda",
+                         "Product_ProductName":  "Búzios",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Hora a Hora, lda",
+                         "Product_ProductName":  "Caixa e tamboril",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Hora a Hora, lda",
+                         "Product_ProductName":  "Cavaquinho",
+                         "Quantidade":  2
+                     }
+                 ]
+    },
+    {
+        "id":  8,
+        "dax":  "-- A08 IVA na primavera\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimCustomer\u0027[City],\r\n    \u0027DimProduct\u0027[FamilyName],\r\n    \"IVA EUR\", [A08 IVA EUR]\r\n)",
+        "row_count":  26,
+        "rows":  [
+                     {
+                         "Customer_City":  "Bairro Além do Rio",
+                         "Product_FamilyName":  "Acessórios",
+                         "IVA EUR":  105.8
+                     },
+                     {
+                         "Customer_City":  "Abrantes",
+                         "Product_FamilyName":  "Acessórios",
+                         "IVA EUR":  21.16
+                     },
+                     {
+                         "Customer_City":  "Santarém",
+                         "Product_FamilyName":  "Acessórios",
+                         "IVA EUR":  63.48
+                     },
+                     {
+                         "Customer_City":  "Albufeira",
+                         "Product_FamilyName":  "Acessórios",
+                         "IVA EUR":  55.2
+                     },
+                     {
+                         "Customer_City":  "Campolide",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o ar",
+                         "IVA EUR":  15.41
+                     },
+                     {
+                         "Customer_City":  "Vila de Rei",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o ar",
+                         "IVA EUR":  15.41
+                     },
+                     {
+                         "Customer_City":  "Lisboa",
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório são cordas",
+                         "IVA EUR":  240.12
+                     },
+                     {
+                         "Customer_City":  "Vila de Rei",
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório são cordas",
+                         "IVA EUR":  156.4
+                     },
+                     {
+                         "Customer_City":  "Quarteira",
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório são cordas",
+                         "IVA EUR":  182.16
+                     },
+                     {
+                         "Customer_City":  "Almodena",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "IVA EUR":  4.37
+                     },
+                     {
+                         "Customer_City":  "A-dos-Bispos",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "IVA EUR":  32.66
+                     },
+                     {
+                         "Customer_City":  "Campolide",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "IVA EUR":  12.42
+                     },
+                     {
+                         "Customer_City":  "Abrantes",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "IVA EUR":  81.88
+                     },
+                     {
+                         "Customer_City":  "Vila de Rei",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "IVA EUR":  6.21
+                     },
+                     {
+                         "Customer_City":  "Santarém",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "IVA EUR":  6.44
+                     },
+                     {
+                         "Customer_City":  "Quarteira",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "IVA EUR":  32.66
+                     },
+                     {
+                         "Customer_City":  "Albufeira",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "IVA EUR":  6.44
+                     },
+                     {
+                         "Customer_City":  "Bairro Além do Rio",
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório é uma membrana retesada",
+                         "IVA EUR":  251.85
+                     },
+                     {
+                         "Customer_City":  "A-dos-Bispos",
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório é uma membrana retesada",
+                         "IVA EUR":  129.72
+                     },
+                     {
+                         "Customer_City":  "Santarém",
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório é uma membrana retesada",
+                         "IVA EUR":  327.98
+                     },
+                     {
+                         "Customer_City":  "Quarteira",
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório é uma membrana retesada",
+                         "IVA EUR":  207.23
+                     },
+                     {
+                         "Customer_City":  "A-dos-Bispos",
+                         "Product_FamilyName":  "Artigos de Pilhas",
+                         "IVA EUR":  1.84
+                     },
+                     {
+                         "Customer_City":  "Campolide",
+                         "Product_FamilyName":  "Artigos de Pilhas",
+                         "IVA EUR":  1.61
+                     },
+                     {
+                         "Customer_City":  "Santarém",
+                         "Product_FamilyName":  "Artigos de Pilhas",
+                         "IVA EUR":  0.92
+                     },
+                     {
+                         "Customer_City":  "Almodena",
+                         "Product_FamilyName":  "Aparelhos Electrónicos",
+                         "IVA EUR":  500.25
+                     },
+                     {
+                         "Customer_City":  "A-dos-Bispos",
+                         "Product_FamilyName":  "Aparelhos Electrónicos",
+                         "IVA EUR":  23.46
+                     }
+                 ]
+    },
+    {
+        "id":  9,
+        "dax":  "-- A09 Líquido por cliente e período\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimCustomer\u0027[ZoneName],\r\n    \u0027DimCustomer\u0027[CustomerName],\r\n    \u0027DimDate\u0027[YearQuarter],\r\n    \u0027DimDate\u0027[YearMonth],\r\n    \"Vendas sem IVA EUR\", [A09 Vendas sem IVA EUR]\r\n)",
+        "row_count":  17,
+        "rows":  [
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_CustomerName":  "Albertino Maciel",
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202501,
+                         "Vendas sem IVA EUR":  2002
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_CustomerName":  "Rancho Folclórico da Beira Baixa",
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202501,
+                         "Vendas sem IVA EUR":  3879
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_CustomerName":  "Gosto pela Música",
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202502,
+                         "Vendas sem IVA EUR":  2893
+                     },
+                     {
+                         "Customer_ZoneName":  "Norte",
+                         "Customer_CustomerName":  "Ritmos Quentes, lda",
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202503,
+                         "Vendas sem IVA EUR":  1555
+                     },
+                     {
+                         "Customer_ZoneName":  "Sul",
+                         "Customer_CustomerName":  "La Musical Fashion",
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202502,
+                         "Vendas sem IVA EUR":  680
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_CustomerName":  "Supermercados Gota Doce, S.A.",
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202502,
+                         "Vendas sem IVA EUR":  1175
+                     },
+                     {
+                         "Customer_ZoneName":  "Norte",
+                         "Customer_CustomerName":  "Loja de Instrumentos, lda",
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202502,
+                         "Vendas sem IVA EUR":  1238
+                     },
+                     {
+                         "Customer_ZoneName":  "Norte",
+                         "Customer_CustomerName":  "Ritmos Quentes, lda",
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202502,
+                         "Vendas sem IVA EUR":  680
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_CustomerName":  "Fernando Martins",
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202503,
+                         "Vendas sem IVA EUR":  1426
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_CustomerName":  "Gosto pela Música",
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202503,
+                         "Vendas sem IVA EUR":  184
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_CustomerName":  "Eira e Beira, lda",
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202503,
+                         "Vendas sem IVA EUR":  92
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_CustomerName":  "Supermercados Gota Doce, S.A.",
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202503,
+                         "Vendas sem IVA EUR":  67
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_CustomerName":  "Albertino Maciel",
+                         "Date_YearQuarter":  20252,
+                         "Date_YearMonth":  202504,
+                         "Vendas sem IVA EUR":  564
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_CustomerName":  "Bernardo Santiago",
+                         "Date_YearQuarter":  20252,
+                         "Date_YearMonth":  202504,
+                         "Vendas sem IVA EUR":  1044
+                     },
+                     {
+                         "Customer_ZoneName":  "Sul",
+                         "Customer_CustomerName":  "Sons e Ritmos",
+                         "Date_YearQuarter":  20252,
+                         "Date_YearMonth":  202504,
+                         "Vendas sem IVA EUR":  92
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_CustomerName":  "Marisa Filipa Neves Lousa",
+                         "Date_YearQuarter":  20252,
+                         "Date_YearMonth":  202504,
+                         "Vendas sem IVA EUR":  747
+                     },
+                     {
+                         "Customer_ZoneName":  "Sul",
+                         "Customer_CustomerName":  "Hora a Hora, lda",
+                         "Date_YearQuarter":  20252,
+                         "Date_YearMonth":  202504,
+                         "Vendas sem IVA EUR":  1693
+                     }
+                 ]
+    },
+    {
+        "id":  10,
+        "dax":  "-- A10 Vendas em dias úteis no segundo trimestre\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimSupplier\u0027[ZoneName],\r\n    \u0027DimSupplier\u0027[SupplierName],\r\n    \u0027DimCustomer\u0027[ZoneName],\r\n    \u0027DimCustomer\u0027[CustomerName],\r\n    \"Vendas produtos com IVA EUR\", [A10 Vendas produtos com IVA EUR],\r\n    \"Quantidade\", [A10 Quantidade]\r\n)",
+        "row_count":  2,
+        "rows":  [
+                     {
+                         "Supplier_ZoneName":  "Norte",
+                         "Supplier_SupplierName":  "MusiCarlos, Audio lda",
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_CustomerName":  "Albertino Maciel",
+                         "Vendas produtos com IVA EUR":  9.84,
+                         "Quantidade":  4
+                     },
+                     {
+                         "Supplier_ZoneName":  "Norte",
+                         "Supplier_SupplierName":  "MusiCarlos, Audio lda",
+                         "Customer_ZoneName":  "Sul",
+                         "Customer_CustomerName":  "Sons e Ritmos",
+                         "Vendas produtos com IVA EUR":  295.2,
+                         "Quantidade":  5
+                     }
+                 ]
+    },
+    {
+        "id":  11,
+        "dax":  "-- A11 Evolução mensal das vendas\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimDate\u0027[CalendarYear],\r\n    \u0027DimDate\u0027[YearQuarter],\r\n    \u0027DimDate\u0027[YearMonth],\r\n    \"Vendas produtos com IVA EUR\", [A11 Vendas produtos com IVA EUR],\r\n    \"Frete EUR\", [A11 Frete EUR]\r\n)",
+        "row_count":  5,
+        "rows":  [
+                     {
+                         "Date_CalendarYear":  2025,
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202501,
+                         "Vendas produtos com IVA EUR":  7598.694,
+                         "Frete EUR":  154.445
+                     },
+                     {
+                         "Date_CalendarYear":  2025,
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202502,
+                         "Vendas produtos com IVA EUR":  8798.19,
+                         "Frete EUR":  178.825
+                     },
+                     {
+                         "Date_CalendarYear":  2025,
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202503,
+                         "Vendas produtos com IVA EUR":  4777.32,
+                         "Frete EUR":  97.1
+                     },
+                     {
+                         "Date_CalendarYear":  2025,
+                         "Date_YearQuarter":  20252,
+                         "Date_YearMonth":  202504,
+                         "Vendas produtos com IVA EUR":  5826.51,
+                         "Frete EUR":  118.425
+                     },
+                     {
+                         "Date_CalendarYear":  2025,
+                         "Date_YearQuarter":  20252,
+                         "Date_YearMonth":  202505,
+                         "Vendas produtos com IVA EUR":  2675.25,
+                         "Frete EUR":  54.375
+                     }
+                 ]
+    },
+    {
+        "id":  12,
+        "dax":  "-- A12 Produtos e volume de vendas\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimProduct\u0027[CategoryName],\r\n    \u0027DimProduct\u0027[ProductName],\r\n    \"Vendas sem IVA EUR\", [A12 Vendas sem IVA EUR],\r\n    \"Quantidade\", [A12 Quantidade]\r\n)",
+        "row_count":  31,
+        "rows":  [
+                     {
+                         "Product_CategoryName":  "Peças",
+                         "Product_ProductName":  "Fusivel duplo",
+                         "Vendas sem IVA EUR":  2,
+                         "Quantidade":  1
+                     },
+                     {
+                         "Product_CategoryName":  "Peças",
+                         "Product_ProductName":  "Fusivel master",
+                         "Vendas sem IVA EUR":  1,
+                         "Quantidade":  1
+                     },
+                     {
+                         "Product_CategoryName":  "Peças",
+                         "Product_ProductName":  "Fusivel simples",
+                         "Vendas sem IVA EUR":  0.8,
+                         "Quantidade":  1
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Cordas para guitarras",
+                         "Vendas sem IVA EUR":  828,
+                         "Quantidade":  18
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Rabeca chuleira",
+                         "Vendas sem IVA EUR":  1322,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Viola toeira",
+                         "Vendas sem IVA EUR":  1044,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Viola de arame",
+                         "Vendas sem IVA EUR":  972,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Viola amarantina",
+                         "Vendas sem IVA EUR":  1116,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Cavaquinho",
+                         "Vendas sem IVA EUR":  792,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Guitarra portuguesa",
+                         "Vendas sem IVA EUR":  2720,
+                         "Quantidade":  4
+                     },
+                     {
+                         "Product_CategoryName":  "Interface",
+                         "Product_ProductName":  "Formas para guitarras",
+                         "Vendas sem IVA EUR":  184,
+                         "Quantidade":  4
+                     },
+                     {
+                         "Product_CategoryName":  "Cases",
+                         "Product_ProductName":  "Caixa para Guitarras",
+                         "Vendas sem IVA EUR":  112,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_CategoryName":  "Ar",
+                         "Product_ProductName":  "Acordeon gaita sanfona minuano 40 baixos",
+                         "Vendas sem IVA EUR":  2476,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_CategoryName":  "Ar",
+                         "Product_ProductName":  "Acordeon gaita sanfona minuano 120 baixos",
+                         "Vendas sem IVA EUR":  1403,
+                         "Quantidade":  1
+                     },
+                     {
+                         "Product_CategoryName":  "Ar",
+                         "Product_ProductName":  "Flauta",
+                         "Vendas sem IVA EUR":  134,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_CategoryName":  "Ar",
+                         "Product_ProductName":  "Gaita de foles",
+                         "Vendas sem IVA EUR":  2350,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Búzios",
+                         "Vendas sem IVA EUR":  639,
+                         "Quantidade":  9
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Castanholas",
+                         "Vendas sem IVA EUR":  56,
+                         "Quantidade":  4
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Ferrinhos",
+                         "Vendas sem IVA EUR":  432,
+                         "Quantidade":  16
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Matracas",
+                         "Vendas sem IVA EUR":  176,
+                         "Quantidade":  11
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Gaita de amolador",
+                         "Vendas sem IVA EUR":  36,
+                         "Quantidade":  3
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Gaita de palhas",
+                         "Vendas sem IVA EUR":  7,
+                         "Quantidade":  1
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Product_ProductName":  "Adufe",
+                         "Vendas sem IVA EUR":  2100,
+                         "Quantidade":  4
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Product_ProductName":  "Caixa e tamboril",
+                         "Vendas sem IVA EUR":  2444,
+                         "Quantidade":  13
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Product_ProductName":  "Bombos",
+                         "Vendas sem IVA EUR":  310,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_CategoryName":  "Pilhas",
+                         "Product_ProductName":  "Pilha zinco-carbono r14",
+                         "Vendas sem IVA EUR":  23,
+                         "Quantidade":  23
+                     },
+                     {
+                         "Product_CategoryName":  "Pilhas",
+                         "Product_ProductName":  "Pilha zinco-carbono r20",
+                         "Vendas sem IVA EUR":  8,
+                         "Quantidade":  4
+                     },
+                     {
+                         "Product_CategoryName":  "Pilhas",
+                         "Product_ProductName":  "Pilha alcalina lr6",
+                         "Vendas sem IVA EUR":  60,
+                         "Quantidade":  60
+                     },
+                     {
+                         "Product_CategoryName":  "Leitor de Mp3",
+                         "Product_ProductName":  "Leitor de mp3 pocki v2",
+                         "Vendas sem IVA EUR":  2175,
+                         "Quantidade":  15
+                     },
+                     {
+                         "Product_CategoryName":  "Leitor de Mp3",
+                         "Product_ProductName":  "Leitor de mp3 gmini xs 100",
+                         "Vendas sem IVA EUR":  102,
+                         "Quantidade":  1
+                     },
+                     {
+                         "Product_CategoryName":  "Leitor de Cd",
+                         "Product_ProductName":  "Leitor de cd cdp 5300",
+                         "Vendas sem IVA EUR":  102,
+                         "Quantidade":  1
+                     }
+                 ]
+    },
+    {
+        "id":  13,
+        "dax":  "-- A13 Valor médio por tipo de cliente\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimCustomer\u0027[CustomerType],\r\n    \u0027DimCustomer\u0027[CustomerName],\r\n    \"Ticket medio EUR\", [A13 Ticket medio EUR],\r\n    \"Faturas\", [A13 Faturas]\r\n)",
+        "row_count":  14,
+        "rows":  [
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Orquestra de Vila Real",
+                         "Ticket medio EUR":  982.24666666666656,
+                         "Faturas":  3
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Albertino Maciel",
+                         "Ticket medio EUR":  1803.435,
+                         "Faturas":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Bernardo Santiago",
+                         "Ticket medio EUR":  1310.22,
+                         "Faturas":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Rancho Folclórico da Beira Baixa",
+                         "Ticket medio EUR":  4868.145,
+                         "Faturas":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "Fernando Martins",
+                         "Ticket medio EUR":  1824.77,
+                         "Faturas":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Cliente Final",
+                         "Customer_CustomerName":  "La Musical Fashion",
+                         "Ticket medio EUR":  1054.2,
+                         "Faturas":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Ritmos Quentes, lda",
+                         "Ticket medio EUR":  1447.015,
+                         "Faturas":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Loja de Instrumentos, lda",
+                         "Ticket medio EUR":  813.1145,
+                         "Faturas":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Supermercados Gota Doce, S.A.",
+                         "Ticket medio EUR":  847.7525,
+                         "Faturas":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Eira e Beira, lda",
+                         "Ticket medio EUR":  281.12,
+                         "Faturas":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Gosto pela Música",
+                         "Ticket medio EUR":  1991.0575,
+                         "Faturas":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Hora a Hora, lda",
+                         "Ticket medio EUR":  2302.925,
+                         "Faturas":  1
+                     },
+                     {
+                         "Customer_CustomerType":  "Revendedor",
+                         "Customer_CustomerName":  "Sons e Ritmos",
+                         "Ticket medio EUR":  316.8875,
+                         "Faturas":  2
+                     },
+                     {
+                         "Customer_CustomerType":  "Funcionário",
+                         "Customer_CustomerName":  "Marisa Filipa Neves Lousa",
+                         "Ticket medio EUR":  971.37,
+                         "Faturas":  1
+                     }
+                 ]
+    },
+    {
+        "id":  14,
+        "dax":  "-- A14 Peso do frete por zona\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimCustomer\u0027[ZoneName],\r\n    \u0027DimCustomer\u0027[City],\r\n    \"Peso frete\", [A14 Peso frete],\r\n    \"Frete EUR\", [A14 Frete EUR]\r\n)",
+        "row_count":  13,
+        "rows":  [
+                     {
+                         "Customer_ZoneName":  "Norte",
+                         "Customer_City":  "Bairro Além do Rio",
+                         "Peso frete":  0.024999999999999998,
+                         "Frete EUR":  57.65
+                     },
+                     {
+                         "Customer_ZoneName":  "Norte",
+                         "Customer_City":  "Almodena",
+                         "Peso frete":  0.025,
+                         "Frete EUR":  58.7
+                     },
+                     {
+                         "Customer_ZoneName":  "Norte",
+                         "Customer_City":  "Bairro Agro-tuela",
+                         "Peso frete":  0.025000000000000005,
+                         "Frete EUR":  32.395
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_City":  "A-dos-Bispos",
+                         "Peso frete":  0.024999999999999998,
+                         "Frete EUR":  71.85
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_City":  "Campolide",
+                         "Peso frete":  0.024999999999999998,
+                         "Frete EUR":  33.775
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_City":  "Lisboa",
+                         "Peso frete":  0.025,
+                         "Frete EUR":  26.1
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_City":  "Bairro Boa Esperança",
+                         "Peso frete":  0.024999999999999998,
+                         "Frete EUR":  96.975
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_City":  "Abrantes",
+                         "Peso frete":  0.024999999999999998,
+                         "Frete EUR":  11.2
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_City":  "Vila de Rei",
+                         "Peso frete":  0.025,
+                         "Frete EUR":  19.35
+                     },
+                     {
+                         "Customer_ZoneName":  "Centro",
+                         "Customer_City":  "Santarém",
+                         "Peso frete":  0.024999999999999998,
+                         "Frete EUR":  115.675
+                     },
+                     {
+                         "Customer_ZoneName":  "Sul",
+                         "Customer_City":  "Quarteira",
+                         "Peso frete":  0.025,
+                         "Frete EUR":  45.875
+                     },
+                     {
+                         "Customer_ZoneName":  "Sul",
+                         "Customer_City":  "Alfragide",
+                         "Peso frete":  0.025,
+                         "Frete EUR":  21
+                     },
+                     {
+                         "Customer_ZoneName":  "Sul",
+                         "Customer_City":  "Albufeira",
+                         "Peso frete":  0.025,
+                         "Frete EUR":  12.625
+                     }
+                 ]
+    },
+    {
+        "id":  15,
+        "dax":  "-- A15 Preço médio ponderado por família\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimProduct\u0027[FamilyName],\r\n    \u0027DimProduct\u0027[ProductName],\r\n    \"Preco medio ponderado EUR\", [A15 Preco medio ponderado EUR],\r\n    \"Quantidade\", [A15 Quantidade]\r\n)",
+        "row_count":  31,
+        "rows":  [
+                     {
+                         "Product_FamilyName":  "Acessórios",
+                         "Product_ProductName":  "Cordas para guitarras",
+                         "Preco medio ponderado EUR":  46,
+                         "Quantidade":  18
+                     },
+                     {
+                         "Product_FamilyName":  "Acessórios",
+                         "Product_ProductName":  "Formas para guitarras",
+                         "Preco medio ponderado EUR":  46,
+                         "Quantidade":  4
+                     },
+                     {
+                         "Product_FamilyName":  "Acessórios",
+                         "Product_ProductName":  "Caixa para Guitarras",
+                         "Preco medio ponderado EUR":  56,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o ar",
+                         "Product_ProductName":  "Acordeon gaita sanfona minuano 40 baixos",
+                         "Preco medio ponderado EUR":  1238,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o ar",
+                         "Product_ProductName":  "Acordeon gaita sanfona minuano 120 baixos",
+                         "Preco medio ponderado EUR":  1403,
+                         "Quantidade":  1
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o ar",
+                         "Product_ProductName":  "Flauta",
+                         "Preco medio ponderado EUR":  67,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o ar",
+                         "Product_ProductName":  "Gaita de foles",
+                         "Preco medio ponderado EUR":  1175,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório são cordas",
+                         "Product_ProductName":  "Rabeca chuleira",
+                         "Preco medio ponderado EUR":  661,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório são cordas",
+                         "Product_ProductName":  "Viola toeira",
+                         "Preco medio ponderado EUR":  522,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório são cordas",
+                         "Product_ProductName":  "Viola de arame",
+                         "Preco medio ponderado EUR":  486,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório são cordas",
+                         "Product_ProductName":  "Viola amarantina",
+                         "Preco medio ponderado EUR":  558,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório são cordas",
+                         "Product_ProductName":  "Cavaquinho",
+                         "Preco medio ponderado EUR":  396,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório são cordas",
+                         "Product_ProductName":  "Guitarra portuguesa",
+                         "Preco medio ponderado EUR":  680,
+                         "Quantidade":  4
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "Product_ProductName":  "Búzios",
+                         "Preco medio ponderado EUR":  71,
+                         "Quantidade":  9
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "Product_ProductName":  "Castanholas",
+                         "Preco medio ponderado EUR":  14,
+                         "Quantidade":  4
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "Product_ProductName":  "Ferrinhos",
+                         "Preco medio ponderado EUR":  27,
+                         "Quantidade":  16
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "Product_ProductName":  "Matracas",
+                         "Preco medio ponderado EUR":  16,
+                         "Quantidade":  11
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "Product_ProductName":  "Gaita de amolador",
+                         "Preco medio ponderado EUR":  12,
+                         "Quantidade":  3
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "Product_ProductName":  "Gaita de palhas",
+                         "Preco medio ponderado EUR":  7,
+                         "Quantidade":  1
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório é uma membrana retesada",
+                         "Product_ProductName":  "Adufe",
+                         "Preco medio ponderado EUR":  525,
+                         "Quantidade":  4
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório é uma membrana retesada",
+                         "Product_ProductName":  "Caixa e tamboril",
+                         "Preco medio ponderado EUR":  188,
+                         "Quantidade":  13
+                     },
+                     {
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório é uma membrana retesada",
+                         "Product_ProductName":  "Bombos",
+                         "Preco medio ponderado EUR":  155,
+                         "Quantidade":  2
+                     },
+                     {
+                         "Product_FamilyName":  "Part Numbers",
+                         "Product_ProductName":  "Fusivel duplo",
+                         "Preco medio ponderado EUR":  2,
+                         "Quantidade":  1
+                     },
+                     {
+                         "Product_FamilyName":  "Part Numbers",
+                         "Product_ProductName":  "Fusivel master",
+                         "Preco medio ponderado EUR":  1,
+                         "Quantidade":  1
+                     },
+                     {
+                         "Product_FamilyName":  "Part Numbers",
+                         "Product_ProductName":  "Fusivel simples",
+                         "Preco medio ponderado EUR":  0.8,
+                         "Quantidade":  1
+                     },
+                     {
+                         "Product_FamilyName":  "Artigos de Pilhas",
+                         "Product_ProductName":  "Pilha zinco-carbono r14",
+                         "Preco medio ponderado EUR":  1,
+                         "Quantidade":  23
+                     },
+                     {
+                         "Product_FamilyName":  "Artigos de Pilhas",
+                         "Product_ProductName":  "Pilha zinco-carbono r20",
+                         "Preco medio ponderado EUR":  2,
+                         "Quantidade":  4
+                     },
+                     {
+                         "Product_FamilyName":  "Artigos de Pilhas",
+                         "Product_ProductName":  "Pilha alcalina lr6",
+                         "Preco medio ponderado EUR":  1,
+                         "Quantidade":  60
+                     },
+                     {
+                         "Product_FamilyName":  "Aparelhos Electrónicos",
+                         "Product_ProductName":  "Leitor de mp3 pocki v2",
+                         "Preco medio ponderado EUR":  145,
+                         "Quantidade":  15
+                     },
+                     {
+                         "Product_FamilyName":  "Aparelhos Electrónicos",
+                         "Product_ProductName":  "Leitor de cd cdp 5300",
+                         "Preco medio ponderado EUR":  102,
+                         "Quantidade":  1
+                     },
+                     {
+                         "Product_FamilyName":  "Aparelhos Electrónicos",
+                         "Product_ProductName":  "Leitor de mp3 gmini xs 100",
+                         "Preco medio ponderado EUR":  102,
+                         "Quantidade":  1
+                     }
+                 ]
+    },
+    {
+        "id":  16,
+        "dax":  "-- A16 Desempenho mensal por funcionário\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimEmployee\u0027[Department],\r\n    \u0027DimEmployee\u0027[EmployeeName],\r\n    \u0027DimDate\u0027[YearMonth],\r\n    \"Vendas sem IVA EUR\", [A16 Vendas sem IVA EUR],\r\n    \"Faturas\", [A16 Faturas]\r\n)",
+        "row_count":  18,
+        "rows":  [
+                     {
+                         "Employee_Department":  "Administrativo",
+                         "Employee_EmployeeName":  "Sara Sofia Ramos",
+                         "Date_YearMonth":  202501,
+                         "Vendas sem IVA EUR":  2061.8,
+                         "Faturas":  2
+                     },
+                     {
+                         "Employee_Department":  "Administrativo",
+                         "Employee_EmployeeName":  "Elvira Cristina P. Andrade",
+                         "Date_YearMonth":  202501,
+                         "Vendas sem IVA EUR":  3879,
+                         "Faturas":  1
+                     },
+                     {
+                         "Employee_Department":  "Armazenagem",
+                         "Employee_EmployeeName":  "Jorge Junqueira",
+                         "Date_YearMonth":  202501,
+                         "Vendas sem IVA EUR":  237,
+                         "Faturas":  1
+                     },
+                     {
+                         "Employee_Department":  "Direcção",
+                         "Employee_EmployeeName":  "Carminda Sofia Costa das Neves",
+                         "Date_YearMonth":  202502,
+                         "Vendas sem IVA EUR":  3644,
+                         "Faturas":  2
+                     },
+                     {
+                         "Employee_Department":  "Armazenagem",
+                         "Employee_EmployeeName":  "Jorge Junqueira",
+                         "Date_YearMonth":  202503,
+                         "Vendas sem IVA EUR":  1931,
+                         "Faturas":  2
+                     },
+                     {
+                         "Employee_Department":  "Administrativo",
+                         "Employee_EmployeeName":  "Sara Sofia Ramos",
+                         "Date_YearMonth":  202502,
+                         "Vendas sem IVA EUR":  154,
+                         "Faturas":  1
+                     },
+                     {
+                         "Employee_Department":  "Armazenagem",
+                         "Employee_EmployeeName":  "Jorge Junqueira",
+                         "Date_YearMonth":  202502,
+                         "Vendas sem IVA EUR":  840,
+                         "Faturas":  1
+                     },
+                     {
+                         "Employee_Department":  "Armazenagem",
+                         "Employee_EmployeeName":  "Nuno Gama Pinto",
+                         "Date_YearMonth":  202502,
+                         "Vendas sem IVA EUR":  1223,
+                         "Faturas":  1
+                     },
+                     {
+                         "Employee_Department":  "Administrativo",
+                         "Employee_EmployeeName":  "Elvira Cristina P. Andrade",
+                         "Date_YearMonth":  202502,
+                         "Vendas sem IVA EUR":  1292,
+                         "Faturas":  1
+                     },
+                     {
+                         "Employee_Department":  "Direcção",
+                         "Employee_EmployeeName":  "Carminda Sofia Costa das Neves",
+                         "Date_YearMonth":  202503,
+                         "Vendas sem IVA EUR":  1473,
+                         "Faturas":  2
+                     },
+                     {
+                         "Employee_Department":  "Direcção",
+                         "Employee_EmployeeName":  "Francisco Miguel Gamito",
+                         "Date_YearMonth":  202503,
+                         "Vendas sem IVA EUR":  72,
+                         "Faturas":  1
+                     },
+                     {
+                         "Employee_Department":  "Administrativo",
+                         "Employee_EmployeeName":  "Elvira Cristina P. Andrade",
+                         "Date_YearMonth":  202503,
+                         "Vendas sem IVA EUR":  280,
+                         "Faturas":  1
+                     },
+                     {
+                         "Employee_Department":  "Administrativo",
+                         "Employee_EmployeeName":  "Sara Sofia Ramos",
+                         "Date_YearMonth":  202503,
+                         "Vendas sem IVA EUR":  128,
+                         "Faturas":  1
+                     },
+                     {
+                         "Employee_Department":  "Administrativo",
+                         "Employee_EmployeeName":  "Elvira Cristina P. Andrade",
+                         "Date_YearMonth":  202504,
+                         "Vendas sem IVA EUR":  1860,
+                         "Faturas":  2
+                     },
+                     {
+                         "Employee_Department":  "Armazenagem",
+                         "Employee_EmployeeName":  "Nuno Gama Pinto",
+                         "Date_YearMonth":  202504,
+                         "Vendas sem IVA EUR":  268,
+                         "Faturas":  1
+                     },
+                     {
+                         "Employee_Department":  "Administrativo",
+                         "Employee_EmployeeName":  "Sara Sofia Ramos",
+                         "Date_YearMonth":  202504,
+                         "Vendas sem IVA EUR":  774,
+                         "Faturas":  1
+                     },
+                     {
+                         "Employee_Department":  "Direcção",
+                         "Employee_EmployeeName":  "Carminda Sofia Costa das Neves",
+                         "Date_YearMonth":  202504,
+                         "Vendas sem IVA EUR":  1835,
+                         "Faturas":  1
+                     },
+                     {
+                         "Employee_Department":  "Administrativo",
+                         "Employee_EmployeeName":  "Sara Sofia Ramos",
+                         "Date_YearMonth":  202505,
+                         "Vendas sem IVA EUR":  2175,
+                         "Faturas":  1
+                     }
+                 ]
+    },
+    {
+        "id":  17,
+        "dax":  "-- A17 Fornecedores e famílias vendidas\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimSupplier\u0027[ZoneName],\r\n    \u0027DimSupplier\u0027[SupplierName],\r\n    \u0027DimProduct\u0027[FamilyName],\r\n    \"Quantidade\", [A17 Quantidade]\r\n)",
+        "row_count":  13,
+        "rows":  [
+                     {
+                         "Supplier_ZoneName":  "Norte",
+                         "Supplier_SupplierName":  "FaroInstrumentos II",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o ar",
+                         "Quantidade":  3
+                     },
+                     {
+                         "Supplier_ZoneName":  "Norte",
+                         "Supplier_SupplierName":  "FaroInstrumentos II",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "Quantidade":  16
+                     },
+                     {
+                         "Supplier_ZoneName":  "Norte",
+                         "Supplier_SupplierName":  "MusiCarlos, Audio lda",
+                         "Product_FamilyName":  "Acessórios",
+                         "Quantidade":  24
+                     },
+                     {
+                         "Supplier_ZoneName":  "Norte",
+                         "Supplier_SupplierName":  "MusiCarlos, Audio lda",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "Quantidade":  1
+                     },
+                     {
+                         "Supplier_ZoneName":  "Norte",
+                         "Supplier_SupplierName":  "MusiCarlos, Audio lda",
+                         "Product_FamilyName":  "Artigos de Pilhas",
+                         "Quantidade":  4
+                     },
+                     {
+                         "Supplier_ZoneName":  "Norte",
+                         "Supplier_SupplierName":  "MusiCarlos, Audio lda",
+                         "Product_FamilyName":  "Aparelhos Electrónicos",
+                         "Quantidade":  2
+                     },
+                     {
+                         "Supplier_ZoneName":  "Norte",
+                         "Supplier_SupplierName":  "Fernando Martins",
+                         "Product_FamilyName":  "Part Numbers",
+                         "Quantidade":  3
+                     },
+                     {
+                         "Supplier_ZoneName":  "Centro",
+                         "Supplier_SupplierName":  "Bruno Silva Matos",
+                         "Product_FamilyName":  "Artigos de Pilhas",
+                         "Quantidade":  83
+                     },
+                     {
+                         "Supplier_ZoneName":  "Sul",
+                         "Supplier_SupplierName":  "FaroInstrumentos",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o ar",
+                         "Quantidade":  4
+                     },
+                     {
+                         "Supplier_ZoneName":  "Sul",
+                         "Supplier_SupplierName":  "FaroInstrumentos",
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório são cordas",
+                         "Quantidade":  14
+                     },
+                     {
+                         "Supplier_ZoneName":  "Sul",
+                         "Supplier_SupplierName":  "FaroInstrumentos",
+                         "Product_FamilyName":  "Instrumentos cujo elemento vibratório é o próprio corpo",
+                         "Quantidade":  27
+                     },
+                     {
+                         "Supplier_ZoneName":  "Sul",
+                         "Supplier_SupplierName":  "FaroInstrumentos",
+                         "Product_FamilyName":  "Instrumento cujo elemento vibratório é uma membrana retesada",
+                         "Quantidade":  19
+                     },
+                     {
+                         "Supplier_ZoneName":  "Sul",
+                         "Supplier_SupplierName":  "FaroInstrumentos",
+                         "Product_FamilyName":  "Aparelhos Electrónicos",
+                         "Quantidade":  15
+                     }
+                 ]
+    },
+    {
+        "id":  18,
+        "dax":  "-- A18 IVA efetivo por categoria e trimestre\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimProduct\u0027[CategoryName],\r\n    \u0027DimProduct\u0027[ProductName],\r\n    \u0027DimDate\u0027[YearQuarter],\r\n    \"IVA efetivo\", [A18 IVA efetivo],\r\n    \"IVA EUR\", [A18 IVA EUR]\r\n)",
+        "row_count":  43,
+        "rows":  [
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Guitarra portuguesa",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.22999999999999998,
+                         "IVA EUR":  469.2
+                     },
+                     {
+                         "Product_CategoryName":  "Cases",
+                         "Product_ProductName":  "Caixa para Guitarras",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  12.88
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Rabeca chuleira",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  304.06
+                     },
+                     {
+                         "Product_CategoryName":  "Ar",
+                         "Product_ProductName":  "Acordeon gaita sanfona minuano 40 baixos",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  569.48
+                     },
+                     {
+                         "Product_CategoryName":  "Ar",
+                         "Product_ProductName":  "Acordeon gaita sanfona minuano 120 baixos",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  322.69
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Ferrinhos",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  93.15
+                     },
+                     {
+                         "Product_CategoryName":  "Leitor de Mp3",
+                         "Product_ProductName":  "Leitor de mp3 gmini xs 100",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  23.46
+                     },
+                     {
+                         "Product_CategoryName":  "Ar",
+                         "Product_ProductName":  "Gaita de foles",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  540.5
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Viola toeira",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  240.12
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Viola de arame",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  111.78
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Product_ProductName":  "Caixa e tamboril",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  345.92
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Product_ProductName":  "Bombos",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.22999999999999998,
+                         "IVA EUR":  71.3
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Cordas para guitarras",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  169.28
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Matracas",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.22999999999999998,
+                         "IVA EUR":  40.48
+                     },
+                     {
+                         "Product_CategoryName":  "Pilhas",
+                         "Product_ProductName":  "Pilha zinco-carbono r14",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  5.29
+                     },
+                     {
+                         "Product_CategoryName":  "Pilhas",
+                         "Product_ProductName":  "Pilha alcalina lr6",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  13.8
+                     },
+                     {
+                         "Product_CategoryName":  "Peças",
+                         "Product_ProductName":  "Fusivel duplo",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  0.46
+                     },
+                     {
+                         "Product_CategoryName":  "Peças",
+                         "Product_ProductName":  "Fusivel master",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  0.23
+                     },
+                     {
+                         "Product_CategoryName":  "Peças",
+                         "Product_ProductName":  "Fusivel simples",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.22999999999999998,
+                         "IVA EUR":  0.184
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Viola amarantina",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  128.34
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Product_ProductName":  "Adufe",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  362.25
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Búzios",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  81.65
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Gaita de amolador",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.22999999999999998,
+                         "IVA EUR":  8.28
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Gaita de palhas",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  1.61
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Castanholas",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  6.44
+                     },
+                     {
+                         "Product_CategoryName":  "Interface",
+                         "Product_ProductName":  "Formas para guitarras",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  21.16
+                     },
+                     {
+                         "Product_CategoryName":  "Ar",
+                         "Product_ProductName":  "Flauta",
+                         "Date_YearQuarter":  20251,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  15.41
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Búzios",
+                         "Date_YearQuarter":  20252,
+                         "IVA efetivo":  0.22999999999999998,
+                         "IVA EUR":  65.32
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Product_ProductName":  "Caixa e tamboril",
+                         "Date_YearQuarter":  20252,
+                         "IVA efetivo":  0.22999999999999998,
+                         "IVA EUR":  216.2
+                     },
+                     {
+                         "Product_CategoryName":  "Leitor de Cd",
+                         "Product_ProductName":  "Leitor de cd cdp 5300",
+                         "Date_YearQuarter":  20252,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  23.46
+                     },
+                     {
+                         "Product_CategoryName":  "Pilhas",
+                         "Product_ProductName":  "Pilha zinco-carbono r20",
+                         "Date_YearQuarter":  20252,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  1.84
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Viola de arame",
+                         "Date_YearQuarter":  20252,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  111.78
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Viola amarantina",
+                         "Date_YearQuarter":  20252,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  128.34
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Castanholas",
+                         "Date_YearQuarter":  20252,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  6.44
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Cordas para guitarras",
+                         "Date_YearQuarter":  20252,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  21.16
+                     },
+                     {
+                         "Product_CategoryName":  "Interface",
+                         "Product_ProductName":  "Formas para guitarras",
+                         "Date_YearQuarter":  20252,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  21.16
+                     },
+                     {
+                         "Product_CategoryName":  "Cases",
+                         "Product_ProductName":  "Caixa para Guitarras",
+                         "Date_YearQuarter":  20252,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  12.88
+                     },
+                     {
+                         "Product_CategoryName":  "Ar",
+                         "Product_ProductName":  "Flauta",
+                         "Date_YearQuarter":  20252,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  15.41
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Product_ProductName":  "Ferrinhos",
+                         "Date_YearQuarter":  20252,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  6.21
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Guitarra portuguesa",
+                         "Date_YearQuarter":  20252,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  156.4
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Product_ProductName":  "Adufe",
+                         "Date_YearQuarter":  20252,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  120.75
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Product_ProductName":  "Cavaquinho",
+                         "Date_YearQuarter":  20252,
+                         "IVA efetivo":  0.22999999999999998,
+                         "IVA EUR":  182.16
+                     },
+                     {
+                         "Product_CategoryName":  "Leitor de Mp3",
+                         "Product_ProductName":  "Leitor de mp3 pocki v2",
+                         "Date_YearQuarter":  20252,
+                         "IVA efetivo":  0.23,
+                         "IVA EUR":  500.25
+                     }
+                 ]
+    },
+    {
+        "id":  19,
+        "dax":  "-- A19 Contributo de cada categoria\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimProduct\u0027[CategoryName],\r\n    \"Quota categoria\", [A19 Quota categoria],\r\n    \"Vendas sem IVA EUR\", [A19 Vendas sem IVA EUR]\r\n)",
+        "row_count":  10,
+        "rows":  [
+                     {
+                         "Product_CategoryName":  "Peças",
+                         "Quota categoria":  0.00015750120198285725,
+                         "Vendas sem IVA EUR":  3.8
+                     },
+                     {
+                         "Product_CategoryName":  "Cordas",
+                         "Quota categoria":  0.3644909395361175,
+                         "Vendas sem IVA EUR":  8794
+                     },
+                     {
+                         "Product_CategoryName":  "Interface",
+                         "Quota categoria":  0.0076263739907488767,
+                         "Vendas sem IVA EUR":  184
+                     },
+                     {
+                         "Product_CategoryName":  "Cases",
+                         "Quota categoria":  0.0046421406900210554,
+                         "Vendas sem IVA EUR":  112
+                     },
+                     {
+                         "Product_CategoryName":  "Ar",
+                         "Quota categoria":  0.26373161795182121,
+                         "Vendas sem IVA EUR":  6363
+                     },
+                     {
+                         "Product_CategoryName":  "Corpo do Instrumento",
+                         "Quota categoria":  0.055788583649717331,
+                         "Vendas sem IVA EUR":  1346
+                     },
+                     {
+                         "Product_CategoryName":  "Membranas",
+                         "Quota categoria":  0.20118706169073397,
+                         "Vendas sem IVA EUR":  4854
+                     },
+                     {
+                         "Product_CategoryName":  "Pilhas",
+                         "Quota categoria":  0.0037717393106421076,
+                         "Vendas sem IVA EUR":  91
+                     },
+                     {
+                         "Product_CategoryName":  "Leitor de Mp3",
+                         "Quota categoria":  0.094376378135517358,
+                         "Vendas sem IVA EUR":  2277
+                     },
+                     {
+                         "Product_CategoryName":  "Leitor de Cd",
+                         "Quota categoria":  0.0042276638426977471,
+                         "Vendas sem IVA EUR":  102
+                     }
+                 ]
+    },
+    {
+        "id":  20,
+        "dax":  "-- A20 Faturação mensal por documento\r\nEVALUATE\r\nSUMMARIZECOLUMNS(\r\n    \u0027DimDate\u0027[YearQuarter],\r\n    \u0027DimDate\u0027[YearMonth],\r\n    \"Faturas\", [A20 Faturas],\r\n    \"Total faturado EUR\", [A20 Total faturado EUR],\r\n    \"Ticket medio EUR\", [A20 Ticket medio EUR]\r\n)",
+        "row_count":  5,
+        "rows":  [
+                     {
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202501,
+                         "Faturas":  4,
+                         "Total faturado EUR":  7753.139,
+                         "Ticket medio EUR":  1938.28475
+                     },
+                     {
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202502,
+                         "Faturas":  6,
+                         "Total faturado EUR":  8977.015,
+                         "Ticket medio EUR":  1496.1691666666666
+                     },
+                     {
+                         "Date_YearQuarter":  20251,
+                         "Date_YearMonth":  202503,
+                         "Faturas":  7,
+                         "Total faturado EUR":  4874.42,
+                         "Ticket medio EUR":  696.34571428571428
+                     },
+                     {
+                         "Date_YearQuarter":  20252,
+                         "Date_YearMonth":  202504,
+                         "Faturas":  5,
+                         "Total faturado EUR":  5944.935,
+                         "Ticket medio EUR":  1188.987
+                     },
+                     {
+                         "Date_YearQuarter":  20252,
+                         "Date_YearMonth":  202505,
+                         "Faturas":  1,
+                         "Total faturado EUR":  2729.625,
+                         "Ticket medio EUR":  2729.625
+                     }
+                 ]
+    }
+]

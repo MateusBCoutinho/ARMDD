@@ -113,7 +113,7 @@
   },
   {
     "id": 2,
-    "title": "Frete por cidade e familia",
+    "title": "Frete por cidade e família",
     "row_count": 14,
     "rows": [
       {
@@ -190,7 +190,7 @@
   },
   {
     "id": 3,
-    "title": "Quantidades por fornecedor e funcionario",
+    "title": "Quantidades por fornecedor e funcionário",
     "row_count": 17,
     "rows": [
       {
@@ -289,133 +289,155 @@
         "Customer_CustomerName": "Albertino Maciel",
         "Employee_EmployeeName": "Elvira Cristina P. Andrade",
         "Vendas sem IVA EUR": 816.0,
-        "IVA EUR": 187.68
+        "IVA pago EUR": 187.68,
+        "IVA faturado EUR": 187.68
       },
       {
         "Customer_CustomerName": "Albertino Maciel",
         "Employee_EmployeeName": "Sara Sofia Ramos",
         "Vendas sem IVA EUR": 2058.0,
-        "IVA EUR": 473.34
+        "IVA pago EUR": 473.34,
+        "IVA faturado EUR": 473.34
       },
       {
         "Customer_CustomerName": "Bernardo Santiago",
         "Employee_EmployeeName": "Elvira Cristina P. Andrade",
         "Vendas sem IVA EUR": 1044.0,
-        "IVA EUR": 240.12
+        "IVA pago EUR": 240.12,
+        "IVA faturado EUR": 240.12
       },
       {
         "Customer_CustomerName": "Eira e Beira, lda",
         "Employee_EmployeeName": "Francisco Miguel Gamito",
         "Vendas sem IVA EUR": 72.0,
-        "IVA EUR": 16.56
+        "IVA pago EUR": 16.56,
+        "IVA faturado EUR": 16.56
       },
       {
         "Customer_CustomerName": "Eira e Beira, lda",
         "Employee_EmployeeName": "Jorge Junqueira",
         "Vendas sem IVA EUR": 376.0,
-        "IVA EUR": 86.48
+        "IVA pago EUR": 86.48,
+        "IVA faturado EUR": 86.48
       },
       {
         "Customer_CustomerName": "Fernando Martins",
         "Employee_EmployeeName": "Carminda Sofia Costa das Neves",
         "Vendas sem IVA EUR": 1454.0,
-        "IVA EUR": 334.42
+        "IVA pago EUR": 334.42,
+        "IVA faturado EUR": 334.42
       },
       {
         "Customer_CustomerName": "Gosto pela Música",
         "Employee_EmployeeName": "Carminda Sofia Costa das Neves",
         "Vendas sem IVA EUR": 2893.0,
-        "IVA EUR": 665.39
+        "IVA pago EUR": 665.39,
+        "IVA faturado EUR": 665.39
       },
       {
         "Customer_CustomerName": "Gosto pela Música",
         "Employee_EmployeeName": "Elvira Cristina P. Andrade",
         "Vendas sem IVA EUR": 280.0,
-        "IVA EUR": 64.4
+        "IVA pago EUR": 64.4,
+        "IVA faturado EUR": 64.4
       },
       {
         "Customer_CustomerName": "Hora a Hora, lda",
         "Employee_EmployeeName": "Carminda Sofia Costa das Neves",
         "Vendas sem IVA EUR": 1835.0,
-        "IVA EUR": 422.05
+        "IVA pago EUR": 422.05,
+        "IVA faturado EUR": 422.05
       },
       {
         "Customer_CustomerName": "La Musical Fashion",
         "Employee_EmployeeName": "Jorge Junqueira",
         "Vendas sem IVA EUR": 840.0,
-        "IVA EUR": 193.2
+        "IVA pago EUR": 193.2,
+        "IVA faturado EUR": 193.2
       },
       {
         "Customer_CustomerName": "Loja de Instrumentos, lda",
         "Employee_EmployeeName": "Elvira Cristina P. Andrade",
         "Vendas sem IVA EUR": 1292.0,
-        "IVA EUR": 297.16
+        "IVA pago EUR": 297.16,
+        "IVA faturado EUR": 297.16
       },
       {
         "Customer_CustomerName": "Loja de Instrumentos, lda",
         "Employee_EmployeeName": "Sara Sofia Ramos",
         "Vendas sem IVA EUR": 3.8,
-        "IVA EUR": 0.874
+        "IVA pago EUR": 0.874,
+        "IVA faturado EUR": 0.874
       },
       {
         "Customer_CustomerName": "Marisa Filipa Neves Lousa",
         "Employee_EmployeeName": "Sara Sofia Ramos",
         "Vendas sem IVA EUR": 774.0,
-        "IVA EUR": 178.02
+        "IVA pago EUR": 178.02,
+        "IVA faturado EUR": 178.02
       },
       {
         "Customer_CustomerName": "Orquestra de Vila Real",
         "Employee_EmployeeName": "Carminda Sofia Costa das Neves",
         "Vendas sem IVA EUR": 19.0,
-        "IVA EUR": 4.37
+        "IVA pago EUR": 4.37,
+        "IVA faturado EUR": 4.37
       },
       {
         "Customer_CustomerName": "Orquestra de Vila Real",
         "Employee_EmployeeName": "Sara Sofia Ramos",
         "Vendas sem IVA EUR": 2329.0,
-        "IVA EUR": 535.67
+        "IVA pago EUR": 535.67,
+        "IVA faturado EUR": 535.67
       },
       {
         "Customer_CustomerName": "Rancho Folclórico da Beira Baixa",
         "Employee_EmployeeName": "Elvira Cristina P. Andrade",
         "Vendas sem IVA EUR": 3879.0,
-        "IVA EUR": 892.17
+        "IVA pago EUR": 892.17,
+        "IVA faturado EUR": 892.17
       },
       {
         "Customer_CustomerName": "Ritmos Quentes, lda",
         "Employee_EmployeeName": "Carminda Sofia Costa das Neves",
         "Vendas sem IVA EUR": 751.0,
-        "IVA EUR": 172.73
+        "IVA pago EUR": 172.73,
+        "IVA faturado EUR": 172.73
       },
       {
         "Customer_CustomerName": "Ritmos Quentes, lda",
         "Employee_EmployeeName": "Jorge Junqueira",
         "Vendas sem IVA EUR": 1555.0,
-        "IVA EUR": 357.65
+        "IVA pago EUR": 357.65,
+        "IVA faturado EUR": 357.65
       },
       {
         "Customer_CustomerName": "Sons e Ritmos",
         "Employee_EmployeeName": "Jorge Junqueira",
         "Vendas sem IVA EUR": 237.0,
-        "IVA EUR": 54.51
+        "IVA pago EUR": 54.51,
+        "IVA faturado EUR": 54.51
       },
       {
         "Customer_CustomerName": "Sons e Ritmos",
         "Employee_EmployeeName": "Nuno Gama Pinto",
         "Vendas sem IVA EUR": 268.0,
-        "IVA EUR": 61.64
+        "IVA pago EUR": 61.64,
+        "IVA faturado EUR": 61.64
       },
       {
         "Customer_CustomerName": "Supermercados Gota Doce, S.A.",
         "Employee_EmployeeName": "Nuno Gama Pinto",
         "Vendas sem IVA EUR": 1223.0,
-        "IVA EUR": 281.29
+        "IVA pago EUR": 281.29,
+        "IVA faturado EUR": 281.29
       },
       {
         "Customer_CustomerName": "Supermercados Gota Doce, S.A.",
         "Employee_EmployeeName": "Sara Sofia Ramos",
         "Vendas sem IVA EUR": 128.0,
-        "IVA EUR": 29.44
+        "IVA pago EUR": 29.44,
+        "IVA faturado EUR": 29.44
       }
     ]
   },
@@ -1294,7 +1316,7 @@
   },
   {
     "id": 9,
-    "title": "Liquido por cliente e periodo",
+    "title": "Líquido por cliente e período",
     "row_count": 17,
     "rows": [
       {
@@ -1443,7 +1465,7 @@
   },
   {
     "id": 11,
-    "title": "Evolucao mensal das vendas",
+    "title": "Evolução mensal das vendas",
     "row_count": 5,
     "rows": [
       {
@@ -1678,7 +1700,7 @@
   },
   {
     "id": 13,
-    "title": "Ticket medio por tipo de cliente",
+    "title": "Valor médio por tipo de cliente",
     "row_count": 14,
     "rows": [
       {
@@ -1854,7 +1876,7 @@
   },
   {
     "id": 15,
-    "title": "Preco medio ponderado por familia",
+    "title": "Preço médio ponderado por família",
     "row_count": 31,
     "rows": [
       {
@@ -2047,7 +2069,7 @@
   },
   {
     "id": 16,
-    "title": "Desempenho mensal por funcionario",
+    "title": "Desempenho mensal por funcionário",
     "row_count": 18,
     "rows": [
       {
@@ -2180,7 +2202,7 @@
   },
   {
     "id": 17,
-    "title": "Fornecedores e familias vendidas",
+    "title": "Fornecedores e famílias vendidas",
     "row_count": 13,
     "rows": [
       {

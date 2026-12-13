@@ -1,4 +1,4 @@
-﻿-- Evolucao mensal das vendas
+﻿-- Evolução mensal das vendas
 SELECT d.[CalendarYear] AS [Date_CalendarYear],
  d.[YearQuarter] AS [Date_YearQuarter],
  d.[YearMonth] AS [Date_YearMonth],

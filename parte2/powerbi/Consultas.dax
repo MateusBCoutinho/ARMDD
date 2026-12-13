@@ -6,7 +6,7 @@ SUMMARIZECOLUMNS(
     "Vendas produtos com IVA EUR", [A01 Vendas produtos com IVA EUR]
 )
 
--- A02 Frete por cidade e familia
+-- A02 Frete por cidade e família
 EVALUATE
 SUMMARIZECOLUMNS(
     'DimCustomer'[City],
@@ -14,7 +14,7 @@ SUMMARIZECOLUMNS(
     "Frete EUR", [A02 Frete EUR]
 )
 
--- A03 Quantidades por fornecedor e funcionario
+-- A03 Quantidades por fornecedor e funcionário
 EVALUATE
 SUMMARIZECOLUMNS(
     'DimSupplier'[SupplierName],
@@ -28,7 +28,8 @@ SUMMARIZECOLUMNS(
     'DimCustomer'[CustomerName],
     'DimEmployee'[EmployeeName],
     "Vendas sem IVA EUR", [A04 Vendas sem IVA EUR],
-    "IVA EUR", [A04 IVA EUR]
+    "IVA pago EUR", [A04 IVA pago EUR],
+    "IVA faturado EUR", [A04 IVA faturado EUR]
 )
 
 -- A05 Vendas no último dia de cada mês
@@ -65,7 +66,7 @@ SUMMARIZECOLUMNS(
     "IVA EUR", [A08 IVA EUR]
 )
 
--- A09 Liquido por cliente e periodo
+-- A09 Líquido por cliente e período
 EVALUATE
 SUMMARIZECOLUMNS(
     'DimCustomer'[ZoneName],
@@ -86,7 +87,7 @@ SUMMARIZECOLUMNS(
     "Quantidade", [A10 Quantidade]
 )
 
--- A11 Evolucao mensal das vendas
+-- A11 Evolução mensal das vendas
 EVALUATE
 SUMMARIZECOLUMNS(
     'DimDate'[CalendarYear],
@@ -105,7 +106,7 @@ SUMMARIZECOLUMNS(
     "Quantidade", [A12 Quantidade]
 )
 
--- A13 Ticket medio por tipo de cliente
+-- A13 Valor médio por tipo de cliente
 EVALUATE
 SUMMARIZECOLUMNS(
     'DimCustomer'[CustomerType],
@@ -123,7 +124,7 @@ SUMMARIZECOLUMNS(
     "Frete EUR", [A14 Frete EUR]
 )
 
--- A15 Preco medio ponderado por familia
+-- A15 Preço médio ponderado por família
 EVALUATE
 SUMMARIZECOLUMNS(
     'DimProduct'[FamilyName],
@@ -132,7 +133,7 @@ SUMMARIZECOLUMNS(
     "Quantidade", [A15 Quantidade]
 )
 
--- A16 Desempenho mensal por funcionario
+-- A16 Desempenho mensal por funcionário
 EVALUATE
 SUMMARIZECOLUMNS(
     'DimEmployee'[Department],
@@ -142,7 +143,7 @@ SUMMARIZECOLUMNS(
     "Faturas", [A16 Faturas]
 )
 
--- A17 Fornecedores e familias vendidas
+-- A17 Fornecedores e famílias vendidas
 EVALUATE
 SUMMARIZECOLUMNS(
     'DimSupplier'[ZoneName],

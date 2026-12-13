@@ -1,0 +1,31 @@
+﻿MORE RHYTHM | ARMDD | Parte 2
+Pedro Sousa (1201428) e Mateus Coutinho (1230567)
+
+1. Extrair o ZIP completo para uma pasta com permissões de escrita.
+2. Em parte2/config/projeto.json, definir SourceServer e SourceDatabase
+   para a base MoreRhythm fornecida na disciplina. Em TargetServer indicar
+   a instância SQL Server comum à staging e ao Data Mart. Usar dois nomes
+   novos e distintos para StagingDatabase e DataMartDatabase na primeira
+   execução. No JSON, duplicar a barra da instância, por exemplo ".\\ARMDD".
+3. No Explorador do Windows, abrir parte2/ssis/MoreRhythm.sln com um duplo
+   clique numa nova instância do Visual Studio 2022. Se abrir pelo menu
+   do IDE e surgir um pedido de localização, selecionar essa mesma solução.
+4. Em SSIS Packages, abrir Main.dtsx e premir Start ou F5. Aguardar pela
+   conclusão de 05 Publicacao antes de terminar a depuração.
+
+Ambiente
+Windows, Visual Studio 2022 com a extensão SQL Server Integration Services
+Projects e suporte para SQL Server 2022, fornecedor MSOLEDBSQL de 64 bits,
+Windows PowerShell 5.1 com execução local de scripts permitida. A conta Windows precisa de ler a origem e criar e carregar
+as bases de destino. A base de origem não é alterada.
+
+O arranque localiza a pasta da solução aberta, lê o JSON e prepara o SQL.
+Manter as subpastas juntas. A alteração de pasta dispensa registo local.
+O ficheiro MoreRhythm.dtproj.user só define Main.dtsx como arranque.
+Na primeira carga o SSIS cria os dois destinos. Nas seguintes usa o
+mesmo par de bases. Para uma instalação isolada, usar dois novos nomes.
+Se a preparação falhar, consultar Progress e, se existir, parte2/erro-arranque.txt.
+Uma interrupção forçada pode deixar um lote RUNNING. Confirmar que já
+não existe qualquer execução antes de proceder à recuperação.
+
+Na amostra original esperam-se 23 faturas, 65 linhas e 30 279,134 EUR.
